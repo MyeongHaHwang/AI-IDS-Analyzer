@@ -1,0 +1,1913 @@
+{
+ "generated": "mg24_audit.py (cn_revision S11 audit)",
+ "packet_scan_cap_per_file": 100000,
+ "dup_check": {
+  "method": "exact match of 2-decimal-rounded feature rows (blake2b-12B hash of float64 row bytes), stride-sampled to <=100000 rows per capture per side",
+  "feature_count": 44,
+  "train_sampling": [
+   {
+    "capture": "Synthetic benign network traffic/Admin department network traffic/192.168.6.2.pcap",
+    "rows_total": 517387,
+    "rows_sampled": 100000
+   },
+   {
+    "capture": "Synthetic benign network traffic/Teaching department network traffic/192.168.3.3.pcap",
+    "rows_total": 237997,
+    "rows_sampled": 100000
+   },
+   {
+    "capture": "Malicious network traffic/dos1.pcap",
+    "rows_total": 1039173,
+    "rows_sampled": 100000
+   },
+   {
+    "capture": "Malicious network traffic/scan1_nmap.pcap",
+    "rows_total": 1192459,
+    "rows_sampled": 100000
+   },
+   {
+    "capture": "Malicious network traffic/backdoor1.pcap",
+    "rows_total": 140430,
+    "rows_sampled": 100000
+   },
+   {
+    "capture": "Malicious network traffic/hydra_password.pcap",
+    "rows_total": 29322,
+    "rows_sampled": 29322
+   },
+   {
+    "capture": "Malicious network traffic/sql_injection.pcap",
+    "rows_total": 93777,
+    "rows_sampled": 93777
+   }
+  ],
+  "test_sampling": [
+   {
+    "capture": "Synthetic benign network traffic/Admin department network traffic/192.168.6.3.pcap",
+    "rows_total": 514496,
+    "rows_sampled": 100000
+   },
+   {
+    "capture": "Synthetic benign network traffic/Teaching department network traffic/192.168.3.4.pcap",
+    "rows_total": 239216,
+    "rows_sampled": 100000
+   },
+   {
+    "capture": "Malicious network traffic/ddos1.pcap",
+    "rows_total": 1249699,
+    "rows_sampled": 100000
+   },
+   {
+    "capture": "Malicious network traffic/scan2_nikto.pcap",
+    "rows_total": 21692,
+    "rows_sampled": 21692
+   },
+   {
+    "capture": "Malicious network traffic/backdoor2.pcap",
+    "rows_total": 178616,
+    "rows_sampled": 100000
+   },
+   {
+    "capture": "Malicious network traffic/ftp_password.pcap",
+    "rows_total": 19962,
+    "rows_sampled": 19962
+   },
+   {
+    "capture": "Malicious network traffic/shellshock.pcap",
+    "rows_total": 42613,
+    "rows_sampled": 42613
+   }
+  ],
+  "test_windows_dup_in_train_pct_aggregate": 79.87990096372455,
+  "per_test_capture": {
+   "Synthetic benign network traffic/Admin department network traffic/192.168.6.3.pcap": {
+    "rows_total": 514496,
+    "rows_sampled": 100000,
+    "dup_in_train_pct": 67.222
+   },
+   "Synthetic benign network traffic/Teaching department network traffic/192.168.3.4.pcap": {
+    "rows_total": 239216,
+    "rows_sampled": 100000,
+    "dup_in_train_pct": 45.305
+   },
+   "Malicious network traffic/ddos1.pcap": {
+    "rows_total": 1249699,
+    "rows_sampled": 100000,
+    "dup_in_train_pct": 99.989
+   },
+   "Malicious network traffic/scan2_nikto.pcap": {
+    "rows_total": 21692,
+    "rows_sampled": 21692,
+    "dup_in_train_pct": 79.47630462843445
+   },
+   "Malicious network traffic/backdoor2.pcap": {
+    "rows_total": 178616,
+    "rows_sampled": 100000,
+    "dup_in_train_pct": 97.221
+   },
+   "Malicious network traffic/ftp_password.pcap": {
+    "rows_total": 19962,
+    "rows_sampled": 19962,
+    "dup_in_train_pct": 89.01412684099789
+   },
+   "Malicious network traffic/shellshock.pcap": {
+    "rows_total": 42613,
+    "rows_sampled": 42613,
+    "dup_in_train_pct": 98.7632881984371
+   }
+  },
+  "per_train_capture_vs_test": {
+   "Synthetic benign network traffic/Admin department network traffic/192.168.6.2.pcap": {
+    "rows_total": 517387,
+    "rows_sampled": 100000,
+    "dup_in_test_pct": 67.234
+   },
+   "Synthetic benign network traffic/Teaching department network traffic/192.168.3.3.pcap": {
+    "rows_total": 237997,
+    "rows_sampled": 100000,
+    "dup_in_test_pct": 44.883
+   },
+   "Malicious network traffic/dos1.pcap": {
+    "rows_total": 1039173,
+    "rows_sampled": 100000,
+    "dup_in_test_pct": 76.719
+   },
+   "Malicious network traffic/scan1_nmap.pcap": {
+    "rows_total": 1192459,
+    "rows_sampled": 100000,
+    "dup_in_test_pct": 50.143
+   },
+   "Malicious network traffic/backdoor1.pcap": {
+    "rows_total": 140430,
+    "rows_sampled": 100000,
+    "dup_in_test_pct": 95.727
+   },
+   "Malicious network traffic/hydra_password.pcap": {
+    "rows_total": 29322,
+    "rows_sampled": 29322,
+    "dup_in_test_pct": 52.19630311711343
+   },
+   "Malicious network traffic/sql_injection.pcap": {
+    "rows_total": 93777,
+    "rows_sampled": 93777,
+    "dup_in_test_pct": 85.34288791494716
+   }
+  }
+ },
+ "captures": [
+  {
+   "capture": "Synthetic benign network traffic/Admin department network traffic/192.168.6.2.pcap",
+   "role": "train",
+   "label": "benign",
+   "packet_cap": 250000,
+   "file_sha256_1MB_12": "45675d86b587",
+   "container": "pcap",
+   "packets_read_capped_100k": 100000,
+   "ip_packets": 87796,
+   "first_ts": 1729657549.850225,
+   "last_ts": 1729673851.290744,
+   "duration_s_over_scanned": 16301.440519094467,
+   "windows": 517387,
+   "benign_windows": 517387,
+   "attack_windows": 0,
+   "cache_file": "results/comnet/extracted/win_6aebc4e45f70eba5.npz",
+   "top_src_talkers": [
+    [
+     "192.168.6.2",
+     26547
+    ],
+    [
+     "192.168.6.4",
+     18279
+    ],
+    [
+     "192.168.6.3",
+     17229
+    ],
+    [
+     "192.168.6.5",
+     6437
+    ],
+    [
+     "192.168.3.5",
+     5548
+    ],
+    [
+     "192.168.2.2",
+     4069
+    ],
+    [
+     "192.168.7.2",
+     3872
+    ],
+    [
+     "192.168.5.2",
+     3768
+    ],
+    [
+     "192.168.8.2",
+     2047
+    ]
+   ],
+   "top_dst_talkers": [
+    [
+     "192.168.6.2",
+     61075
+    ],
+    [
+     "192.168.6.4",
+     9385
+    ],
+    [
+     "192.168.6.3",
+     8526
+    ],
+    [
+     "192.168.6.5",
+     5505
+    ],
+    [
+     "192.168.7.2",
+     897
+    ],
+    [
+     "192.168.3.5",
+     708
+    ],
+    [
+     "192.168.2.2",
+     516
+    ],
+    [
+     "192.168.8.2",
+     484
+    ],
+    [
+     "192.168.5.2",
+     478
+    ],
+    [
+     "192.168.6.255",
+     222
+    ]
+   ]
+  },
+  {
+   "capture": "Synthetic benign network traffic/Teaching department network traffic/192.168.3.3.pcap",
+   "role": "train",
+   "label": "benign",
+   "packet_cap": 250000,
+   "file_sha256_1MB_12": "31b1d7c8a550",
+   "container": "pcap",
+   "packets_read_capped_100k": 100000,
+   "ip_packets": 94551,
+   "first_ts": 1729829038.126848,
+   "last_ts": 1729837152.058035,
+   "duration_s_over_scanned": 8113.931186914444,
+   "windows": 237997,
+   "benign_windows": 237997,
+   "attack_windows": 0,
+   "cache_file": "results/comnet/extracted/win_a209e7d229f2bf4d.npz",
+   "top_src_talkers": [
+    [
+     "192.168.3.3",
+     31697
+    ],
+    [
+     "192.168.3.5",
+     19410
+    ],
+    [
+     "192.168.3.4",
+     17218
+    ],
+    [
+     "192.168.3.6",
+     6545
+    ],
+    [
+     "192.168.6.2",
+     5992
+    ],
+    [
+     "192.168.8.2",
+     5507
+    ],
+    [
+     "192.168.7.2",
+     3272
+    ],
+    [
+     "192.168.5.2",
+     2754
+    ],
+    [
+     "192.168.2.2",
+     2156
+    ]
+   ],
+   "top_dst_talkers": [
+    [
+     "192.168.3.3",
+     62748
+    ],
+    [
+     "192.168.3.5",
+     8723
+    ],
+    [
+     "192.168.3.4",
+     7663
+    ],
+    [
+     "192.168.8.2",
+     4503
+    ],
+    [
+     "192.168.6.2",
+     2997
+    ],
+    [
+     "192.168.3.6",
+     2665
+    ],
+    [
+     "192.168.7.2",
+     2659
+    ],
+    [
+     "192.168.5.2",
+     1374
+    ],
+    [
+     "192.168.2.2",
+     1074
+    ],
+    [
+     "192.168.3.255",
+     145
+    ]
+   ]
+  },
+  {
+   "capture": "Malicious network traffic/dos1.pcap",
+   "role": "train",
+   "label": "dos",
+   "packet_cap": 250000,
+   "file_sha256_1MB_12": "e9cf2aff5425",
+   "container": "pcap",
+   "packets_read_capped_100k": 100000,
+   "ip_packets": 99843,
+   "first_ts": 1732257361.868054,
+   "last_ts": 1732257401.39027,
+   "duration_s_over_scanned": 39.52221608161926,
+   "windows": 1039173,
+   "benign_windows": 90128,
+   "attack_windows": 949045,
+   "cache_file": "results/comnet/extracted/win_a6a1324491b21031.npz",
+   "top_src_talkers": [
+    [
+     "192.168.4.201",
+     97045
+    ],
+    [
+     "192.168.4.249",
+     1766
+    ],
+    [
+     "192.168.4.71",
+     548
+    ],
+    [
+     "192.168.4.200",
+     400
+    ],
+    [
+     "34.117.188.166",
+     15
+    ],
+    [
+     "192.168.4.1",
+     14
+    ],
+    [
+     "34.36.165.17",
+     11
+    ],
+    [
+     "192.168.4.191",
+     9
+    ],
+    [
+     "192.168.4.106",
+     8
+    ],
+    [
+     "52.113.194.16",
+     5
+    ]
+   ],
+   "top_dst_talkers": [
+    [
+     "192.168.4.249",
+     96955
+    ],
+    [
+     "192.168.4.201",
+     1814
+    ],
+    [
+     "192.168.4.200",
+     561
+    ],
+    [
+     "192.168.4.71",
+     335
+    ],
+    [
+     "34.117.188.166",
+     26
+    ],
+    [
+     "34.36.165.17",
+     22
+    ],
+    [
+     "192.168.4.191",
+     18
+    ],
+    [
+     "192.168.4.106",
+     16
+    ],
+    [
+     "52.113.194.16",
+     16
+    ],
+    [
+     "224.0.0.251",
+     12
+    ]
+   ]
+  },
+  {
+   "capture": "Malicious network traffic/scan1_nmap.pcap",
+   "role": "train",
+   "label": "scanning",
+   "packet_cap": null,
+   "file_sha256_1MB_12": "461dcc38e08b",
+   "container": "pcap",
+   "packets_read_capped_100k": 100000,
+   "ip_packets": 99866,
+   "first_ts": 1732258668.008107,
+   "last_ts": 1732258697.457919,
+   "duration_s_over_scanned": 29.449811935424805,
+   "windows": 1192459,
+   "benign_windows": 522074,
+   "attack_windows": 670385,
+   "cache_file": "results/comnet/extracted/win_c36fdce49a2b57fc.npz",
+   "top_src_talkers": [
+    [
+     "192.168.4.201",
+     66182
+    ],
+    [
+     "192.168.4.192",
+     32943
+    ],
+    [
+     "192.168.4.71",
+     412
+    ],
+    [
+     "192.168.4.200",
+     300
+    ],
+    [
+     "192.168.4.1",
+     11
+    ],
+    [
+     "52.113.194.16",
+     7
+    ],
+    [
+     "52.123.170.114",
+     3
+    ],
+    [
+     "47.96.29.236",
+     2
+    ],
+    [
+     "192.168.4.100",
+     1
+    ],
+    [
+     "192.168.4.101",
+     1
+    ]
+   ],
+   "top_dst_talkers": [
+    [
+     "192.168.4.192",
+     66176
+    ],
+    [
+     "192.168.4.201",
+     32944
+    ],
+    [
+     "192.168.4.200",
+     424
+    ],
+    [
+     "192.168.4.71",
+     263
+    ],
+    [
+     "52.113.194.16",
+     16
+    ],
+    [
+     "52.123.170.114",
+     10
+    ],
+    [
+     "47.96.29.236",
+     6
+    ],
+    [
+     "233.89.188.1",
+     5
+    ],
+    [
+     "255.255.255.255",
+     5
+    ],
+    [
+     "34.117.188.166",
+     4
+    ]
+   ]
+  },
+  {
+   "capture": "Malicious network traffic/backdoor1.pcap",
+   "role": "train",
+   "label": "backdoor",
+   "packet_cap": null,
+   "file_sha256_1MB_12": "a81c37d77b8e",
+   "container": "pcap",
+   "packets_read_capped_100k": 38154,
+   "ip_packets": 32903,
+   "first_ts": 1732249309.612545,
+   "last_ts": 1732250432.324254,
+   "duration_s_over_scanned": 1122.711709022522,
+   "windows": 140430,
+   "benign_windows": 9862,
+   "attack_windows": 130568,
+   "cache_file": "results/comnet/extracted/win_a55fcddf883eb80a.npz",
+   "top_src_talkers": [
+    [
+     "192.168.4.71",
+     16747
+    ],
+    [
+     "192.168.4.200",
+     11974
+    ],
+    [
+     "192.168.4.201",
+     1676
+    ],
+    [
+     "192.168.4.191",
+     470
+    ],
+    [
+     "192.168.4.1",
+     441
+    ],
+    [
+     "192.168.4.101",
+     162
+    ],
+    [
+     "52.113.194.132",
+     140
+    ],
+    [
+     "52.113.194.16",
+     136
+    ],
+    [
+     "192.168.4.100",
+     102
+    ],
+    [
+     "13.107.42.16",
+     81
+    ]
+   ],
+   "top_dst_talkers": [
+    [
+     "192.168.4.200",
+     17642
+    ],
+    [
+     "192.168.4.71",
+     9799
+    ],
+    [
+     "192.168.4.191",
+     1496
+    ],
+    [
+     "192.168.4.201",
+     517
+    ],
+    [
+     "52.113.194.16",
+     294
+    ],
+    [
+     "224.0.0.251",
+     248
+    ],
+    [
+     "233.89.188.1",
+     182
+    ],
+    [
+     "255.255.255.255",
+     182
+    ],
+    [
+     "192.168.4.1",
+     182
+    ],
+    [
+     "192.168.4.255",
+     159
+    ]
+   ]
+  },
+  {
+   "capture": "Malicious network traffic/hydra_password.pcap",
+   "role": "train",
+   "label": "password_attack",
+   "packet_cap": null,
+   "file_sha256_1MB_12": "6bc4d97c4cd6",
+   "container": "pcap",
+   "packets_read_capped_100k": 16716,
+   "ip_packets": 16101,
+   "first_ts": 1732265393.529936,
+   "last_ts": 1732265515.33087,
+   "duration_s_over_scanned": 121.80093383789062,
+   "windows": 29322,
+   "benign_windows": 1355,
+   "attack_windows": 27967,
+   "cache_file": "results/comnet/extracted/win_0492162ea4d761f7.npz",
+   "top_src_talkers": [
+    [
+     "192.168.4.201",
+     9068
+    ],
+    [
+     "192.168.4.192",
+     3875
+    ],
+    [
+     "192.168.4.71",
+     1778
+    ],
+    [
+     "192.168.4.200",
+     1194
+    ],
+    [
+     "192.168.4.1",
+     40
+    ],
+    [
+     "192.168.4.101",
+     27
+    ],
+    [
+     "52.113.194.16",
+     17
+    ],
+    [
+     "34.117.188.166",
+     16
+    ],
+    [
+     "13.89.179.14",
+     12
+    ],
+    [
+     "192.168.4.191",
+     9
+    ]
+   ],
+   "top_dst_talkers": [
+    [
+     "192.168.4.192",
+     9038
+    ],
+    [
+     "192.168.4.201",
+     3889
+    ],
+    [
+     "192.168.4.200",
+     1790
+    ],
+    [
+     "192.168.4.71",
+     1068
+    ],
+    [
+     "52.113.194.16",
+     40
+    ],
+    [
+     "192.168.4.255",
+     34
+    ],
+    [
+     "224.0.0.251",
+     26
+    ],
+    [
+     "34.117.188.166",
+     26
+    ],
+    [
+     "13.89.179.14",
+     22
+    ],
+    [
+     "233.89.188.1",
+     19
+    ]
+   ]
+  },
+  {
+   "capture": "Malicious network traffic/sql_injection.pcap",
+   "role": "train",
+   "label": "web_attack",
+   "packet_cap": null,
+   "file_sha256_1MB_12": "66cd7317a461",
+   "container": "pcap",
+   "packets_read_capped_100k": 30710,
+   "ip_packets": 27386,
+   "first_ts": 1732262543.094069,
+   "last_ts": 1732263185.036042,
+   "duration_s_over_scanned": 641.9419729709625,
+   "windows": 93777,
+   "benign_windows": 7047,
+   "attack_windows": 86730,
+   "cache_file": "results/comnet/extracted/win_057fd90b79277fcc.npz",
+   "top_src_talkers": [
+    [
+     "192.168.4.71",
+     9270
+    ],
+    [
+     "192.168.4.201",
+     6904
+    ],
+    [
+     "192.168.4.200",
+     6727
+    ],
+    [
+     "192.168.4.192",
+     3478
+    ],
+    [
+     "192.168.4.1",
+     224
+    ],
+    [
+     "192.168.4.101",
+     99
+    ],
+    [
+     "52.113.194.16",
+     78
+    ],
+    [
+     "192.168.4.100",
+     59
+    ],
+    [
+     "43.145.10.205",
+     40
+    ],
+    [
+     "192.168.4.191",
+     33
+    ]
+   ],
+   "top_dst_talkers": [
+    [
+     "192.168.4.200",
+     9486
+    ],
+    [
+     "192.168.4.192",
+     6767
+    ],
+    [
+     "192.168.4.71",
+     5635
+    ],
+    [
+     "192.168.4.201",
+     3500
+    ],
+    [
+     "52.113.194.16",
+     186
+    ],
+    [
+     "224.0.0.251",
+     158
+    ],
+    [
+     "43.145.10.205",
+     126
+    ],
+    [
+     "192.168.4.255",
+     110
+    ],
+    [
+     "192.168.4.1",
+     106
+    ],
+    [
+     "233.89.188.1",
+     104
+    ]
+   ]
+  },
+  {
+   "capture": "Synthetic benign network traffic/Admin department network traffic/192.168.6.3.pcap",
+   "role": "test",
+   "label": "benign",
+   "packet_cap": 250000,
+   "file_sha256_1MB_12": "9c7ed7def53d",
+   "container": "pcap",
+   "packets_read_capped_100k": 100000,
+   "ip_packets": 87464,
+   "first_ts": 1729657541.844196,
+   "last_ts": 1729674377.605093,
+   "duration_s_over_scanned": 16835.760896921158,
+   "windows": 514496,
+   "benign_windows": 514496,
+   "attack_windows": 0,
+   "cache_file": "results/comnet/extracted/win_91b34aba69c73848.npz",
+   "top_src_talkers": [
+    [
+     "192.168.6.3",
+     25934
+    ],
+    [
+     "192.168.6.4",
+     18084
+    ],
+    [
+     "192.168.6.2",
+     17769
+    ],
+    [
+     "192.168.6.5",
+     6191
+    ],
+    [
+     "192.168.3.5",
+     5372
+    ],
+    [
+     "192.168.5.2",
+     4464
+    ],
+    [
+     "192.168.7.2",
+     4153
+    ],
+    [
+     "192.168.2.2",
+     3394
+    ],
+    [
+     "192.168.8.2",
+     2103
+    ]
+   ],
+   "top_dst_talkers": [
+    [
+     "192.168.6.3",
+     61349
+    ],
+    [
+     "192.168.6.2",
+     8918
+    ],
+    [
+     "192.168.6.4",
+     8651
+    ],
+    [
+     "192.168.6.5",
+     5284
+    ],
+    [
+     "192.168.7.2",
+     929
+    ],
+    [
+     "192.168.3.5",
+     661
+    ],
+    [
+     "192.168.5.2",
+     552
+    ],
+    [
+     "192.168.8.2",
+     463
+    ],
+    [
+     "192.168.2.2",
+     426
+    ],
+    [
+     "192.168.6.255",
+     231
+    ]
+   ]
+  },
+  {
+   "capture": "Synthetic benign network traffic/Teaching department network traffic/192.168.3.4.pcap",
+   "role": "test",
+   "label": "benign",
+   "packet_cap": 250000,
+   "file_sha256_1MB_12": "fe356a0fc34e",
+   "container": "pcap",
+   "packets_read_capped_100k": 100000,
+   "ip_packets": 93818,
+   "first_ts": 1729829020.130889,
+   "last_ts": 1729838423.882298,
+   "duration_s_over_scanned": 9403.751409053802,
+   "windows": 239216,
+   "benign_windows": 239216,
+   "attack_windows": 0,
+   "cache_file": "results/comnet/extracted/win_c9f9d907acbc451e.npz",
+   "top_src_talkers": [
+    [
+     "192.168.3.4",
+     31786
+    ],
+    [
+     "192.168.3.3",
+     18666
+    ],
+    [
+     "192.168.3.5",
+     16387
+    ],
+    [
+     "192.168.3.6",
+     6872
+    ],
+    [
+     "192.168.6.2",
+     6376
+    ],
+    [
+     "192.168.8.2",
+     5049
+    ],
+    [
+     "192.168.7.2",
+     3926
+    ],
+    [
+     "192.168.5.2",
+     3027
+    ],
+    [
+     "192.168.2.2",
+     1729
+    ]
+   ],
+   "top_dst_talkers": [
+    [
+     "192.168.3.4",
+     61913
+    ],
+    [
+     "192.168.3.3",
+     8449
+    ],
+    [
+     "192.168.3.5",
+     7419
+    ],
+    [
+     "192.168.8.2",
+     4249
+    ],
+    [
+     "192.168.7.2",
+     3256
+    ],
+    [
+     "192.168.6.2",
+     3189
+    ],
+    [
+     "192.168.3.6",
+     2801
+    ],
+    [
+     "192.168.5.2",
+     1514
+    ],
+    [
+     "192.168.2.2",
+     861
+    ],
+    [
+     "192.168.3.255",
+     167
+    ]
+   ]
+  },
+  {
+   "capture": "Malicious network traffic/ddos1.pcap",
+   "role": "test",
+   "label": "dos",
+   "packet_cap": 250000,
+   "file_sha256_1MB_12": "356811b78ac2",
+   "container": "pcap",
+   "packets_read_capped_100k": 100000,
+   "ip_packets": 99934,
+   "first_ts": 1732258003.305417,
+   "last_ts": 1732258018.284435,
+   "duration_s_over_scanned": 14.979017972946167,
+   "windows": 1249699,
+   "benign_windows": 119,
+   "attack_windows": 1249580,
+   "cache_file": "results/comnet/extracted/win_c2be0faee6149ce5.npz",
+   "top_src_talkers": [
+    [
+     "192.168.4.71",
+     178
+    ],
+    [
+     "192.168.4.200",
+     136
+    ],
+    [
+     "192.168.4.1",
+     4
+    ],
+    [
+     "55.243.86.149",
+     4
+    ],
+    [
+     "20.212.88.117",
+     2
+    ],
+    [
+     "93.158.237.9",
+     2
+    ],
+    [
+     "250.149.236.153",
+     2
+    ],
+    [
+     "149.127.78.139",
+     2
+    ],
+    [
+     "176.122.149.91",
+     2
+    ],
+    [
+     "69.24.117.1",
+     2
+    ]
+   ],
+   "top_dst_talkers": [
+    [
+     "192.168.4.249",
+     99612
+    ],
+    [
+     "192.168.4.200",
+     179
+    ],
+    [
+     "192.168.4.71",
+     131
+    ],
+    [
+     "20.249.168.121",
+     4
+    ],
+    [
+     "233.89.188.1",
+     2
+    ],
+    [
+     "255.255.255.255",
+     2
+    ],
+    [
+     "20.212.88.117",
+     2
+    ],
+    [
+     "162.159.200.123",
+     2
+    ]
+   ]
+  },
+  {
+   "capture": "Malicious network traffic/scan2_nikto.pcap",
+   "role": "test",
+   "label": "scanning",
+   "packet_cap": null,
+   "file_sha256_1MB_12": "c5e5cbb04a6b",
+   "container": "pcap",
+   "packets_read_capped_100k": 34617,
+   "ip_packets": 33930,
+   "first_ts": 1732258927.465654,
+   "last_ts": 1732259075.726986,
+   "duration_s_over_scanned": 148.2613320350647,
+   "windows": 21692,
+   "benign_windows": 1068,
+   "attack_windows": 20624,
+   "cache_file": "results/comnet/extracted/win_830401f1fcabc46d.npz",
+   "top_src_talkers": [
+    [
+     "192.168.4.201",
+     19458
+    ],
+    [
+     "192.168.4.192",
+     10793
+    ],
+    [
+     "192.168.4.71",
+     2112
+    ],
+    [
+     "192.168.4.200",
+     1421
+    ],
+    [
+     "192.168.4.1",
+     48
+    ],
+    [
+     "192.168.4.101",
+     18
+    ],
+    [
+     "52.113.194.16",
+     18
+    ],
+    [
+     "192.168.4.100",
+     18
+    ],
+    [
+     "52.123.170.114",
+     6
+    ],
+    [
+     "20.212.88.117",
+     5
+    ]
+   ],
+   "top_dst_talkers": [
+    [
+     "192.168.4.192",
+     19458
+    ],
+    [
+     "192.168.4.201",
+     10791
+    ],
+    [
+     "192.168.4.200",
+     2137
+    ],
+    [
+     "192.168.4.71",
+     1281
+    ],
+    [
+     "224.0.0.251",
+     48
+    ],
+    [
+     "52.113.194.16",
+     40
+    ],
+    [
+     "233.89.188.1",
+     24
+    ],
+    [
+     "255.255.255.255",
+     24
+    ],
+    [
+     "192.168.4.255",
+     17
+    ],
+    [
+     "20.249.168.121",
+     16
+    ]
+   ]
+  },
+  {
+   "capture": "Malicious network traffic/backdoor2.pcap",
+   "role": "test",
+   "label": "backdoor",
+   "packet_cap": null,
+   "file_sha256_1MB_12": "cf68fcf0c901",
+   "container": "pcap",
+   "packets_read_capped_100k": 49133,
+   "ip_packets": 42248,
+   "first_ts": 1732252165.014819,
+   "last_ts": 1732253632.897734,
+   "duration_s_over_scanned": 1467.882915019989,
+   "windows": 178616,
+   "benign_windows": 12553,
+   "attack_windows": 166063,
+   "cache_file": "results/comnet/extracted/win_9f552c3236a7813c.npz",
+   "top_src_talkers": [
+    [
+     "192.168.4.71",
+     20982
+    ],
+    [
+     "192.168.4.200",
+     16089
+    ],
+    [
+     "192.168.4.201",
+     1790
+    ],
+    [
+     "192.168.4.1",
+     572
+    ],
+    [
+     "192.168.4.249",
+     504
+    ],
+    [
+     "192.168.4.101",
+     250
+    ],
+    [
+     "52.113.194.16",
+     211
+    ],
+    [
+     "23.40.52.19",
+     206
+    ],
+    [
+     "13.107.42.16",
+     182
+    ],
+    [
+     "52.113.194.132",
+     179
+    ]
+   ],
+   "top_dst_talkers": [
+    [
+     "192.168.4.200",
+     22357
+    ],
+    [
+     "192.168.4.71",
+     12939
+    ],
+    [
+     "192.168.4.249",
+     1650
+    ],
+    [
+     "192.168.4.201",
+     578
+    ],
+    [
+     "52.113.194.16",
+     478
+    ],
+    [
+     "224.0.0.251",
+     340
+    ],
+    [
+     "23.40.52.19",
+     266
+    ],
+    [
+     "233.89.188.1",
+     238
+    ],
+    [
+     "255.255.255.255",
+     238
+    ],
+    [
+     "192.168.4.255",
+     237
+    ]
+   ]
+  },
+  {
+   "capture": "Malicious network traffic/ftp_password.pcap",
+   "role": "test",
+   "label": "password_attack",
+   "packet_cap": null,
+   "file_sha256_1MB_12": "3dcc424e4e1d",
+   "container": "pcap",
+   "packets_read_capped_100k": 6148,
+   "ip_packets": 5402,
+   "first_ts": 1732265144.541815,
+   "last_ts": 1732265294.279337,
+   "duration_s_over_scanned": 149.73752188682556,
+   "windows": 19962,
+   "benign_windows": 1313,
+   "attack_windows": 18649,
+   "cache_file": "results/comnet/extracted/win_fbec61ca5af17e45.npz",
+   "top_src_talkers": [
+    [
+     "192.168.4.71",
+     2190
+    ],
+    [
+     "192.168.4.200",
+     1567
+    ],
+    [
+     "192.168.4.201",
+     952
+    ],
+    [
+     "192.168.4.192",
+     476
+    ],
+    [
+     "192.168.4.1",
+     51
+    ],
+    [
+     "192.168.4.101",
+     23
+    ],
+    [
+     "13.89.179.11",
+     23
+    ],
+    [
+     "52.113.194.16",
+     22
+    ],
+    [
+     "13.89.178.27",
+     15
+    ],
+    [
+     "192.168.4.100",
+     13
+    ]
+   ],
+   "top_dst_talkers": [
+    [
+     "192.168.4.200",
+     2234
+    ],
+    [
+     "192.168.4.71",
+     1328
+    ],
+    [
+     "192.168.4.192",
+     950
+    ],
+    [
+     "192.168.4.201",
+     477
+    ],
+    [
+     "13.89.179.11",
+     54
+    ],
+    [
+     "52.113.194.16",
+     54
+    ],
+    [
+     "224.0.0.251",
+     32
+    ],
+    [
+     "13.89.178.27",
+     32
+    ],
+    [
+     "233.89.188.1",
+     24
+    ],
+    [
+     "255.255.255.255",
+     24
+    ]
+   ]
+  },
+  {
+   "capture": "Malicious network traffic/shellshock.pcap",
+   "role": "test",
+   "label": "web_attack",
+   "packet_cap": null,
+   "file_sha256_1MB_12": "cae6101079af",
+   "container": "pcap",
+   "packets_read_capped_100k": 12878,
+   "ip_packets": 11019,
+   "first_ts": 1732270322.442328,
+   "last_ts": 1732270672.093041,
+   "duration_s_over_scanned": 349.65071296691895,
+   "windows": 42613,
+   "benign_windows": 3237,
+   "attack_windows": 39376,
+   "cache_file": "results/comnet/extracted/win_71685e161e5db0d6.npz",
+   "top_src_talkers": [
+    [
+     "192.168.4.71",
+     5086
+    ],
+    [
+     "192.168.4.200",
+     3451
+    ],
+    [
+     "192.168.4.201",
+     1562
+    ],
+    [
+     "192.168.4.192",
+     460
+    ],
+    [
+     "192.168.4.1",
+     116
+    ],
+    [
+     "192.168.4.101",
+     53
+    ],
+    [
+     "52.113.194.16",
+     52
+    ],
+    [
+     "192.168.4.100",
+     35
+    ],
+    [
+     "52.123.168.170",
+     20
+    ],
+    [
+     "43.145.21.131",
+     15
+    ]
+   ],
+   "top_dst_talkers": [
+    [
+     "192.168.4.200",
+     5110
+    ],
+    [
+     "192.168.4.71",
+     3080
+    ],
+    [
+     "192.168.4.192",
+     1560
+    ],
+    [
+     "192.168.4.201",
+     455
+    ],
+    [
+     "52.113.194.16",
+     118
+    ],
+    [
+     "224.0.0.251",
+     82
+    ],
+    [
+     "192.168.4.255",
+     59
+    ],
+    [
+     "233.89.188.1",
+     57
+    ],
+    [
+     "255.255.255.255",
+     57
+    ],
+    [
+     "52.123.168.170",
+     54
+    ]
+   ]
+  }
+ ],
+ "host_overlap": {
+  "train_ip_count": 114,
+  "test_ip_count": 49909,
+  "overlapping_ips": [
+   "103.152.64.212",
+   "103.165.180.123",
+   "103.76.40.123",
+   "104.208.16.91",
+   "116.62.244.207",
+   "119.18.6.37",
+   "129.250.35.251",
+   "13.107.3.128",
+   "13.107.42.16",
+   "14.202.65.230",
+   "142.250.204.3",
+   "150.101.186.48",
+   "152.195.38.76",
+   "159.196.176.154",
+   "159.196.3.239",
+   "162.159.200.1",
+   "162.159.200.123",
+   "172.172.255.217",
+   "172.172.255.218",
+   "180.150.8.191",
+   "192.168.2.2",
+   "192.168.3.255",
+   "192.168.3.3",
+   "192.168.3.4",
+   "192.168.3.5",
+   "192.168.3.6",
+   "192.168.4.1",
+   "192.168.4.100",
+   "192.168.4.101",
+   "192.168.4.191",
+   "192.168.4.192",
+   "192.168.4.200",
+   "192.168.4.201",
+   "192.168.4.249",
+   "192.168.4.255",
+   "192.168.4.71",
+   "192.168.4.99",
+   "192.168.5.2",
+   "192.168.6.2",
+   "192.168.6.255",
+   "192.168.6.3",
+   "192.168.6.4",
+   "192.168.6.5",
+   "192.168.7.2",
+   "192.168.8.2",
+   "20.189.173.28",
+   "20.212.88.117",
+   "20.249.168.121",
+   "20.42.73.24",
+   "20.78.118.165",
+   "20.92.173.182",
+   "203.12.0.132",
+   "203.14.0.251",
+   "220.158.215.21",
+   "224.0.0.251",
+   "23.221.133.54",
+   "23.40.52.19",
+   "233.89.188.1",
+   "239.255.255.250",
+   "255.255.255.255",
+   "27.124.125.250",
+   "27.124.125.251",
+   "34.107.243.93",
+   "34.117.188.166",
+   "34.149.100.209",
+   "35.186.224.24",
+   "4.190.204.134",
+   "45.124.53.221",
+   "47.96.29.236",
+   "52.104.80.27",
+   "52.113.194.132",
+   "52.113.194.133",
+   "52.113.194.16",
+   "52.123.170.112",
+   "52.123.170.114",
+   "52.175.136.182"
+  ],
+  "overlapping_private_ips": [
+   "192.168.2.2",
+   "192.168.3.255",
+   "192.168.3.3",
+   "192.168.3.4",
+   "192.168.3.5",
+   "192.168.3.6",
+   "192.168.4.1",
+   "192.168.4.100",
+   "192.168.4.101",
+   "192.168.4.191",
+   "192.168.4.192",
+   "192.168.4.200",
+   "192.168.4.201",
+   "192.168.4.249",
+   "192.168.4.255",
+   "192.168.4.71",
+   "192.168.4.99",
+   "192.168.5.2",
+   "192.168.6.2",
+   "192.168.6.255",
+   "192.168.6.3",
+   "192.168.6.4",
+   "192.168.6.5",
+   "192.168.7.2",
+   "192.168.8.2"
+  ],
+  "any_host_in_both_roles": true,
+  "note": "IPv4 endpoints observed within the first 100k packets per file. Private (RFC1918) overlaps are lab hosts shared across roles; public overlaps are internet background services."
+ },
+ "attack_family_overlap": {
+  "train": [
+   "backdoor",
+   "benign",
+   "dos",
+   "password_attack",
+   "scanning",
+   "web_attack"
+  ],
+  "test": [
+   "backdoor",
+   "benign",
+   "dos",
+   "password_attack",
+   "scanning",
+   "web_attack"
+  ],
+  "overlap": [
+   "backdoor",
+   "benign",
+   "dos",
+   "password_attack",
+   "scanning",
+   "web_attack"
+  ]
+ },
+ "time_range_overlap_train_x_test": [
+  {
+   "train": "Synthetic benign network traffic/Admin department network traffic/192.168.6.2.pcap",
+   "test": "Synthetic benign network traffic/Admin department network traffic/192.168.6.3.pcap",
+   "overlap_s": 16301.440519094467
+  },
+  {
+   "train": "Synthetic benign network traffic/Teaching department network traffic/192.168.3.3.pcap",
+   "test": "Synthetic benign network traffic/Teaching department network traffic/192.168.3.4.pcap",
+   "overlap_s": 8113.931186914444
+  }
+ ],
+ "label_granularity_heuristic": {
+  "description": "HEURISTIC, not ground truth: dominant attacker/victim IP pair = most packet-heavy unordered IP pair in the first 100k packets; packets/5-tuples not touching either IP of that pair are counted as benign background labelled attack.",
+  "per_capture": {
+   "Malicious network traffic/ddos1.pcap": {
+    "label": "dos",
+    "top_ip_pairs_pkts": [
+     {
+      "pair": [
+       "192.168.4.200",
+       "192.168.4.71"
+      ],
+      "packets": 306
+     },
+     {
+      "pair": [
+       "192.168.4.200",
+       "20.249.168.121"
+      ],
+      "packets": 5
+     },
+     {
+      "pair": [
+       "192.168.4.200",
+       "20.212.88.117"
+      ],
+      "packets": 4
+     }
+    ],
+    "attack_pair_ips": [
+     "192.168.4.200",
+     "192.168.4.71"
+    ],
+    "top_pair_pkt_share_pct": 0.3062020933816319,
+    "pair_heuristic_reliable": false,
+    "ip_packets_scanned": 99934,
+    "pkt_share_not_involving_attack_pair_pct": 99.68178998138771,
+    "distinct_5tuples": 49838,
+    "5tuple_share_not_involving_attack_pair_pct": 99.94381797022352,
+    "victim_ip_variant": {
+     "victim_ip_top_dst": "192.168.4.249",
+     "victim_dst_pkts": 99612,
+     "pkt_share_not_involving_victim_pct": 0.32221266035583485,
+     "5tuple_share_not_involving_victim_pct": 0.06420803403025803
+    }
+   },
+   "Malicious network traffic/scan2_nikto.pcap": {
+    "label": "scanning",
+    "top_ip_pairs_pkts": [
+     {
+      "pair": [
+       "192.168.4.192",
+       "192.168.4.201"
+      ],
+      "packets": 30249
+     },
+     {
+      "pair": [
+       "192.168.4.200",
+       "192.168.4.71"
+      ],
+      "packets": 3357
+     },
+     {
+      "pair": [
+       "192.168.4.200",
+       "52.113.194.16"
+      ],
+      "packets": 58
+     }
+    ],
+    "attack_pair_ips": [
+     "192.168.4.192",
+     "192.168.4.201"
+    ],
+    "top_pair_pkt_share_pct": 89.15119363395226,
+    "pair_heuristic_reliable": true,
+    "ip_packets_scanned": 33930,
+    "pkt_share_not_involving_attack_pair_pct": 10.842911877394636,
+    "distinct_5tuples": 352,
+    "5tuple_share_not_involving_attack_pair_pct": 35.79545454545455,
+    "victim_ip_variant": {
+     "victim_ip_top_dst": "192.168.4.192",
+     "victim_dst_pkts": 19458,
+     "pkt_share_not_involving_victim_pct": 10.842911877394636,
+     "5tuple_share_not_involving_victim_pct": 35.79545454545455
+    }
+   },
+   "Malicious network traffic/backdoor2.pcap": {
+    "label": "backdoor",
+    "top_ip_pairs_pkts": [
+     {
+      "pair": [
+       "192.168.4.200",
+       "192.168.4.71"
+      ],
+      "packets": 33401
+     },
+     {
+      "pair": [
+       "192.168.4.201",
+       "192.168.4.249"
+      ],
+      "packets": 2154
+     },
+     {
+      "pair": [
+       "192.168.4.200",
+       "52.113.194.16"
+      ],
+      "packets": 689
+     }
+    ],
+    "attack_pair_ips": [
+     "192.168.4.200",
+     "192.168.4.71"
+    ],
+    "top_pair_pkt_share_pct": 79.05936375686423,
+    "pair_heuristic_reliable": true,
+    "ip_packets_scanned": 42248,
+    "pkt_share_not_involving_attack_pair_pct": 7.768415072902859,
+    "distinct_5tuples": 883,
+    "5tuple_share_not_involving_attack_pair_pct": 17.440543601359003,
+    "victim_ip_variant": {
+     "victim_ip_top_dst": "192.168.4.200",
+     "victim_dst_pkts": 22357,
+     "pkt_share_not_involving_victim_pct": 8.999242567695513,
+     "5tuple_share_not_involving_victim_pct": 20.15855039637599
+    }
+   },
+   "Malicious network traffic/ftp_password.pcap": {
+    "label": "password_attack",
+    "top_ip_pairs_pkts": [
+     {
+      "pair": [
+       "192.168.4.200",
+       "192.168.4.71"
+      ],
+      "packets": 3431
+     },
+     {
+      "pair": [
+       "192.168.4.192",
+       "192.168.4.201"
+      ],
+      "packets": 1425
+     },
+     {
+      "pair": [
+       "13.89.179.11",
+       "192.168.4.200"
+      ],
+      "packets": 77
+     }
+    ],
+    "attack_pair_ips": [
+     "192.168.4.200",
+     "192.168.4.71"
+    ],
+    "top_pair_pkt_share_pct": 63.513513513513516,
+    "pair_heuristic_reliable": true,
+    "ip_packets_scanned": 5402,
+    "pkt_share_not_involving_attack_pair_pct": 28.02665679378008,
+    "distinct_5tuples": 250,
+    "5tuple_share_not_involving_attack_pair_pct": 46.8,
+    "victim_ip_variant": {
+     "victim_ip_top_dst": "192.168.4.200",
+     "victim_dst_pkts": 2234,
+     "pkt_share_not_involving_victim_pct": 29.637171417993336,
+     "5tuple_share_not_involving_victim_pct": 58.0
+    }
+   },
+   "Malicious network traffic/shellshock.pcap": {
+    "label": "web_attack",
+    "top_ip_pairs_pkts": [
+     {
+      "pair": [
+       "192.168.4.200",
+       "192.168.4.71"
+      ],
+      "packets": 7950
+     },
+     {
+      "pair": [
+       "192.168.4.192",
+       "192.168.4.201"
+      ],
+      "packets": 2013
+     },
+     {
+      "pair": [
+       "192.168.4.200",
+       "52.113.194.16"
+      ],
+      "packets": 170
+     }
+    ],
+    "attack_pair_ips": [
+     "192.168.4.200",
+     "192.168.4.71"
+    ],
+    "top_pair_pkt_share_pct": 72.1481078137762,
+    "pair_heuristic_reliable": true,
+    "ip_packets_scanned": 11019,
+    "pkt_share_not_involving_attack_pair_pct": 20.346673926853615,
+    "distinct_5tuples": 262,
+    "5tuple_share_not_involving_attack_pair_pct": 20.610687022900763,
+    "victim_ip_variant": {
+     "victim_ip_top_dst": "192.168.4.200",
+     "victim_dst_pkts": 5110,
+     "pkt_share_not_involving_victim_pct": 22.306924403303384,
+     "5tuple_share_not_involving_victim_pct": 31.297709923664122
+    }
+   }
+  }
+ }
+}

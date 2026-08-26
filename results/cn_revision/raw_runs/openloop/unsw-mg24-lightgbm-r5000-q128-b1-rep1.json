@@ -1,0 +1,176 @@
+{
+ "mode": "window_open_loop_replay",
+ "schedule_hash": "affa2f31d7124fb6",
+ "schedule_meta": {
+  "rate_wps": 5000.0,
+  "n_events": 50000,
+  "arrival_process": "deterministic"
+ },
+ "scheduled": 50000,
+ "enqueue_attempted": 50000,
+ "admitted": 16057,
+ "dropped": 33943,
+ "completed_by_end": 15928,
+ "in_service_at_end": 1,
+ "residual_at_end": 128,
+ "completed_during_drain": 129,
+ "residual_after_drain": 0,
+ "drain_timeout_s": 5.0,
+ "offered_ratio": 1.0,
+ "admission_ratio": 0.32114,
+ "completion_by_end_ratio": 0.31856,
+ "final_completion_ratio": 0.32114,
+ "drop_ratio": 0.67886,
+ "target_rate_wps": 5000.0,
+ "achieved_attempt_rate_wps": 5000.10000200004,
+ "producer_lateness_ms": {
+  "p50": 9.7e-05,
+  "p95": 0.000191,
+  "p99": 0.00025601000000000204,
+  "p999": 0.011099439000001685,
+  "severely_late_pct_gt5ms": 0.0
+ },
+ "producer_rate_ok": true,
+ "e2e_ms_completed_by_end": {
+  "p50": 79.6634485,
+  "p95": 81.5847861,
+  "p99": 120.90282975999999,
+  "p999": 122.00159915100001,
+  "mean": 80.4154259001758,
+  "n": 15928
+ },
+ "deadline_miss_among_admitted": {
+  "1ms": 1.0,
+  "5ms": 1.0,
+  "10ms": 0.9995640530609703,
+  "50ms": 0.9937099084511428,
+  "100ms": 0.03549853646384754
+ },
+ "deadline_miss_among_offered": {
+  "1ms": 1.0,
+  "5ms": 1.0,
+  "10ms": 0.99986,
+  "50ms": 0.99798,
+  "100ms": 0.69026
+ },
+ "batch": {
+  "size_trigger": 1,
+  "timeout_ms": null,
+  "n_batches": 16057,
+  "eff_batch_mean": 1.0,
+  "eff_batch_p50": 1.0,
+  "eff_batch_p95": 1.0,
+  "partial_batch_pct": 0.0
+ },
+ "alerts": 112,
+ "producer_core": 4,
+ "worker_core": 2,
+ "experiment_id": "unsw-mg24-lightgbm-r5000-q128-b1-rep1",
+ "dataset": "unsw-mg24",
+ "model": "lightgbm",
+ "seed": 42,
+ "repeat": 1,
+ "queue_capacity": 128,
+ "setup_sec": 11.317332983016968,
+ "thread_state": {
+  "model_blas_threads": 1,
+  "pinned_cores": [
+   2
+  ]
+ },
+ "status": "ok",
+ "environment": {
+  "timestamp": "2026-08-14T19:10:42+0900",
+  "hostname": "measurement-host",
+  "os": "Linux 6.17.0-29-generic",
+  "kernel_version": "#29~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Mon May 11 10:30:58 UTC 2",
+  "cpu_model": "Intel(R) Core(TM) i9-10850K CPU @ 3.60GHz",
+  "cpu_physical_cores": 10,
+  "cpu_logical_cores": 20,
+  "ram_total_bytes": 33507057664,
+  "python": "3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]",
+  "python_executable": "<VENV>/bin/python3",
+  "packages": {
+   "numpy": "2.4.3",
+   "pandas": "3.0.2",
+   "sklearn": "1.8.0",
+   "xgboost": "3.2.0",
+   "lightgbm": "4.6.0",
+   "catboost": "1.2.10",
+   "dpkt": "1.9.8",
+   "scapy": "2.7.0",
+   "psutil": "7.2.2",
+   "joblib": "1.5.3",
+   "torch": "2.6.0+cu124"
+  },
+  "blas_openmp": [
+   {
+    "user_api": "blas",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "prefix": "libscipy_openblas",
+    "filepath": "<VENV>/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-ff84a88b.so",
+    "version": "0.3.31.dev",
+    "threading_layer": "pthreads",
+    "architecture": "Haswell"
+   },
+   {
+    "user_api": "blas",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "prefix": "libscipy_openblas",
+    "filepath": "<VENV>/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+    "version": "0.3.30",
+    "threading_layer": "pthreads",
+    "architecture": "Haswell"
+   },
+   {
+    "user_api": "openmp",
+    "internal_api": "openmp",
+    "num_threads": 1,
+    "prefix": "libgomp",
+    "filepath": "<VENV>/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+    "version": null
+   },
+   {
+    "user_api": "openmp",
+    "internal_api": "openmp",
+    "num_threads": 1,
+    "prefix": "libgomp",
+    "filepath": "/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0",
+    "version": null
+   },
+   {
+    "user_api": "openmp",
+    "internal_api": "openmp",
+    "num_threads": 1,
+    "prefix": "libgomp",
+    "filepath": "<VENV>/lib/python3.12/site-packages/torch/lib/libgomp-a34b3233.so.1",
+    "version": null
+   }
+  ],
+  "thread_env": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1"
+  },
+  "cpu_affinity": [
+   2
+  ],
+  "frequency_governor": "powersave",
+  "turbo_no_turbo": "0",
+  "gpus_present_but_unused": [
+   "NVIDIA GeForce RTX 3080, 10240 MiB, 580.159.03"
+  ],
+  "git_revision": null,
+  "command": "<REPO>/scripts/run_cn_rev_cell.py --spec {\"name\": \"unsw-mg24-lightgbm-r5000-q128-b1-rep1\", \"dataset\": \"unsw-mg24\", \"model\": \"lightgbm\", \"rate\": 5000, \"queue_capacity\": 128, \"batch_size\": 1, \"repeat\": 1, \"seed\": 42, \"_start\": \"2026-08-14T19:10:28\"} --out <REPO>/results/cn_revision/raw_runs/openloop/unsw-mg24-lightgbm-r5000-q128-b1-rep1.json",
+  "loadavg_1_5_15": [
+   2.5712890625,
+   2.67529296875,
+   2.5205078125
+  ]
+ },
+ "started": "2026-08-14T19:10:28",
+ "ended": "2026-08-14T19:10:42"
+}

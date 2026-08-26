@@ -1,0 +1,50 @@
+# Citation metadata for the AI-IDS-Analyzer software release.
+# The associated article ("AI-IDS-Analyzer: A Deployment-Oriented
+# Streaming Evaluation Framework for Network Intrusion Detection") is
+# under submission to Computer Networks; no DOI exists yet. Update
+# `preferred-citation` with the article DOI upon acceptance. The
+# repository URL below is the confirmed public home of this release.
+# Software contributors are identical to the paper's author list
+# (see docs/CITATION_AND_CONTRIBUTORS.md).
+cff-version: 1.2.0
+repository-code: "https://github.com/MyeongHaHwang/AI-IDS-Analyzer"
+url: "https://github.com/MyeongHaHwang/AI-IDS-Analyzer"
+message: >-
+  If you use this software, please cite it using the metadata below.
+type: software
+title: "AI-IDS-Analyzer"
+version: "1.0.0"
+date-released: "2026-08-16"
+license: Apache-2.0
+authors:
+  - family-names: Hwang
+    given-names: Myeong-Ha
+    affiliation: "Digital Solution Laboratory, Korea Electric Power Research Institute (KEPRI)"
+  - family-names: Joo
+    given-names: Jeonghyun
+    affiliation: "Digital Solution Laboratory, Korea Electric Power Research Institute (KEPRI)"
+  - family-names: Kang
+    given-names: Heewoon
+    affiliation: "Digital Solution Laboratory, Korea Electric Power Research Institute (KEPRI)"
+  - family-names: Jin
+    given-names: HyeJeong
+    affiliation: "Sungkyunkwan University"
+  - family-names: Kwon
+    given-names: YooJin
+    affiliation: "Digital Solution Laboratory, Korea Electric Power Research Institute (KEPRI)"
+  - family-names: Lee
+    given-names: Hyunwoo
+    affiliation: "Korea Institute of Energy Technology (KENTECH)"
+abstract: >-
+  A deployment-oriented streaming evaluation framework for network
+  intrusion detection: causal window construction, open-loop offered
+  load with bounded tail-drop queues and exact per-event accounting,
+  timeout-aware micro-batching, and detection-quality evaluation across
+  eight public IDS corpora, with a published-results registry and
+  result-to-artefact verification tooling.
+keywords:
+  - network intrusion detection
+  - streaming evaluation
+  - tail latency
+  - bounded queues
+  - reproducibility

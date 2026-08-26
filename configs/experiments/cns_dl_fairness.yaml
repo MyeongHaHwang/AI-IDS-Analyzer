@@ -1,0 +1,27 @@
+# CnS DL fairness audit (priority B).
+# Status: configuration-only stub; full HPO sweep was not executed inside
+# the revision window because TF cannot use the local RTX 3080 in this
+# environment, making per-cell training prohibitively slow.
+experiment: dl_fairness_audit
+description: |
+  Compact random-search hyper-parameter audit for the DNN/CNN/LSTM/RNN
+  baselines so the manuscript can document that the deep-learning collapses
+  are not under-tuning artefacts.
+seeds: [42, 43, 44]
+datasets: [nsl-kdd, ton-iot, unsw-mg24, unsw-nb15]
+models: [feedforward, cnn, lstm, rnn]
+search_space:
+  learning_rate: [1.0e-4, 3.0e-4, 1.0e-3, 3.0e-3]
+  batch_size: [256, 512, 1024]
+  hidden_dim: [64, 128, 256]
+  num_layers: [2, 3]
+  dropout: [0.0, 0.1, 0.3]
+  class_weight: [false, true]
+  epochs: 50
+  early_stopping_patience: 10
+status: pending
+notes: |
+  Implementing this audit requires the framework's Keras/TF training path
+  to be re-driven on the same host that runs the paper-suite's GPU
+  experiments. The paper currently documents the under-tuning caveat
+  explicitly so the omission is transparent.

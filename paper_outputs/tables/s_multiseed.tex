@@ -1,0 +1,27 @@
+% AUTO-GENERATED — do not edit
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{llrrrrr}
+\caption{Retraining variance of the evaluation-harness configurations: five deterministic seeds (42--46), fixed training data (initialization/algorithmic randomness only --- distinct from bootstrap resampling of training rows). These are freshly fitted evaluation-harness models (the same fitting path as the causal-ablation L-L configurations; seed-42 Mirai values match that table exactly), NOT the historical framework bundles of the detection-quality tables --- this table therefore measures seed sensitivity of the harness configuration, not seed variance around the framework point estimates, and the two must not be compared cell-to-cell. Deterministic learners legitimately show $\approx$0 variance.}\label{tab:s_multiseed}\\
+\toprule
+Dataset & Model & Seeds & mF1 mean & mF1 sd & bF1 mean & bF1 sd \\
+\midrule
+\endfirsthead
+\toprule
+Dataset & Model & Seeds & mF1 mean & mF1 sd & bF1 mean & bF1 sd \\
+\midrule
+\endhead
+Mirai & CB & 5 & 98.98 & 0.074 & 98.92 & 0.057 \\
+Mirai & DT & 5 & 91.79 & 0.149 & 91.83 & 0.138 \\
+Mirai & LGBM & 5 & 99.76 & 0.000 & 99.73 & 0.000 \\
+Mirai & LR & 5 & 97.13 & 0.000 & 97.23 & 0.000 \\
+Mirai & RF & 5 & 96.98 & 0.586 & 96.61 & 0.605 \\
+Mirai & XGB & 5 & 98.77 & 0.000 & 98.78 & 0.000 \\
+NSL-KDD & CB & 5 & 16.99 & 1.054 & 68.83 & 0.705 \\
+NSL-KDD & DT & 5 & 14.53 & 0.681 & 71.32 & 2.256 \\
+NSL-KDD & LGBM & 5 & 5.91 & 0.000 & 74.31 & 0.000 \\
+NSL-KDD & LR & 5 & 16.96 & 0.000 & 67.42 & 0.000 \\
+NSL-KDD & RF & 5 & 16.53 & 0.095 & 65.80 & 0.256 \\
+NSL-KDD & XGB & 5 & 19.78 & 0.000 & 68.67 & 0.000 \\
+\bottomrule
+\end{longtable}
+}

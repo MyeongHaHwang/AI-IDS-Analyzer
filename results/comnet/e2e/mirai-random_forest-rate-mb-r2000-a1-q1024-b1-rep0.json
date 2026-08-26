@@ -1,0 +1,160 @@
+{
+ "mode": "rate",
+ "arrival_process": "deterministic",
+ "offered_rate_target_wps": 2000,
+ "accel": 1.0,
+ "queue_capacity": 1024,
+ "batch_size": 1,
+ "workers": 1,
+ "duration_sec": 10.0,
+ "warmup_sec": 2.0,
+ "run_wall_sec": 16.063123142928816,
+ "arrived": 23992,
+ "offered_rate_achieved_wps": 1493.6074253132756,
+ "served": 1602,
+ "achieved_rate_wps": 99.73153948615652,
+ "service_ratio": 0.06677225741913971,
+ "alerts": 200,
+ "predictions": 1602,
+ "queue": {
+  "capacity": 1024,
+  "queue_drops": 21785,
+  "enqueued": 2207,
+  "max_backlog": 1024,
+  "mean_backlog": 1000.7121540513505,
+  "residual_backlog": 604
+ },
+ "queue_drop_ratio": 0.9080110036678893,
+ "measured_events": 378,
+ "latency_ms": {
+  "e2e_p50": 10320.276809914503,
+  "e2e_p95": 10615.122558595613,
+  "e2e_p99": 10752.28361948859,
+  "e2e_p999": 10783.252748322091,
+  "e2e_mean": 10347.633219834679,
+  "queue_wait_p50": 10270.314321562182,
+  "queue_wait_p99": 10362.682137492811,
+  "infer_p50": 9.651233500335366,
+  "infer_p99": 10.25680180406198,
+  "feature_p50": 0.0,
+  "feature_p99": 0.0
+ },
+ "deadline_miss_ratio": {
+  "1ms": 1.0,
+  "5ms": 1.0,
+  "10ms": 1.0,
+  "50ms": 1.0,
+  "100ms": 1.0
+ },
+ "cpu_percent_mean": 106.4095238095238,
+ "cpu_percent_max": 137.5,
+ "seed": 42,
+ "dataset": "mirai",
+ "model": "random_forest",
+ "parser_mode": "window-replay (features pre-extracted by the same pipeline)",
+ "trace": "data/mirai/test.pcap",
+ "repeat": 0,
+ "setup_sec": 0.0015141963958740234,
+ "peak_rss_bytes": 207409152,
+ "thread_state": {
+  "model_blas_threads": 1,
+  "pinned_cores": [
+   2,
+   3
+  ]
+ },
+ "model_bundle": "runs/comnet_models/mirai-random_forest-s42.joblib",
+ "environment": {
+  "timestamp": "2026-08-14T04:10:34+0900",
+  "hostname": "measurement-host",
+  "os": "Linux 6.17.0-29-generic",
+  "kernel_version": "#29~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Mon May 11 10:30:58 UTC 2",
+  "cpu_model": "Intel(R) Core(TM) i9-10850K CPU @ 3.60GHz",
+  "cpu_physical_cores": 10,
+  "cpu_logical_cores": 20,
+  "ram_total_bytes": 33507057664,
+  "python": "3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]",
+  "python_executable": "<VENV>/bin/python3",
+  "packages": {
+   "numpy": "2.4.3",
+   "pandas": "3.0.2",
+   "sklearn": "1.8.0",
+   "xgboost": "3.2.0",
+   "lightgbm": "4.6.0",
+   "catboost": "1.2.10",
+   "dpkt": "1.9.8",
+   "scapy": "2.7.0",
+   "psutil": "7.2.2",
+   "joblib": "1.5.3",
+   "torch": "2.6.0+cu124"
+  },
+  "blas_openmp": [
+   {
+    "user_api": "blas",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "prefix": "libscipy_openblas",
+    "filepath": "<VENV>/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-ff84a88b.so",
+    "version": "0.3.31.dev",
+    "threading_layer": "pthreads",
+    "architecture": "Haswell"
+   },
+   {
+    "user_api": "blas",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "prefix": "libscipy_openblas",
+    "filepath": "<VENV>/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+    "version": "0.3.30",
+    "threading_layer": "pthreads",
+    "architecture": "Haswell"
+   },
+   {
+    "user_api": "openmp",
+    "internal_api": "openmp",
+    "num_threads": 1,
+    "prefix": "libgomp",
+    "filepath": "<VENV>/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+    "version": null
+   },
+   {
+    "user_api": "openmp",
+    "internal_api": "openmp",
+    "num_threads": 1,
+    "prefix": "libgomp",
+    "filepath": "/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0",
+    "version": null
+   },
+   {
+    "user_api": "openmp",
+    "internal_api": "openmp",
+    "num_threads": 1,
+    "prefix": "libgomp",
+    "filepath": "<VENV>/lib/python3.12/site-packages/torch/lib/libgomp-a34b3233.so.1",
+    "version": null
+   }
+  ],
+  "thread_env": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1"
+  },
+  "cpu_affinity": [
+   2,
+   3
+  ],
+  "frequency_governor": "powersave",
+  "turbo_no_turbo": "0",
+  "gpus_present_but_unused": [
+   "NVIDIA GeForce RTX 3080, 10240 MiB, 580.159.03"
+  ],
+  "git_revision": null,
+  "command": "<REPO>/scripts/run_comnet_e2e_streaming.py --spec {\"dataset\": \"mirai\", \"model\": \"random_forest\", \"mode\": \"rate\", \"rate\": 2000, \"accel\": 1.0, \"queue_capacity\": 1024, \"batch_size\": 1, \"duration_sec\": 10.0, \"warmup_sec\": 2.0, \"repeat\": 0, \"seed\": 42} --out <REPO>/results/comnet/e2e/mirai-random_forest-rate-mb-r2000-a1-q1024-b1-rep0.json",
+  "loadavg_1_5_15": [
+   3.0185546875,
+   2.04931640625,
+   1.91650390625
+  ]
+ }
+}

@@ -1,0 +1,19 @@
+# CnS Constrained feature-level adversarial robustness.
+# Driver: scripts/run_cns_robustness.py
+experiment: robustness
+description: |
+  Random uniform perturbation on mutable features only, scaled by
+  per-feature [1%, 99%] training-quantile range. Immutable feature lists
+  are dataset-specific (see src/evaluation/robustness.py).
+seeds: [42]
+perturb_seeds: [42, 43]
+datasets: [nsl-kdd, unsw-nb15, ton-iot, unsw-mg24, mirai]
+models: [random_forest, xgboost, lightgbm, catboost, decision_tree]
+epsilons: [0.0, 0.01, 0.03, 0.05, 0.10]
+sampling:
+  max_train: 12000
+  max_test: 8000
+output:
+  dir: results/cns/robustness
+  table: paper/cns/tables/table_adversarial_robustness.tex
+  figure: paper/cns/figures/fig_adversarial_robustness_curve.pdf

@@ -1,0 +1,176 @@
+{
+ "mode": "pcap_full_pipeline",
+ "schedule_hash": "a50695a6b2a1d278",
+ "schedule_meta": {
+  "accel": 1.0,
+  "n_events": 4870,
+  "max_span_s": 60.0
+ },
+ "scheduled": 4870,
+ "enqueue_attempted": 4870,
+ "admitted": 3619,
+ "dropped": 1251,
+ "completed_by_end": 3611,
+ "in_service_at_end": 0,
+ "residual_at_end": 8,
+ "completed_during_drain": 8,
+ "residual_after_drain": 0,
+ "drain_timeout_s": 5.0,
+ "offered_ratio": 1.0,
+ "admission_ratio": 0.7431211498973306,
+ "completion_by_end_ratio": 0.7414784394250513,
+ "final_completion_ratio": 0.7431211498973306,
+ "drop_ratio": 0.2568788501026694,
+ "target_rate_wps": null,
+ "achieved_attempt_rate_wps": 491.91966108135756,
+ "producer_lateness_ms": {
+  "p50": 15.8955985,
+  "p95": 71.61740645,
+  "p99": 88.09450445000003,
+  "p999": 92.34207983000003,
+  "severely_late_pct_gt5ms": 65.564681724846
+ },
+ "producer_rate_ok": true,
+ "e2e_ms_completed_by_end": {
+  "p50": 109.022736,
+  "p95": 540.8593510000001,
+  "p99": 568.9622787,
+  "p999": 584.9555649900002,
+  "mean": 212.55332614372747,
+  "n": 3611
+ },
+ "deadline_miss_among_admitted": {
+  "1ms": 1.0,
+  "5ms": 0.9428018789720918,
+  "10ms": 0.7623652942801878,
+  "50ms": 0.5332964907432992,
+  "100ms": 0.5059408676429953
+ },
+ "deadline_miss_among_offered": {
+  "1ms": 1.0,
+  "5ms": 0.9574948665297741,
+  "10ms": 0.8234086242299795,
+  "50ms": 0.653182751540041,
+  "100ms": 0.6328542094455852
+ },
+ "batch": {
+  "size_trigger": 1,
+  "timeout_ms": null,
+  "n_batches": 3619,
+  "eff_batch_mean": 1.0,
+  "eff_batch_p50": 1.0,
+  "eff_batch_p95": 1.0,
+  "partial_batch_pct": 0.0
+ },
+ "alerts": 2349,
+ "producer_core": 4,
+ "worker_core": 2,
+ "experiment_id": "pipe-mirai-test-xgboost-rep3",
+ "dataset": "mirai",
+ "model": "xgboost",
+ "seed": 42,
+ "repeat": 3,
+ "queue_capacity": 1024,
+ "setup_sec": 10.400703191757202,
+ "thread_state": {
+  "model_blas_threads": 1,
+  "pinned_cores": [
+   2
+  ]
+ },
+ "status": "ok",
+ "environment": {
+  "timestamp": "2026-08-14T19:41:27+0900",
+  "hostname": "measurement-host",
+  "os": "Linux 6.17.0-29-generic",
+  "kernel_version": "#29~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Mon May 11 10:30:58 UTC 2",
+  "cpu_model": "Intel(R) Core(TM) i9-10850K CPU @ 3.60GHz",
+  "cpu_physical_cores": 10,
+  "cpu_logical_cores": 20,
+  "ram_total_bytes": 33507057664,
+  "python": "3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]",
+  "python_executable": "<VENV>/bin/python3",
+  "packages": {
+   "numpy": "2.4.3",
+   "pandas": "3.0.2",
+   "sklearn": "1.8.0",
+   "xgboost": "3.2.0",
+   "lightgbm": "4.6.0",
+   "catboost": "1.2.10",
+   "dpkt": "1.9.8",
+   "scapy": "2.7.0",
+   "psutil": "7.2.2",
+   "joblib": "1.5.3",
+   "torch": "2.6.0+cu124"
+  },
+  "blas_openmp": [
+   {
+    "user_api": "blas",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "prefix": "libscipy_openblas",
+    "filepath": "<VENV>/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-ff84a88b.so",
+    "version": "0.3.31.dev",
+    "threading_layer": "pthreads",
+    "architecture": "Haswell"
+   },
+   {
+    "user_api": "blas",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "prefix": "libscipy_openblas",
+    "filepath": "<VENV>/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+    "version": "0.3.30",
+    "threading_layer": "pthreads",
+    "architecture": "Haswell"
+   },
+   {
+    "user_api": "openmp",
+    "internal_api": "openmp",
+    "num_threads": 1,
+    "prefix": "libgomp",
+    "filepath": "<VENV>/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+    "version": null
+   },
+   {
+    "user_api": "openmp",
+    "internal_api": "openmp",
+    "num_threads": 1,
+    "prefix": "libgomp",
+    "filepath": "/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0",
+    "version": null
+   },
+   {
+    "user_api": "openmp",
+    "internal_api": "openmp",
+    "num_threads": 1,
+    "prefix": "libgomp",
+    "filepath": "<VENV>/lib/python3.12/site-packages/torch/lib/libgomp-a34b3233.so.1",
+    "version": null
+   }
+  ],
+  "thread_env": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1"
+  },
+  "cpu_affinity": [
+   2
+  ],
+  "frequency_governor": "powersave",
+  "turbo_no_turbo": "0",
+  "gpus_present_but_unused": [
+   "NVIDIA GeForce RTX 3080, 10240 MiB, 580.159.03"
+  ],
+  "git_revision": null,
+  "command": "<REPO>/scripts/run_cn_rev_cell.py --spec {\"name\": \"pipe-mirai-test-xgboost-rep3\", \"dataset\": \"mirai\", \"model\": \"xgboost\", \"mode\": \"pcap_full_pipeline\", \"accel\": 1.0, \"queue_capacity\": 1024, \"batch_size\": 1, \"repeat\": 3, \"seed\": 42, \"_start\": \"2026-08-14T19:41:14\"} --out <REPO>/results/cn_revision/raw_runs/openloop/pipe-mirai-test-xgboost-rep3.json",
+  "loadavg_1_5_15": [
+   1.7216796875,
+   2.3662109375,
+   2.46533203125
+  ]
+ },
+ "started": "2026-08-14T19:41:14",
+ "ended": "2026-08-14T19:41:27"
+}

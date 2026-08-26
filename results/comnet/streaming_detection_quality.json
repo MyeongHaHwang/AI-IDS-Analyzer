@@ -1,0 +1,62 @@
+[
+ {
+  "trace": "mirai-test",
+  "model": "catboost",
+  "view": "binary",
+  "served": 1379,
+  "bin_f1_pct": 97.87,
+  "bin_fpr_pct": 1.15,
+  "bin_fnr_pct": 1.67,
+  "note": "served windows only; drops excluded; CB cells re-run post label fix"
+ },
+ {
+  "trace": "mirai-test",
+  "model": "decision_tree",
+  "view": "binary",
+  "served": 1379,
+  "bin_f1_pct": 71.38,
+  "bin_fpr_pct": 15.02,
+  "bin_fnr_pct": 25.48,
+  "note": "served windows only; drops excluded; CB cells re-run post label fix"
+ },
+ {
+  "trace": "mirai-test",
+  "model": "lightgbm",
+  "view": "binary",
+  "served": 1379,
+  "bin_f1_pct": 99.52,
+  "bin_fpr_pct": 0.21,
+  "bin_fnr_pct": 0.48,
+  "note": "served windows only; drops excluded; CB cells re-run post label fix"
+ },
+ {
+  "trace": "mirai-test",
+  "model": "logistic_regression",
+  "view": "binary",
+  "served": 1379,
+  "bin_f1_pct": 81.4,
+  "bin_fpr_pct": 16.06,
+  "bin_fnr_pct": 6.19,
+  "note": "served windows only; drops excluded; CB cells re-run post label fix"
+ },
+ {
+  "trace": "mirai-test",
+  "model": "random_forest",
+  "view": "binary",
+  "served": 819,
+  "bin_f1_pct": 96.21,
+  "bin_fpr_pct": 0.0,
+  "bin_fnr_pct": 7.31,
+  "note": "served windows only; drops excluded; CB cells re-run post label fix"
+ },
+ {
+  "trace": "mirai-test",
+  "model": "xgboost",
+  "view": "binary",
+  "served": 1379,
+  "bin_f1_pct": 98.92,
+  "bin_fpr_pct": 0.1,
+  "bin_fnr_pct": 1.9,
+  "note": "served windows only; drops excluded; CB cells re-run post label fix"
+ }
+]

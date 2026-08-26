@@ -1,0 +1,747 @@
+{
+ "generated_by": "scripts/final_submission/build_registry.py",
+ "experiment_groups": {
+  "detection_quality_canonical": {
+   "description": "Historical canonical framework runs; per-window prediction CSVs; recomputed metrics.",
+   "fitted_artifact_id": "framework-bundle per (dataset, model)",
+   "artifacts": [
+    {
+     "path": "results/comnet/detection_quality/cells.csv",
+     "exists": true,
+     "sha256_12": "62e0fcb8c613"
+    },
+    {
+     "path": "results/comnet/detection_quality/bootstrap_ci.csv",
+     "exists": true,
+     "sha256_12": "581c86c9b66b"
+    }
+   ],
+   "uncertainty": {
+    "method": "row-level percentile bootstrap",
+    "resampling_unit": "row",
+    "n_resamples": 2000,
+    "seed": 20260813,
+    "caveat": "optimistic under temporal dependence; no capture metadata in prediction artefacts (incl. UNSW-MG24)"
+   }
+  },
+  "detection_quality_standalone": {
+   "description": "Capped standalone backfill cells (20k train / 15k eval) + modified Anomaly Transformer; status='standalone' in cells.csv; excluded from ranking; UNSW-NB15 benign label 'normal' canonicalised to 'benign' at metric time.",
+   "fitted_artifact_id": "standalone per (dataset, model)",
+   "artifacts": [
+    {
+     "path": "results/comnet/detection_quality/cells.csv",
+     "exists": true,
+     "sha256_12": "62e0fcb8c613"
+    }
+   ],
+   "uncertainty": {
+    "method": "row-level percentile bootstrap",
+    "resampling_unit": "row",
+    "n_resamples": 2000,
+    "seed": 20260813
+   }
+  },
+  "causal_ablation": {
+   "description": "Freshly fitted evaluation-harness configurations (seed 42), Mirai legacy/causal windows, protocols L-L/L-C/C-C/C-L.",
+   "fitted_artifact_id": "harness-fit seed42 per (protocol, model)",
+   "seed": 42,
+   "artifacts": [
+    {
+     "path": "results/cn_revision/processed/causal_ablation.csv",
+     "exists": true,
+     "sha256_12": "f6e3a374c274"
+    },
+    {
+     "path": "results/cn_revision/processed/causal_fpr_detail.csv",
+     "exists": true,
+     "sha256_12": "8fc30db760be"
+    }
+   ],
+   "uncertainty": {
+    "method": "time-block percentile bootstrap (1-s blocks) + one-sided 95% exact-binomial upper bound for zero-FP cells",
+    "resampling_unit": "1-s time block",
+    "n_resamples": 2000,
+    "n_blocks": 11
+   }
+  },
+  "openloop_canonical": {
+   "description": "Canonical open-loop campaign: separate pinned producer process, non-blocking tail-drop, exact per-event accounting; modes window_open_loop_replay and pcap_full_pipeline; 1,626 runs.",
+   "fitted_artifact_id": "streaming bundle per (dataset, model)",
+   "artifacts": [
+    {
+     "path": "results/cn_revision/processed/openloop_aggregate.csv",
+     "exists": true,
+     "sha256_12": "6bea6f03d255"
+    },
+    {
+     "path": "results/cn_revision/processed/openloop_runs.csv",
+     "exists": true,
+     "sha256_12": "202fbb771b98"
+    }
+   ],
+   "n_runs_expected": 1626,
+   "uncertainty": {
+    "method": "across-repeat 95% CI (t-based)",
+    "resampling_unit": "repeat",
+    "n_repeats": "5 (unbatched/burst), 3 (batch grid)"
+   }
+  },
+  "dual_trigger_batching": {
+   "description": "Timeout-aware dual-trigger micro-batching grid (subset of the canonical open-loop campaign; Mirai, 4 ensembles, B in {8..512} x Tmax in {1,5,10,50} ms, 3 repeats).",
+   "artifacts": [
+    {
+     "path": "results/cn_revision/processed/openloop_aggregate.csv",
+     "exists": true,
+     "sha256_12": "6bea6f03d255"
+    }
+   ],
+   "selection_rule": "completion>=99% -> min p99; ties: smaller B, then smaller Tmax; fallback: max completion, flagged *"
+  },
+  "producer_coupled_baseline": {
+   "description": "NON-CANONICAL baseline: in-process producer thread, size-only batching. No main-paper result derives from it.",
+   "artifacts": [
+    {
+     "path": "results/comnet/e2e_aggregate.csv",
+     "exists": true,
+     "sha256_12": "36d46381438c"
+    }
+   ]
+  },
+  "parser_bench": {
+   "description": "PCAP decode benchmark, labelled parser modes.",
+   "artifacts": [
+    {
+     "path": "results/comnet/parser_bench.csv",
+     "exists": true,
+     "sha256_12": "3e1dcc1dacb4"
+    }
+   ],
+   "uncertainty": {
+    "method": "across-repeat 95% CI",
+    "resampling_unit": "repeat",
+    "n_repeats": 10
+   }
+  },
+  "ranking": {
+   "description": "Friedman/Nemenyi over canonical cells only.",
+   "artifacts": [
+    {
+     "path": "results/comnet/ranking/ranking.json",
+     "exists": true,
+     "sha256_12": "7e86637580b6"
+    },
+    {
+     "path": "results/comnet/ranking/nemenyi_full.csv",
+     "exists": true,
+     "sha256_12": "ca49d66f8f1f"
+    }
+   ]
+  },
+  "multiseed": {
+   "description": "Retraining variance, evaluation-harness configurations, seeds 42-46, fixed data. NOT seed variance of the framework bundles.",
+   "seed": "42-46",
+   "artifacts": [
+    {
+     "path": "results/comnet/multiseed/multiseed.csv",
+     "exists": true,
+     "sha256_12": "ed01f0d0610f"
+    },
+    {
+     "path": "results/comnet/multiseed/multiseed_summary.csv",
+     "exists": true,
+     "sha256_12": "c0f085c92d7c"
+    }
+   ]
+  },
+  "split_audit": {
+   "description": "Split-provenance/leakage audit of all corpora.",
+   "artifacts": [
+    {
+     "path": "reports/split_leakage_findings.json",
+     "exists": true,
+     "sha256_12": "6a4302c21459"
+    },
+    {
+     "path": "results/cn_revision/processed/mg24_provenance.json",
+     "exists": true,
+     "sha256_12": "e303405ce48a"
+    }
+   ]
+  },
+  "standalone_security_supplementary": {
+   "description": "CNS-era standalone analyses (zero-day, cross-dataset, adversarial, rare-attack, calibration, explainability, domain shift). Aggregate-only artefacts; degenerate UNSW-NB15 binary cells excluded or marked undefined.",
+   "artifacts": [
+    {
+     "path": "results/cns/robustness/robustness.csv",
+     "exists": true,
+     "sha256_12": "9a408ab5e41a"
+    },
+    {
+     "path": "results/cns/rare_attack/rare-attack.csv",
+     "exists": true,
+     "sha256_12": "e6628569a542"
+    },
+    {
+     "path": "results/cns/calibration/calibration.csv",
+     "exists": true,
+     "sha256_12": "e3a6a33a9796"
+    },
+    {
+     "path": "results/cns/zero_day/summary.json",
+     "exists": true,
+     "sha256_12": "78a355acdd25"
+    },
+    {
+     "path": "results/cn/domain_shift/domain_shift.csv",
+     "exists": true,
+     "sha256_12": "29d264b9c385"
+    }
+   ]
+  },
+  "analytical_placement": {
+   "description": "ANALYTICAL placement budgets (measured per-stage cost + assumed transport delays); no SDN/NFV/P4 hardware execution.",
+   "artifacts": [
+    {
+     "path": "results/cn_final/placement_sensitivity.csv",
+     "exists": true,
+     "sha256_12": "6e82304dc646"
+    }
+   ]
+  }
+ },
+ "publication_items": [
+  {
+   "publication_item": "main:T1_relwork",
+   "tex": "paper/tables_generated/t_relwork.tex",
+   "generation_script": "scripts/generate_comnet_relwork_table.py",
+   "experiment_group": "n/a",
+   "note": "capability comparison, no measured values",
+   "verification_status": "verified"
+  },
+  {
+   "publication_item": "main:T2_parser",
+   "tex": "paper/tables_generated/t_parser_bench.tex",
+   "generation_script": "scripts/generate_comnet_tables.py",
+   "experiment_group": "parser_bench",
+   "dataset": "mirai+unsw-mg24 traces",
+   "workload_mode": "offline decode",
+   "verification_status": "verified"
+  },
+  {
+   "publication_item": "main:T3_causal_audit",
+   "tex": "paper/tables_generated/t_causal_audit.tex",
+   "generation_script": "scripts/generate_cn_rev_tables.py",
+   "experiment_group": "split_audit",
+   "dataset": "mirai",
+   "source": "results/cn_revision/processed/causal_window_audit.json",
+   "verification_status": "verified"
+  },
+  {
+   "publication_item": "main:T4_causal_ablation",
+   "tex": "paper/tables_generated/t_causal_ablation.tex",
+   "generation_script": "scripts/generate_cn_rev_tables.py",
+   "experiment_group": "causal_ablation",
+   "dataset": "mirai",
+   "evaluation_population": "legacy n=9331 (benign 8583) / causal n=4870 (benign 1200)",
+   "models": [
+    "logistic_regression",
+    "decision_tree",
+    "random_forest",
+    "xgboost",
+    "lightgbm",
+    "catboost"
+   ],
+   "seed": 42,
+   "verification_status": "verified"
+  },
+  {
+   "publication_item": "main:T5_openloop_validity",
+   "tex": "paper/tables_generated/t_openloop_workload.tex",
+   "generation_script": "scripts/generate_cn_rev_tables.py",
+   "experiment_group": "openloop_canonical",
+   "workload_mode": "window_open_loop_replay",
+   "verification_status": "verified"
+  },
+  {
+   "publication_item": "main:T6_capacity",
+   "tex": "paper/tables_generated/t_capacity.tex",
+   "generation_script": "scripts/generate_cn_rev_tables.py",
+   "experiment_group": "openloop_canonical",
+   "workload_mode": "window_open_loop_replay",
+   "evaluation_population": "queue 1024, batch 1, 5 repeats",
+   "verification_status": "verified"
+  },
+  {
+   "publication_item": "main:T7_queue_accounting",
+   "tex": "paper/tables_generated/t_queue_accounting.tex",
+   "generation_script": "scripts/generate_cn_rev_tables.py",
+   "experiment_group": "openloop_canonical",
+   "workload_mode": "window_open_loop_replay",
+   "verification_status": "verified"
+  },
+  {
+   "publication_item": "main:T8_full_pipeline",
+   "tex": "paper/tables_generated/t_pipe.tex",
+   "generation_script": "scripts/generate_cn_rev_tables.py",
+   "experiment_group": "openloop_canonical",
+   "workload_mode": "pcap_full_pipeline",
+   "verification_status": "verified"
+  },
+  {
+   "publication_item": "main:T9_burst",
+   "tex": "paper/tables_generated/t_burst.tex",
+   "generation_script": "scripts/generate_cn_rev_tables.py",
+   "experiment_group": "openloop_canonical",
+   "workload_mode": "window_open_loop_replay (deterministic ON/OFF)",
+   "verification_status": "verified"
+  },
+  {
+   "publication_item": "main:T10_batch_timeout",
+   "tex": "paper/tables_generated/t_batch_timeout.tex",
+   "generation_script": "scripts/generate_cn_rev_tables.py",
+   "experiment_group": "dual_trigger_batching",
+   "workload_mode": "window_open_loop_replay",
+   "verification_status": "verified"
+  },
+  {
+   "publication_item": "main:T11_datasets",
+   "tex": "paper/tables_generated/t_datasets.tex",
+   "generation_script": "scripts/generate_comnet_supp_tables.py",
+   "experiment_group": "split_audit",
+   "verification_status": "verified"
+  },
+  {
+   "publication_item": "main:F1_pipeline",
+   "tex": "paper/figures/...",
+   "generation_script": "static diagram",
+   "experiment_group": "n/a",
+   "verification_status": "verified"
+  },
+  {
+   "publication_item": "main:F2_cd_ranks",
+   "tex": "paper/figures_generated/fig_cd_ranks.pdf",
+   "generation_script": "scripts/generate_cn_rev_tables.py",
+   "experiment_group": "ranking",
+   "verification_status": "verified"
+  },
+  {
+   "publication_item": "main:F3_pareto",
+   "tex": "paper/figures_generated/fig_pareto_v2.pdf",
+   "generation_script": "scripts/generate_cn_rev_tables.py",
+   "experiment_group": "openloop_canonical+causal_ablation+detection_quality_canonical",
+   "pairing": "Mirai: quality and latency from the SAME fitted C-C harness bundle (artefact-identical). UNSW-MG24: quality from the canonical framework run, latency from the streaming bundle of the same model configuration (distinct fitted artefacts; declared in caption).",
+   "verification_status": "verified"
+  },
+  {
+   "publication_item": "supp:S1_dq_main",
+   "tex": "paper/tables_generated/t_detection_quality.tex",
+   "generation_script": "scripts/generate_comnet_tables.py",
+   "experiment_group": "detection_quality_canonical",
+   "verification_status": "verified"
+  },
+  {
+   "publication_item": "supp:S2_dq_full",
+   "tex": "paper/tables_generated/s_detection_quality_full.tex",
+   "generation_script": "scripts/generate_comnet_supp_tables.py",
+   "experiment_group": "detection_quality_canonical+detection_quality_standalone",
+   "verification_status": "verified"
+  },
+  {
+   "publication_item": "supp:S3_bootstrap",
+   "tex": "paper/tables_generated/s_bootstrap_ci.tex",
+   "generation_script": "scripts/generate_comnet_supp_tables.py",
+   "experiment_group": "detection_quality_canonical+detection_quality_standalone",
+   "verification_status": "verified"
+  },
+  {
+   "publication_item": "supp:S4_multiseed",
+   "tex": "paper/tables_generated/s_multiseed.tex",
+   "generation_script": "scripts/generate_comnet_supp_tables.py",
+   "experiment_group": "multiseed",
+   "verification_status": "verified"
+  },
+  {
+   "publication_item": "supp:S5_nemenyi",
+   "tex": "paper/tables_generated/s_nemenyi_full.tex",
+   "generation_script": "scripts/generate_comnet_supp_tables.py",
+   "experiment_group": "ranking",
+   "verification_status": "verified"
+  },
+  {
+   "publication_item": "supp:S6_openloop_full",
+   "tex": "paper/tables_generated/s_openloop_full.tex",
+   "generation_script": "scripts/generate_cn_rev_tables.py",
+   "experiment_group": "openloop_canonical",
+   "verification_status": "verified"
+  },
+  {
+   "publication_item": "supp:S7_batch_full",
+   "tex": "paper/tables_generated/s_batch_full.tex",
+   "generation_script": "scripts/generate_cn_rev_tables.py",
+   "experiment_group": "dual_trigger_batching",
+   "verification_status": "verified"
+  },
+  {
+   "publication_item": "supp:S8_baseline_grid",
+   "tex": "paper/tables_generated/s_streaming_full.tex",
+   "generation_script": "scripts/generate_comnet_supp_tables.py",
+   "experiment_group": "producer_coupled_baseline",
+   "verification_status": "verified"
+  },
+  {
+   "publication_item": "supp:S9_mb_analytical",
+   "tex": "paper/tables_generated/s_microbatch_analytical.tex",
+   "generation_script": "scripts/generate_comnet_supp_tables.py",
+   "experiment_group": "producer_coupled_baseline",
+   "verification_status": "verified"
+  },
+  {
+   "publication_item": "supp:S10_parser_full",
+   "tex": "paper/tables_generated/s_parser_full.tex",
+   "generation_script": "scripts/generate_comnet_supp_tables.py",
+   "experiment_group": "parser_bench",
+   "verification_status": "verified"
+  },
+  {
+   "publication_item": "supp:S11_split_audit",
+   "tex": "paper/tables_generated/s_split_audit.tex",
+   "generation_script": "scripts/generate_comnet_supp_tables.py",
+   "experiment_group": "split_audit",
+   "verification_status": "verified"
+  },
+  {
+   "publication_item": "supp:S12_causal_cl",
+   "tex": "paper/tables_generated/s_causal_cl.tex",
+   "generation_script": "scripts/generate_cn_rev_tables.py",
+   "experiment_group": "causal_ablation",
+   "verification_status": "verified"
+  },
+  {
+   "publication_item": "supp:S13_mg24_prov",
+   "tex": "paper/tables_generated/t_mg24_provenance.tex",
+   "generation_script": "results/cn_revision/tables (mg24_audit.py)",
+   "experiment_group": "split_audit",
+   "verification_status": "verified"
+  },
+  {
+   "publication_item": "supp:S14-S20_standalone",
+   "tex": "paper/cn_final/tables/*.tex + paper/cn/tables/table_domain_shift.tex",
+   "generation_script": "scripts/generate_cns_tables.py + scripts/generate_cn_tables.py",
+   "experiment_group": "standalone_security_supplementary",
+   "verification_status": "verified"
+  },
+  {
+   "publication_item": "supp:S21_placement",
+   "tex": "paper/cn_final/tables/table_placement_sensitivity.tex",
+   "generation_script": "scripts/generate_cn_final_tables.py",
+   "experiment_group": "analytical_placement",
+   "verification_status": "verified"
+  },
+  {
+   "publication_item": "supp:S22_environment",
+   "tex": "paper/tables_generated/s_environment.tex",
+   "generation_script": "scripts/generate_comnet_supp_tables.py",
+   "experiment_group": "n/a",
+   "verification_status": "verified"
+  }
+ ],
+ "headline_values": {
+  "parser/mirai_training/dpkt_envelope_scan/us_per_pkt": 2.87,
+  "parser/mirai_training/dpkt_full_parse_l4/us_per_pkt": 10.75,
+  "parser/mirai_training/scapy_full_parse_l4/us_per_pkt": 157.46,
+  "parser/mirai_training/pipeline_parser_dpkt_full_l4/us_per_pkt": 11.9,
+  "parser/mirai_test/dpkt_envelope_scan/us_per_pkt": 2.56,
+  "parser/mirai_test/dpkt_full_parse_l4/us_per_pkt": 9.73,
+  "parser/mirai_test/scapy_full_parse_l4/us_per_pkt": 147.33,
+  "parser/mirai_test/pipeline_parser_dpkt_full_l4/us_per_pkt": 10.56,
+  "parser/mg24_scan1_nmap/dpkt_envelope_scan/us_per_pkt": 1.22,
+  "parser/mg24_scan1_nmap/dpkt_full_parse_l4/us_per_pkt": 8.01,
+  "parser/mg24_scan1_nmap/scapy_full_parse_l4/us_per_pkt": 147.29,
+  "parser/mg24_scan1_nmap/pipeline_parser_dpkt_full_l4/us_per_pkt": 8.51,
+  "parser/mg24_admin_benign/dpkt_envelope_scan/us_per_pkt": 1.26,
+  "parser/mg24_admin_benign/dpkt_full_parse_l4/us_per_pkt": 8.88,
+  "parser/mg24_admin_benign/scapy_full_parse_l4/us_per_pkt": 147.09,
+  "parser/mg24_admin_benign/pipeline_parser_dpkt_full_l4/us_per_pkt": 9.82,
+  "e2e_trace/mirai/logistic_regression/p99_ms": 24.91,
+  "e2e_trace/mirai/decision_tree/p99_ms": 27.81,
+  "e2e_trace/mirai/random_forest/p99_ms": 11243.8,
+  "e2e_trace/mirai/xgboost/p99_ms": 65.64,
+  "e2e_trace/mirai/lightgbm/p99_ms": 141.79,
+  "e2e_trace/mirai/catboost/p99_ms": 44.87,
+  "e2e_trace/unsw-mg24/logistic_regression/p99_ms": 1.09,
+  "e2e_trace/unsw-mg24/decision_tree/p99_ms": 0.92,
+  "e2e_trace/unsw-mg24/random_forest/p99_ms": 39.4,
+  "e2e_trace/unsw-mg24/xgboost/p99_ms": 3.54,
+  "e2e_trace/unsw-mg24/lightgbm/p99_ms": 2.91,
+  "e2e_trace/unsw-mg24/catboost/p99_ms": 1.33,
+  "rate/mirai/logistic_regression/500/svc_pct": 100.0,
+  "rate/mirai/logistic_regression/1000/svc_pct": 100.0,
+  "rate/mirai/logistic_regression/2000/svc_pct": 100.0,
+  "rate/mirai/logistic_regression/5000/svc_pct": 99.7,
+  "rate/mirai/logistic_regression/10000/svc_pct": 64.1,
+  "rate/mirai/decision_tree/500/svc_pct": 100.0,
+  "rate/mirai/decision_tree/1000/svc_pct": 100.0,
+  "rate/mirai/decision_tree/2000/svc_pct": 100.0,
+  "rate/mirai/decision_tree/5000/svc_pct": 93.8,
+  "rate/mirai/decision_tree/10000/svc_pct": 97.6,
+  "rate/mirai/random_forest/500/svc_pct": 23.6,
+  "rate/mirai/random_forest/1000/svc_pct": 13.4,
+  "rate/mirai/random_forest/2000/svc_pct": 6.6,
+  "rate/mirai/random_forest/5000/svc_pct": 2.1,
+  "rate/mirai/random_forest/10000/svc_pct": 0.6,
+  "rate/mirai/xgboost/500/svc_pct": 100.0,
+  "rate/mirai/xgboost/1000/svc_pct": 100.0,
+  "rate/mirai/xgboost/2000/svc_pct": 100.0,
+  "rate/mirai/xgboost/5000/svc_pct": 2.2,
+  "rate/mirai/xgboost/10000/svc_pct": 1.1,
+  "rate/mirai/lightgbm/500/svc_pct": 100.0,
+  "rate/mirai/lightgbm/1000/svc_pct": 100.0,
+  "rate/mirai/lightgbm/2000/svc_pct": 91.3,
+  "rate/mirai/lightgbm/5000/svc_pct": 3.1,
+  "rate/mirai/lightgbm/10000/svc_pct": 1.5,
+  "rate/mirai/catboost/500/svc_pct": 100.0,
+  "rate/mirai/catboost/1000/svc_pct": 100.0,
+  "rate/mirai/catboost/2000/svc_pct": 100.0,
+  "rate/mirai/catboost/5000/svc_pct": 6.7,
+  "rate/mirai/catboost/10000/svc_pct": 3.3,
+  "rate/unsw-mg24/logistic_regression/500/svc_pct": 100.0,
+  "rate/unsw-mg24/logistic_regression/1000/svc_pct": 100.0,
+  "rate/unsw-mg24/logistic_regression/2000/svc_pct": 100.0,
+  "rate/unsw-mg24/logistic_regression/5000/svc_pct": 100.0,
+  "rate/unsw-mg24/logistic_regression/10000/svc_pct": 59.8,
+  "rate/unsw-mg24/decision_tree/500/svc_pct": 100.0,
+  "rate/unsw-mg24/decision_tree/1000/svc_pct": 100.0,
+  "rate/unsw-mg24/decision_tree/2000/svc_pct": 100.0,
+  "rate/unsw-mg24/decision_tree/5000/svc_pct": 81.6,
+  "rate/unsw-mg24/decision_tree/10000/svc_pct": 39.3,
+  "rate/unsw-mg24/random_forest/500/svc_pct": 23.7,
+  "rate/unsw-mg24/random_forest/1000/svc_pct": 12.8,
+  "rate/unsw-mg24/random_forest/2000/svc_pct": 6.7,
+  "rate/unsw-mg24/random_forest/5000/svc_pct": 2.0,
+  "rate/unsw-mg24/random_forest/10000/svc_pct": 1.0,
+  "rate/unsw-mg24/xgboost/500/svc_pct": 100.0,
+  "rate/unsw-mg24/xgboost/1000/svc_pct": 100.0,
+  "rate/unsw-mg24/xgboost/2000/svc_pct": 74.2,
+  "rate/unsw-mg24/xgboost/5000/svc_pct": 2.2,
+  "rate/unsw-mg24/xgboost/10000/svc_pct": 1.1,
+  "rate/unsw-mg24/lightgbm/500/svc_pct": 100.0,
+  "rate/unsw-mg24/lightgbm/1000/svc_pct": 100.0,
+  "rate/unsw-mg24/lightgbm/2000/svc_pct": 85.8,
+  "rate/unsw-mg24/lightgbm/5000/svc_pct": 3.9,
+  "rate/unsw-mg24/lightgbm/10000/svc_pct": 5.4,
+  "rate/unsw-mg24/catboost/500/svc_pct": 100.0,
+  "rate/unsw-mg24/catboost/1000/svc_pct": 100.0,
+  "rate/unsw-mg24/catboost/2000/svc_pct": 100.0,
+  "rate/unsw-mg24/catboost/5000/svc_pct": 6.7,
+  "rate/unsw-mg24/catboost/10000/svc_pct": 3.4,
+  "mb/logistic_regression/500/1/p99": 0.31,
+  "mb/logistic_regression/500/8/p99": 14.26,
+  "mb/logistic_regression/500/32/p99": 62.26,
+  "mb/logistic_regression/500/128/p99": 252.38,
+  "mb/logistic_regression/500/512/p99": 1012.68,
+  "mb/logistic_regression/2000/1/p99": 0.25,
+  "mb/logistic_regression/2000/8/p99": 3.7,
+  "mb/logistic_regression/2000/32/p99": 15.71,
+  "mb/logistic_regression/2000/128/p99": 63.28,
+  "mb/logistic_regression/2000/512/p99": 253.74,
+  "mb/logistic_regression/5000/1/p99": 125.45,
+  "mb/logistic_regression/5000/8/p99": 7.14,
+  "mb/logistic_regression/5000/32/p99": 14.86,
+  "mb/logistic_regression/5000/128/p99": 78.04,
+  "mb/logistic_regression/5000/512/p99": 149.69,
+  "mb/decision_tree/500/1/p99": 0.2,
+  "mb/decision_tree/500/8/p99": 14.16,
+  "mb/decision_tree/500/32/p99": 62.17,
+  "mb/decision_tree/500/128/p99": 252.29,
+  "mb/decision_tree/500/512/p99": 1012.56,
+  "mb/decision_tree/2000/1/p99": 0.19,
+  "mb/decision_tree/2000/8/p99": 3.61,
+  "mb/decision_tree/2000/32/p99": 15.63,
+  "mb/decision_tree/2000/128/p99": 63.2,
+  "mb/decision_tree/2000/512/p99": 253.47,
+  "mb/decision_tree/5000/1/p99": 196.17,
+  "mb/decision_tree/5000/8/p99": 10.17,
+  "mb/decision_tree/5000/32/p99": 12.19,
+  "mb/decision_tree/5000/128/p99": 39.34,
+  "mb/decision_tree/5000/512/p99": 114.2,
+  "mb/random_forest/500/1/p99": 10553.32,
+  "mb/random_forest/500/8/p99": 24.53,
+  "mb/random_forest/500/32/p99": 72.39,
+  "mb/random_forest/500/128/p99": 262.89,
+  "mb/random_forest/500/512/p99": 1024.34,
+  "mb/random_forest/2000/1/p99": 10576.76,
+  "mb/random_forest/2000/8/p99": 1440.72,
+  "mb/random_forest/2000/32/p99": 26.07,
+  "mb/random_forest/2000/128/p99": 74.43,
+  "mb/random_forest/2000/512/p99": 265.64,
+  "mb/random_forest/5000/1/p99": 12555.73,
+  "mb/random_forest/5000/8/p99": 2145.13,
+  "mb/random_forest/5000/32/p99": 2288.7,
+  "mb/random_forest/5000/128/p99": 7055.25,
+  "mb/random_forest/5000/512/p99": 3009.86,
+  "mb/xgboost/500/1/p99": 0.7,
+  "mb/xgboost/500/8/p99": 14.7,
+  "mb/xgboost/500/32/p99": 62.93,
+  "mb/xgboost/500/128/p99": 253.72,
+  "mb/xgboost/500/512/p99": 1016.75,
+  "mb/xgboost/2000/1/p99": 134.15,
+  "mb/xgboost/2000/8/p99": 4.17,
+  "mb/xgboost/2000/32/p99": 16.26,
+  "mb/xgboost/2000/128/p99": 64.56,
+  "mb/xgboost/2000/512/p99": 258.07,
+  "mb/xgboost/5000/1/p99": 10237.26,
+  "mb/xgboost/5000/8/p99": 5214.53,
+  "mb/xgboost/5000/32/p99": 1421.13,
+  "mb/xgboost/5000/128/p99": 473.23,
+  "mb/xgboost/5000/512/p99": 117.77,
+  "mb/lightgbm/500/1/p99": 0.79,
+  "mb/lightgbm/500/8/p99": 14.88,
+  "mb/lightgbm/500/32/p99": 63.47,
+  "mb/lightgbm/500/128/p99": 256.14,
+  "mb/lightgbm/500/512/p99": 1025.81,
+  "mb/lightgbm/2000/1/p99": 632.32,
+  "mb/lightgbm/2000/8/p99": 4.34,
+  "mb/lightgbm/2000/32/p99": 16.94,
+  "mb/lightgbm/2000/128/p99": 66.97,
+  "mb/lightgbm/2000/512/p99": 268.42,
+  "mb/lightgbm/5000/1/p99": 10069.37,
+  "mb/lightgbm/5000/8/p99": 2231.42,
+  "mb/lightgbm/5000/32/p99": 662.38,
+  "mb/lightgbm/5000/128/p99": 122.78,
+  "mb/lightgbm/5000/512/p99": 141.33,
+  "mb/catboost/500/1/p99": 0.37,
+  "mb/catboost/500/8/p99": 14.38,
+  "mb/catboost/500/32/p99": 62.41,
+  "mb/catboost/500/128/p99": 252.66,
+  "mb/catboost/500/512/p99": 1013.26,
+  "mb/catboost/2000/1/p99": 0.32,
+  "mb/catboost/2000/8/p99": 3.79,
+  "mb/catboost/2000/32/p99": 15.79,
+  "mb/catboost/2000/128/p99": 63.5,
+  "mb/catboost/2000/512/p99": 254.09,
+  "mb/catboost/5000/1/p99": 4377.19,
+  "mb/catboost/5000/8/p99": 697.08,
+  "mb/catboost/5000/32/p99": 16.19,
+  "mb/catboost/5000/128/p99": 36.07,
+  "mb/catboost/5000/512/p99": 110.44,
+  "dq/mirai/logistic_regression/macro_f1": 97.13,
+  "dq/mirai/logistic_regression/bin_fpr": 0.15,
+  "dq/mirai/decision_tree/macro_f1": 91.88,
+  "dq/mirai/decision_tree/bin_fpr": 0.09,
+  "dq/mirai/random_forest/macro_f1": 97.19,
+  "dq/mirai/random_forest/bin_fpr": 0.0,
+  "dq/mirai/xgboost/macro_f1": 98.77,
+  "dq/mirai/xgboost/bin_fpr": 0.0,
+  "dq/mirai/lightgbm/macro_f1": 99.02,
+  "dq/mirai/lightgbm/bin_fpr": 0.08,
+  "dq/mirai/catboost/macro_f1": 97.54,
+  "dq/mirai/catboost/bin_fpr": 0.12,
+  "dq/nsl-kdd/logistic_regression/macro_f1": 20.55,
+  "dq/nsl-kdd/logistic_regression/bin_fpr": 3.28,
+  "dq/nsl-kdd/decision_tree/macro_f1": 15.88,
+  "dq/nsl-kdd/decision_tree/bin_fpr": 2.97,
+  "dq/nsl-kdd/random_forest/macro_f1": 25.54,
+  "dq/nsl-kdd/random_forest/bin_fpr": 2.39,
+  "dq/nsl-kdd/xgboost/macro_f1": 21.2,
+  "dq/nsl-kdd/xgboost/bin_fpr": 2.49,
+  "dq/nsl-kdd/lightgbm/macro_f1": 10.33,
+  "dq/nsl-kdd/lightgbm/bin_fpr": 9.9,
+  "dq/nsl-kdd/catboost/macro_f1": 14.86,
+  "dq/nsl-kdd/catboost/bin_fpr": 2.81,
+  "dq/unsw-nb15/logistic_regression/macro_f1": 29.17,
+  "dq/unsw-nb15/logistic_regression/bin_fpr": 36.65,
+  "dq/unsw-nb15/decision_tree/macro_f1": 47.49,
+  "dq/unsw-nb15/decision_tree/bin_fpr": 23.69,
+  "dq/unsw-nb15/random_forest/macro_f1": 45.95,
+  "dq/unsw-nb15/random_forest/bin_fpr": 22.02,
+  "dq/unsw-nb15/xgboost/macro_f1": 45.6,
+  "dq/unsw-nb15/xgboost/bin_fpr": 20.05,
+  "dq/unsw-nb15/lightgbm/macro_f1": 41.94,
+  "dq/unsw-nb15/lightgbm/bin_fpr": 21.91,
+  "dq/unsw-nb15/catboost/macro_f1": 36.08,
+  "dq/unsw-nb15/catboost/bin_fpr": 27.57,
+  "dq/unsw-mg24/logistic_regression/macro_f1": 47.76,
+  "dq/unsw-mg24/logistic_regression/bin_fpr": 18.62,
+  "dq/unsw-mg24/decision_tree/macro_f1": 69.07,
+  "dq/unsw-mg24/decision_tree/bin_fpr": 2.81,
+  "dq/unsw-mg24/random_forest/macro_f1": 72.55,
+  "dq/unsw-mg24/random_forest/bin_fpr": 1.64,
+  "dq/unsw-mg24/xgboost/macro_f1": 72.18,
+  "dq/unsw-mg24/xgboost/bin_fpr": 1.03,
+  "dq/unsw-mg24/lightgbm/macro_f1": 71.12,
+  "dq/unsw-mg24/lightgbm/bin_fpr": 1.37,
+  "dq/unsw-mg24/catboost/macro_f1": 58.16,
+  "dq/unsw-mg24/catboost/bin_fpr": 2.67,
+  "dq/ton-iot/logistic_regression/macro_f1": 34.38,
+  "dq/ton-iot/logistic_regression/bin_fpr": 91.6,
+  "dq/ton-iot/decision_tree/macro_f1": 60.34,
+  "dq/ton-iot/decision_tree/bin_fpr": 4.33,
+  "dq/ton-iot/random_forest/macro_f1": 62.64,
+  "dq/ton-iot/random_forest/bin_fpr": 11.7,
+  "dq/ton-iot/xgboost/macro_f1": 64.6,
+  "dq/ton-iot/xgboost/bin_fpr": 3.4,
+  "dq/ton-iot/lightgbm/macro_f1": 44.52,
+  "dq/ton-iot/lightgbm/bin_fpr": 26.4,
+  "dq/ton-iot/catboost/macro_f1": 58.65,
+  "dq/ton-iot/catboost/bin_fpr": 15.17,
+  "dq/cicids2017/logistic_regression/macro_f1": 69.91,
+  "dq/cicids2017/logistic_regression/bin_fpr": 32.83,
+  "dq/cicids2017/decision_tree/macro_f1": 73.61,
+  "dq/cicids2017/decision_tree/bin_fpr": 8.57,
+  "dq/cicids2017/random_forest/macro_f1": 76.78,
+  "dq/cicids2017/random_forest/bin_fpr": 7.33,
+  "dq/cicids2017/xgboost/macro_f1": 77.08,
+  "dq/cicids2017/xgboost/bin_fpr": 7.57,
+  "dq/cicids2017/lightgbm/macro_f1": 12.43,
+  "dq/cicids2017/lightgbm/bin_fpr": 99.33,
+  "dq/cicids2017/catboost/macro_f1": 75.45,
+  "dq/cicids2017/catboost/bin_fpr": 19.0,
+  "dq/cicids2018/logistic_regression/macro_f1": 59.05,
+  "dq/cicids2018/logistic_regression/bin_fpr": 68.5,
+  "dq/cicids2018/decision_tree/macro_f1": 78.08,
+  "dq/cicids2018/decision_tree/bin_fpr": 36.37,
+  "dq/cicids2018/random_forest/macro_f1": 79.11,
+  "dq/cicids2018/random_forest/bin_fpr": 35.43,
+  "dq/cicids2018/xgboost/macro_f1": 78.76,
+  "dq/cicids2018/xgboost/bin_fpr": 37.8,
+  "dq/cicids2018/lightgbm/macro_f1": 15.15,
+  "dq/cicids2018/lightgbm/bin_fpr": 90.7,
+  "dq/cicids2018/catboost/macro_f1": 71.11,
+  "dq/cicids2018/catboost/bin_fpr": 49.97,
+  "dq/ciciot2023/logistic_regression/macro_f1": 35.91,
+  "dq/ciciot2023/logistic_regression/bin_fpr": 64.27,
+  "dq/ciciot2023/decision_tree/macro_f1": 83.27,
+  "dq/ciciot2023/decision_tree/bin_fpr": 26.03,
+  "dq/ciciot2023/random_forest/macro_f1": 84.24,
+  "dq/ciciot2023/random_forest/bin_fpr": 20.13,
+  "dq/ciciot2023/xgboost/macro_f1": 84.84,
+  "dq/ciciot2023/xgboost/bin_fpr": 15.13,
+  "dq/ciciot2023/lightgbm/macro_f1": 6.57,
+  "dq/ciciot2023/lightgbm/bin_fpr": 16.13,
+  "dq/ciciot2023/catboost/macro_f1": 78.12,
+  "dq/ciciot2023/catboost/bin_fpr": 20.77,
+  "rank/xgboost": 1.75,
+  "rank/random_forest": 1.88,
+  "rank/decision_tree": 3.5,
+  "rank/catboost": 4.12,
+  "rank/lightgbm": 5.0,
+  "rank/logistic_regression": 5.12,
+  "rank/naive_bayes": 6.62,
+  "rank/mlp": 8.0,
+  "rank/friedman_chi2": 44.0,
+  "rank/friedman_p": "2.1e-07",
+  "rank/cd": 3.71,
+  "pareto/mirai/logistic_regression/p99_ms": 24.91,
+  "pareto/unsw-mg24/logistic_regression/p99_ms": 3.47,
+  "pareto/mirai/decision_tree/p99_ms": 27.81,
+  "pareto/unsw-mg24/decision_tree/p99_ms": 3.01,
+  "pareto/mirai/random_forest/p99_ms": 11243.8,
+  "pareto/unsw-mg24/random_forest/p99_ms": 5172.04,
+  "pareto/mirai/xgboost/p99_ms": 65.64,
+  "pareto/unsw-mg24/xgboost/p99_ms": 12.9,
+  "pareto/mirai/lightgbm/p99_ms": 141.79,
+  "pareto/unsw-mg24/lightgbm/p99_ms": 10.61,
+  "pareto/mirai/catboost/p99_ms": 44.87,
+  "pareto/unsw-mg24/catboost/p99_ms": 4.46
+ }
+}

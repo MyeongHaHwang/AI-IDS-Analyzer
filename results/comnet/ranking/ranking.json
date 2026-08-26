@@ -1,0 +1,56 @@
+{
+ "metric": "support-masked macro-F1 (pct)",
+ "eligible_models": [
+  "catboost",
+  "decision_tree",
+  "lightgbm",
+  "logistic_regression",
+  "mlp",
+  "naive_bayes",
+  "random_forest",
+  "xgboost"
+ ],
+ "excluded_models_with_reason": {
+  "cnn": "not canonical on every dataset",
+  "extratrees": "not canonical on every dataset",
+  "lstm": "not canonical on every dataset",
+  "rnn": "not canonical on every dataset",
+  "svm_rbf": "not canonical on every dataset",
+  "cnn/rnn/lstm": "standalone capped backfill (fairness policy)",
+  "svm_rbf/linear_svc": "neither covers all datasets canonically",
+  "anomaly_transformer_modified": "extension case study"
+ },
+ "datasets": [
+  "cicids2017",
+  "cicids2018",
+  "ciciot2023",
+  "mirai",
+  "nsl-kdd",
+  "ton-iot",
+  "unsw-mg24",
+  "unsw-nb15"
+ ],
+ "n_datasets": 8,
+ "n_models": 8,
+ "friedman_chi2": 44.0,
+ "friedman_p": 2.1370914121840573e-07,
+ "average_ranks": {
+  "xgboost": 1.75,
+  "random_forest": 1.875,
+  "decision_tree": 3.5,
+  "catboost": 4.125,
+  "lightgbm": 5.0,
+  "logistic_regression": 5.125,
+  "naive_bayes": 6.625,
+  "mlp": 8.0
+ },
+ "nemenyi_critical_difference_0.05": 3.712201705187906,
+ "top_group_within_cd_of_best": [
+  "xgboost",
+  "random_forest",
+  "decision_tree",
+  "catboost",
+  "lightgbm",
+  "logistic_regression"
+ ]
+}

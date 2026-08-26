@@ -1,0 +1,159 @@
+name,version,license,license_source
+absl-py,2.4.0,Apache-2.0,importlib.metadata
+accelerate,1.13.0,Apache,importlib.metadata
+aiohappyeyeballs,2.6.1,PSF-2.0,importlib.metadata
+aiohttp,3.13.5,Apache-2.0 AND MIT,importlib.metadata
+aiosignal,1.4.0,Apache 2.0,importlib.metadata
+annotated-doc,0.0.4,MIT,importlib.metadata
+annotated-types,0.7.0,MIT License,importlib.metadata
+anyio,4.13.0,MIT,importlib.metadata
+asttokens,3.0.1,Apache 2.0,importlib.metadata
+astunparse,1.6.3,BSD,importlib.metadata
+attrs,26.1.0,MIT,importlib.metadata
+bitsandbytes,0.49.2,MIT,importlib.metadata
+catboost,1.2.10,"Apache License, Version 2.0",importlib.metadata
+certifi,2026.4.22,MPL-2.0,importlib.metadata
+cffi,2.0.0,MIT,importlib.metadata
+charset-normalizer,3.4.7,MIT,importlib.metadata
+click,8.3.3,BSD-3-Clause,importlib.metadata
+contourpy,1.3.3,BSD 3-Clause License,importlib.metadata
+cramjam,2.11.0,MIT,importlib.metadata
+cycler,0.12.1,"Copyright (c) 2015, matplotlib project",importlib.metadata
+datasets,3.6.0,Apache 2.0,importlib.metadata
+decorator,5.2.1,BSD-2-Clause,importlib.metadata
+dill,0.3.8,BSD-3-Clause,importlib.metadata
+dpkt,1.9.8,BSD,importlib.metadata
+dss-python,0.15.7,BSD 3-Clause License,importlib.metadata
+dss_python_backend,0.14.5,BSD,importlib.metadata
+et_xmlfile,2.0.0,MIT,importlib.metadata
+executing,2.2.1,MIT,importlib.metadata
+fastparquet,2026.5.0,Apache License 2.0,importlib.metadata
+filelock,3.25.2,MIT,importlib.metadata
+flatbuffers,25.12.19,Apache 2.0,importlib.metadata
+fonttools,4.62.1,MIT,importlib.metadata
+frozenlist,1.8.0,Apache-2.0,importlib.metadata
+fsspec,2025.3.0,BSD 3-Clause License,importlib.metadata
+gast,0.7.0,BSD 3-Clause,importlib.metadata
+google-pasta,0.2.0,Apache 2.0,importlib.metadata
+graphviz,0.21,MIT,importlib.metadata
+grpcio,1.80.0,Apache-2.0,importlib.metadata
+h11,0.16.0,MIT,importlib.metadata
+h5py,3.14.0,BSD-3-Clause,importlib.metadata
+hf-xet,1.4.3,Apache-2.0,importlib.metadata
+httpcore,1.0.9,BSD-3-Clause,importlib.metadata
+httpx,0.28.1,BSD-3-Clause,importlib.metadata
+huggingface_hub,0.36.2,Apache,importlib.metadata
+idna,3.13,BSD-3-Clause,importlib.metadata
+iniconfig,2.3.0,MIT,importlib.metadata
+ipython,9.13.0,BSD-3-Clause,importlib.metadata
+ipython_pygments_lexers,1.1.1,BSD License,importlib.metadata
+jedi,0.19.2,MIT,importlib.metadata
+Jinja2,3.1.6,BSD License,importlib.metadata
+joblib,1.5.3,BSD-3-Clause,importlib.metadata
+jsonschema,4.26.0,MIT,importlib.metadata
+jsonschema-specifications,2025.9.1,MIT,importlib.metadata
+kagglehub,1.0.1,Apache License,importlib.metadata
+kagglesdk,0.1.22,Apache License,importlib.metadata
+keras,3.14.0,Apache License 2.0,importlib.metadata
+kiwisolver,1.5.0,=========================,importlib.metadata
+libclang,18.1.1,Apache License 2.0,importlib.metadata
+lightgbm,4.6.0,The MIT License (MIT),importlib.metadata
+lxml,6.1.1,BSD-3-Clause,importlib.metadata
+markdown-it-py,4.0.0,MIT License,importlib.metadata
+MarkupSafe,3.0.3,BSD-3-Clause,importlib.metadata
+matplotlib,3.10.9,License agreement for matplotlib versions 1.3.0 and later,importlib.metadata
+matplotlib-inline,0.2.1,unknown,importlib.metadata
+mdurl,0.1.2,MIT License,importlib.metadata
+ml_dtypes,0.5.4,Apache-2.0,importlib.metadata
+mpmath,1.3.0,BSD,importlib.metadata
+multidict,6.7.1,Apache License 2.0,importlib.metadata
+multiprocess,0.70.16,BSD-3-Clause,importlib.metadata
+namex,0.1.0,unknown,importlib.metadata
+narwhals,2.20.0,MIT License,importlib.metadata
+networkx,3.6.1,BSD-3-Clause,importlib.metadata
+numpy,2.4.3,BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0,importlib.metadata
+nvidia-cublas-cu12,12.4.5.8,NVIDIA Proprietary Software,importlib.metadata
+nvidia-cuda-cupti-cu12,12.4.127,NVIDIA Proprietary Software,importlib.metadata
+nvidia-cuda-nvrtc-cu12,12.4.127,NVIDIA Proprietary Software,importlib.metadata
+nvidia-cuda-runtime-cu12,12.4.127,NVIDIA Proprietary Software,importlib.metadata
+nvidia-cudnn-cu12,9.1.0.70,NVIDIA Proprietary Software,importlib.metadata
+nvidia-cufft-cu12,11.2.1.3,NVIDIA Proprietary Software,importlib.metadata
+nvidia-curand-cu12,10.3.5.147,NVIDIA Proprietary Software,importlib.metadata
+nvidia-cusolver-cu12,11.6.1.9,NVIDIA Proprietary Software,importlib.metadata
+nvidia-cusparse-cu12,12.3.1.170,NVIDIA Proprietary Software,importlib.metadata
+nvidia-cusparselt-cu12,0.6.2,NVIDIA Proprietary Software,importlib.metadata
+nvidia-nccl-cu12,2.21.5,NVIDIA Proprietary Software,importlib.metadata
+nvidia-nvjitlink-cu12,12.4.127,NVIDIA Proprietary Software,importlib.metadata
+nvidia-nvtx-cu12,12.4.127,NVIDIA Proprietary Software,importlib.metadata
+opendssdirect.py,0.9.4,"Copyright 2017 Alliance for Sustainable Energy, LLC",importlib.metadata
+openpyxl,3.1.5,MIT,importlib.metadata
+opt_einsum,3.4.0,MIT,importlib.metadata
+optree,0.19.0,Apache-2.0,importlib.metadata
+ordered-set,4.1.0,MIT License,importlib.metadata
+packaging,26.2,Apache-2.0 OR BSD-2-Clause,importlib.metadata
+pandas,3.0.2,BSD 3-Clause License,importlib.metadata
+parso,0.8.6,MIT,importlib.metadata
+peft,0.14.0,Apache,importlib.metadata
+pexpect,4.9.0,ISC license,importlib.metadata
+pillow,12.1.1,MIT-CMU,importlib.metadata
+plotly,6.7.0,MIT,importlib.metadata
+pluggy,1.6.0,MIT,importlib.metadata
+prompt_toolkit,3.0.52,BSD License,importlib.metadata
+propcache,0.4.1,Apache-2.0,importlib.metadata
+protobuf,7.34.1,3-Clause BSD License,importlib.metadata
+psutil,7.2.2,BSD-3-Clause,importlib.metadata
+ptyprocess,0.7.0,ISC License (ISCL),importlib.metadata
+pure_eval,0.2.3,MIT,importlib.metadata
+pvlib,0.15.2,BSD-3-Clause,importlib.metadata
+pyarrow,24.0.0,Apache-2.0,importlib.metadata
+pycparser,3.0,BSD-3-Clause,importlib.metadata
+pydantic,2.13.3,MIT,importlib.metadata
+pydantic_core,2.46.3,MIT,importlib.metadata
+Pygments,2.20.0,BSD-2-Clause,importlib.metadata
+PyLaTeX,1.4.2,MIT,importlib.metadata
+pyparsing,3.3.2,MIT,importlib.metadata
+pypdf,6.14.2,BSD-3-Clause,importlib.metadata
+pytest,9.0.3,MIT,importlib.metadata
+python-dateutil,2.9.0.post0,Dual License,importlib.metadata
+python-docx,1.2.0,MIT,importlib.metadata
+pytz,2026.2,MIT,importlib.metadata
+PyYAML,6.0.3,MIT,importlib.metadata
+rdkit,2026.3.1,BSD-3-Clause,importlib.metadata
+referencing,0.37.0,MIT,importlib.metadata
+regex,2026.4.4,Apache-2.0 AND CNRI-Python,importlib.metadata
+requests,2.33.1,Apache-2.0,importlib.metadata
+rich,15.0.0,MIT,importlib.metadata
+rpds-py,2026.6.3,MIT,importlib.metadata
+safetensors,0.7.0,Apache Software License,importlib.metadata
+scapy,2.7.0,GPL-2.0-only,importlib.metadata
+scikit-learn,1.8.0,BSD-3-Clause,importlib.metadata
+scipy,1.17.1,"Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers.",importlib.metadata
+seaborn,0.13.2,BSD License,importlib.metadata
+setuptools,82.0.1,MIT,importlib.metadata
+shellingham,1.5.4,ISC License,importlib.metadata
+six,1.17.0,MIT,importlib.metadata
+stack-data,0.6.3,MIT,importlib.metadata
+sympy,1.13.1,BSD,importlib.metadata
+tabulate,0.10.0,MIT,importlib.metadata
+tensorflow,2.21.0,Apache 2.0,importlib.metadata
+termcolor,3.3.0,MIT,importlib.metadata
+tf_keras,2.21.0,Apache 2.0,importlib.metadata
+threadpoolctl,3.6.0,BSD-3-Clause,importlib.metadata
+tokenizers,0.22.2,Apache Software License,importlib.metadata
+torch,2.6.0+cu124,BSD-3-Clause,importlib.metadata
+torch-geometric,2.7.0,MIT,importlib.metadata
+torchvision,0.21.0+cu124,BSD,importlib.metadata
+tqdm,4.67.3,MPL-2.0 AND MIT,importlib.metadata
+traitlets,5.14.3,BSD 3-Clause License,importlib.metadata
+transformers,4.57.6,Apache 2.0 License,importlib.metadata
+triton,3.2.0,MIT License,importlib.metadata
+typer,0.25.0,MIT,importlib.metadata
+typing-inspection,0.4.2,MIT,importlib.metadata
+typing_extensions,4.15.0,PSF-2.0,importlib.metadata
+urllib3,2.6.3,MIT,importlib.metadata
+wcwidth,0.6.0,MIT,importlib.metadata
+wheel,0.47.0,MIT,importlib.metadata
+wrapt,2.1.2,BSD-2-Clause,importlib.metadata
+xgboost,3.2.0,Apache-2.0,importlib.metadata
+xxhash,3.7.0,BSD,importlib.metadata
+yarl,1.23.0,Apache-2.0,importlib.metadata

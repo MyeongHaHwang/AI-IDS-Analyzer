@@ -1,0 +1,13 @@
+section,claim,artifact,row_filter,script,manuscript_location,artifact_class,status
+Abstract,82-89% legacy Mirai windows non-causal,results/cn_revision/processed/causal_window_audit.json,legacy.*_phantom / *_windows,run_cn_rev_causal_ablation.py::audit,t_causal_audit / §5 RQ1,canonical,match
+Abstract,FPR inflation up to 28.8pp (L-C),results/cn_revision/processed/causal_ablation.csv,"protocol==L-C & model==logistic_regression, bin_fpr_pct=28.83",run_cn_rev_causal_ablation.py,t_causal_ablation,canonical,match
+Abstract,reduced to at most 1.1% after causal retraining (CI to 3.3%),results/cn_revision/processed/causal_ablation.csv,protocol==C-C max bin_fpr_pct=1.08; bin_fpr_hi=3.33,block_bootstrap_ci,t_causal_ablation / §8,canonical,match
+Abstract,RF did not sustain 500 w/s unbatched,results/cn_revision/processed/headline_claims.json,capacity/*/random_forest.max_sustained_rate_wps=0; completion@500=0.205,derive_cn_rev_claims.py,t_capacity / §5 RQ2,canonical,match
+Abstract,every ensemble >99% completion at up to 5k w/s with batching,results/cn_revision/processed/openloop_aggregate.csv,batch cells best-config completion>=0.997,t_batch_timeout,§5 RQ4,canonical,match
+Results,DT sustains 10k (99.9%),results/cn_revision/processed/headline_claims.json,capacity/*/decision_tree,derive_cn_rev_claims.py,t_capacity,canonical,match
+Results,"Mirai legacy test n=9,331 (ablation) vs 9,335 (framework)",data/mirai/test-flow.csv,"9,335 raw = 9,331 eligible 51-field + 4 malformed 50-field",final audit §6,captions of T4 & S1,two populations,explained
+Results,T4 L-L vs S1(T12) mirai values differ (e.g. RF 97.3 vs 96.69),causal_ablation.csv vs detection_quality/cells.csv,"distinct fitted artefacts: fresh src-harness fits (n=9,331) vs historical framework runs (n=9,335, YAML hyperparams, framework preprocessing)",audit §7,both captions declare non-identity,two artefacts,explained
+Results,"producer deviation <=0.5%, 0 producer-limited cells",results/cn_revision/processed/openloop_runs.csv,max dev 0.010%,validate_cn_rev.py,t_openloop_workload,canonical,match
+Results,terminal partial batch classified as drain,results/final_submission_audit/ci_recomputation/tb_verify.*,terminal batch completed 21ms post-end -> drain,openloop.py post-hoc classification,t_batch_timeout caption / §3.2,verified,match
+Discussion,MG24 79.9% cross-role duplicate vectors; 8-28% background packets (heuristic),results/cn_revision/processed/mg24_provenance.json,dup_check; granularity,provenance audit,§7 / Supp,canonical,match
+Ranking,"Friedman chi2=44.0 p=2.1e-7, CD=3.71",results/comnet/ranking/ranking.json,-,run_comnet_ranking.py,fig_cd_ranks / §6.2,canonical,match

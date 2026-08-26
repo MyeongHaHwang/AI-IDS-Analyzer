@@ -1,0 +1,77 @@
+{
+ "dataset": "unsw-mg24",
+ "seed": 42,
+ "train_sec": 543.268972158432,
+ "n_train": 653505,
+ "classes": [
+  "backdoor",
+  "benign",
+  "dos",
+  "password_attack",
+  "scanning",
+  "web_attack"
+ ],
+ "provenance": {
+  "train_source": "pipeline-extracted windows (capture-grouped)",
+  "captures": [
+   {
+    "pcap": "Synthetic benign network traffic/Admin department network traffic/192.168.6.2.pcap",
+    "label": "benign",
+    "max_packets": 250000,
+    "cache": "results/comnet/extracted/win_6aebc4e45f70eba5.npz",
+    "packets": 250000,
+    "windows": 517387
+   },
+   {
+    "pcap": "Synthetic benign network traffic/Teaching department network traffic/192.168.3.3.pcap",
+    "label": "benign",
+    "max_packets": 250000,
+    "cache": "results/comnet/extracted/win_a209e7d229f2bf4d.npz",
+    "packets": 250000,
+    "windows": 237997
+   },
+   {
+    "pcap": "Malicious network traffic/dos1.pcap",
+    "label": "dos",
+    "max_packets": 250000,
+    "cache": "results/comnet/extracted/win_a6a1324491b21031.npz",
+    "packets": 250000,
+    "windows": 1039173
+   },
+   {
+    "pcap": "Malicious network traffic/scan1_nmap.pcap",
+    "label": "scanning",
+    "max_packets": null,
+    "cache": "results/comnet/extracted/win_c36fdce49a2b57fc.npz",
+    "packets": 201879,
+    "windows": 1192459
+   },
+   {
+    "pcap": "Malicious network traffic/backdoor1.pcap",
+    "label": "backdoor",
+    "max_packets": null,
+    "cache": "results/comnet/extracted/win_a55fcddf883eb80a.npz",
+    "packets": 32903,
+    "windows": 140430
+   },
+   {
+    "pcap": "Malicious network traffic/hydra_password.pcap",
+    "label": "password_attack",
+    "max_packets": null,
+    "cache": "results/comnet/extracted/win_0492162ea4d761f7.npz",
+    "packets": 16101,
+    "windows": 29322
+   },
+   {
+    "pcap": "Malicious network traffic/sql_injection.pcap",
+    "label": "web_attack",
+    "max_packets": null,
+    "cache": "results/comnet/extracted/win_057fd90b79277fcc.npz",
+    "packets": 27386,
+    "windows": 93777
+   }
+  ],
+  "per_class_cap_stride": 150000
+ },
+ "single_thread_note": "n_jobs forced to 1 by runner env"
+}

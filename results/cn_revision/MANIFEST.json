@@ -1,0 +1,60 @@
+{
+ "generated": "2026-08-15T08:06:22",
+ "git": null,
+ "files": {
+  "src/streaming/pipeline.py": {
+   "sha256_16": "c4978f0c4a8eb60c",
+   "purpose": "causal window builder + bounded queue"
+  },
+  "src/streaming/openloop.py": {
+   "sha256_16": "088378f8866268e2",
+   "purpose": "open-loop scheduler + exact accounting"
+  },
+  "src/streaming/envcap.py": {
+   "sha256_16": "2404100d01c66318",
+   "purpose": "environment capture"
+  },
+  "src/evaluation/metric_views.py": {
+   "sha256_16": "5187636fb424b655",
+   "purpose": "metric definitions"
+  },
+  "tests/test_causal_windows.py": {
+   "sha256_16": "e0d7462d20b4a029",
+   "purpose": "invariant tests"
+  },
+  "scripts/run_cn_rev_cell.py": {
+   "sha256_16": "f9978c0e29c0f86d",
+   "purpose": "cell runner"
+  },
+  "scripts/run_cn_rev_grid.py": {
+   "sha256_16": "e139d5c1b0b9188b",
+   "purpose": "grid orchestrator"
+  },
+  "scripts/run_cn_rev_causal_ablation.py": {
+   "sha256_16": "11a07b26998560c9",
+   "purpose": "causal ablation"
+  },
+  "scripts/aggregate_cn_rev.py": {
+   "sha256_16": "cb49d7710ffe3f8d",
+   "purpose": "aggregation + schedule-hash check"
+  },
+  "scripts/derive_cn_rev_claims.py": {
+   "sha256_16": "6d7297db07a7e1c2",
+   "purpose": "headline-claim derivation"
+  },
+  "scripts/generate_cn_rev_tables.py": {
+   "sha256_16": "725e2328d68318fc",
+   "purpose": "table/figure generation"
+  }
+ },
+ "results": {
+  "processed/causal_ablation.csv": "92e09445839b467b",
+  "processed/causal_window_audit.json": "aee537866a328d09",
+  "processed/openloop_runs.csv": "202fbb771b982830",
+  "processed/openloop_aggregate.csv": "6bea6f03d25542b1",
+  "processed/headline_claims.json": "25dae630d3c106d5",
+  "processed/mg24_provenance.json": "e303405ce48ab16c",
+  "validation/causal_window_tests.json": "96db7550feb37e2d",
+  "validation/schedule_hash_check.json": "4e7aef01d6ec4cce"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "dataset": "mirai",
+ "seed": 42,
+ "train_sec": 2.077270746231079,
+ "n_train": 40893,
+ "classes": [
+  "benign",
+  "bruteforce (infection)",
+  "port scanning (reconnaissance)",
+  "udp flooding (action)"
+ ],
+ "provenance": {
+  "train_source": "data/mirai/training-flow.csv",
+  "loader": "src.evaluation.datasets.load_flow_dataset"
+ },
+ "single_thread_note": "n_jobs forced to 1 by runner env"
+}

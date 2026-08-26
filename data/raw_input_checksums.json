@@ -1,0 +1,7 @@
+{
+  "_comment": "SHA-256 of the raw input traces used by the paper's PCAP experiments (Kitsune Mirai capture). Computed from the exact files consumed by the recorded runs. Prepared-split checksums for all datasets are in dataset_checksums.json.",
+  "data/mirai/training.pcap": "fe47d93a412c4eb672e8c4009e008f1579c52b59451caa65571f25b480d778b0",
+  "data/mirai/test.pcap": "540177dfea428fe8971f121866bd6611b31e8058b63e6e21d77667a072b24d1f",
+  "data/mirai/training.label": "14faae16abef421920ead6ee4e21ea77489b3c18bc39f1b847dfaf8fc0f00307",
+  "data/mirai/test.label": "024dfda7d566fa3853d73ed7674ad88a747ec8e0813a93fe225301baf2b43a0f"
+}

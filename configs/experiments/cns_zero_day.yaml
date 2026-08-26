@@ -1,0 +1,27 @@
+# CnS Zero-day / open-set evaluation configuration.
+# Driver: scripts/run_cns_zero_day.py
+experiment: zero_day
+description: |
+  Leave-one-attack-family-out evaluation. For each (dataset, attack class)
+  pair where >= 30 training rows exist, hold out the class, retrain, and
+  measure binary detection on the held-out family plus full multi-class
+  metrics on the rest.
+seeds: [42]
+datasets: [nsl-kdd, ton-iot, unsw-mg24, mirai]
+models: [random_forest, xgboost, lightgbm, catboost, decision_tree]
+sampling:
+  max_train: 12000
+  max_test: 8000
+metrics:
+  - binary_f1
+  - macro_f1
+  - auroc
+  - auprc
+  - tpr_at_fpr_0.01
+  - tpr_at_fpr_0.05
+  - held_out_binary_recall
+  - worst_class_recall
+output:
+  dir: results/cns/zero_day
+  table: paper/cns/tables/table_zero_day_detection.tex
+  figure: paper/cns/figures/fig_zero_day_heatmap.pdf

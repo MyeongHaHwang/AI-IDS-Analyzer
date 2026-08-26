@@ -1,0 +1,176 @@
+{
+ "mode": "window_open_loop_replay",
+ "schedule_hash": "26ddb79ddc61951d",
+ "schedule_meta": {
+  "rate_wps": 500.0,
+  "n_events": 10000,
+  "arrival_process": "deterministic"
+ },
+ "scheduled": 10000,
+ "enqueue_attempted": 10000,
+ "admitted": 10000,
+ "dropped": 0,
+ "completed_by_end": 9999,
+ "in_service_at_end": 0,
+ "residual_at_end": 1,
+ "completed_during_drain": 1,
+ "residual_after_drain": 0,
+ "drain_timeout_s": 5.0,
+ "offered_ratio": 1.0,
+ "admission_ratio": 1.0,
+ "completion_by_end_ratio": 0.9999,
+ "final_completion_ratio": 1.0,
+ "drop_ratio": 0.0,
+ "target_rate_wps": 500.0,
+ "achieved_attempt_rate_wps": 500.05000500050005,
+ "producer_lateness_ms": {
+  "p50": 0.000107,
+  "p95": 0.000143,
+  "p99": 0.004798590000000013,
+  "p999": 0.2142108130000065,
+  "severely_late_pct_gt5ms": 0.0
+ },
+ "producer_rate_ok": true,
+ "e2e_ms_completed_by_end": {
+  "p50": 0.178563,
+  "p95": 0.1901939,
+  "p99": 0.24963724000000004,
+  "p999": 0.509544884000001,
+  "mean": 0.18248213351335132,
+  "n": 9999
+ },
+ "deadline_miss_among_admitted": {
+  "1ms": 0.0003,
+  "5ms": 0.0001,
+  "10ms": 0.0001,
+  "50ms": 0.0001,
+  "100ms": 0.0001
+ },
+ "deadline_miss_among_offered": {
+  "1ms": 0.0003,
+  "5ms": 0.0001,
+  "10ms": 0.0001,
+  "50ms": 0.0001,
+  "100ms": 0.0001
+ },
+ "batch": {
+  "size_trigger": 1,
+  "timeout_ms": null,
+  "n_batches": 10000,
+  "eff_batch_mean": 1.0,
+  "eff_batch_p50": 1.0,
+  "eff_batch_p95": 1.0,
+  "partial_batch_pct": 0.0
+ },
+ "alerts": 7382,
+ "producer_core": 4,
+ "worker_core": 2,
+ "experiment_id": "mirai-decision_tree-r500-q128-b1-rep4",
+ "dataset": "mirai",
+ "model": "decision_tree",
+ "seed": 42,
+ "repeat": 4,
+ "queue_capacity": 128,
+ "setup_sec": 20.330718517303467,
+ "thread_state": {
+  "model_blas_threads": 1,
+  "pinned_cores": [
+   2
+  ]
+ },
+ "status": "ok",
+ "environment": {
+  "timestamp": "2026-08-14T14:36:45+0900",
+  "hostname": "measurement-host",
+  "os": "Linux 6.17.0-29-generic",
+  "kernel_version": "#29~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Mon May 11 10:30:58 UTC 2",
+  "cpu_model": "Intel(R) Core(TM) i9-10850K CPU @ 3.60GHz",
+  "cpu_physical_cores": 10,
+  "cpu_logical_cores": 20,
+  "ram_total_bytes": 33507057664,
+  "python": "3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]",
+  "python_executable": "<VENV>/bin/python3",
+  "packages": {
+   "numpy": "2.4.3",
+   "pandas": "3.0.2",
+   "sklearn": "1.8.0",
+   "xgboost": "3.2.0",
+   "lightgbm": "4.6.0",
+   "catboost": "1.2.10",
+   "dpkt": "1.9.8",
+   "scapy": "2.7.0",
+   "psutil": "7.2.2",
+   "joblib": "1.5.3",
+   "torch": "2.6.0+cu124"
+  },
+  "blas_openmp": [
+   {
+    "user_api": "blas",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "prefix": "libscipy_openblas",
+    "filepath": "<VENV>/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-ff84a88b.so",
+    "version": "0.3.31.dev",
+    "threading_layer": "pthreads",
+    "architecture": "Haswell"
+   },
+   {
+    "user_api": "blas",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "prefix": "libscipy_openblas",
+    "filepath": "<VENV>/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+    "version": "0.3.30",
+    "threading_layer": "pthreads",
+    "architecture": "Haswell"
+   },
+   {
+    "user_api": "openmp",
+    "internal_api": "openmp",
+    "num_threads": 1,
+    "prefix": "libgomp",
+    "filepath": "<VENV>/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+    "version": null
+   },
+   {
+    "user_api": "openmp",
+    "internal_api": "openmp",
+    "num_threads": 1,
+    "prefix": "libgomp",
+    "filepath": "/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0",
+    "version": null
+   },
+   {
+    "user_api": "openmp",
+    "internal_api": "openmp",
+    "num_threads": 1,
+    "prefix": "libgomp",
+    "filepath": "<VENV>/lib/python3.12/site-packages/torch/lib/libgomp-a34b3233.so.1",
+    "version": null
+   }
+  ],
+  "thread_env": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1"
+  },
+  "cpu_affinity": [
+   2
+  ],
+  "frequency_governor": "powersave",
+  "turbo_no_turbo": "0",
+  "gpus_present_but_unused": [
+   "NVIDIA GeForce RTX 3080, 10240 MiB, 580.159.03"
+  ],
+  "git_revision": null,
+  "command": "<REPO>/scripts/run_cn_rev_cell.py --spec {\"name\": \"mirai-decision_tree-r500-q128-b1-rep4\", \"dataset\": \"mirai\", \"model\": \"decision_tree\", \"rate\": 500, \"queue_capacity\": 128, \"batch_size\": 1, \"repeat\": 4, \"seed\": 42, \"_start\": \"2026-08-14T14:36:23\"} --out <REPO>/results/cn_revision/raw_runs/openloop/mirai-decision_tree-r500-q128-b1-rep4.json",
+  "loadavg_1_5_15": [
+   1.94921875,
+   2.8916015625,
+   2.69970703125
+  ]
+ },
+ "started": "2026-08-14T14:36:23",
+ "ended": "2026-08-14T14:36:45"
+}

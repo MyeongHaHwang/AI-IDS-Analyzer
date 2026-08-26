@@ -1,0 +1,33 @@
+# Direct dependencies for the verification and streaming-evaluation
+# paths (smoke profile, artefact verification, invariant tests,
+# open-loop replay, classical ML algorithms).
+#
+# The AUTHORITATIVE, fully pinned environment of record (158 packages,
+# the exact versions used for the published measurements) is
+# requirements.lock.txt; this file lists the direct subset and is kept
+# consistent with the lock (scripts/validate_release.py checks that
+# every version below matches the lock).
+#
+# Optional extras, needed only for specific algorithms:
+#   tensorflow/keras  -> algorithms/{cnn,rnn,lstm,feedforward}.py
+#   torch             -> algorithms/anomaly_transformer.py
+#   cuml + cupy       -> GPU path of algorithms/svm.py (CPU sklearn
+#                        fallback is automatic)
+# The published results use CPU-only execution (see
+# environment/host_environment.json).
+
+numpy==2.4.3
+pandas==3.0.2
+scikit-learn==1.8.0
+scipy==1.17.1
+matplotlib==3.10.9
+joblib==1.5.3
+threadpoolctl==3.6.0
+PyYAML==6.0.3
+dpkt==1.9.8
+scapy==2.7.0
+psutil==7.2.2
+tqdm==4.67.3
+xgboost==3.2.0
+lightgbm==4.6.0
+catboost==1.2.10

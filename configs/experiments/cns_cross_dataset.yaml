@@ -1,0 +1,27 @@
+# CnS Cross-dataset binary IDS generalisation.
+# Driver: scripts/run_cns_cross_dataset.py
+experiment: cross_dataset
+description: |
+  Train on src dataset, test on dst dataset. Project onto shared schema
+  features. Pairs with disjoint schemas explicitly emit a
+  no_shared_features error rather than fabricating an empty evaluation.
+seeds: [42]
+pairs:
+  - {src: cicids2017, dst: cicids2018}
+  - {src: cicids2018, dst: cicids2017}
+  - {src: ton-iot, dst: mirai}
+  - {src: mirai, dst: ton-iot}
+  - {src: unsw-nb15, dst: cicids2017}
+  - {src: cicids2017, dst: unsw-nb15}
+  - {src: ciciot2023, dst: ton-iot}
+  - {src: ton-iot, dst: ciciot2023}
+  - {src: mirai, dst: unsw-mg24}
+  - {src: unsw-mg24, dst: mirai}
+models: [random_forest, xgboost, lightgbm, logistic_regression]
+sampling:
+  max_train: 12000
+  max_test: 10000
+output:
+  dir: results/cns/cross_dataset
+  table: paper/cns/tables/table_cross_dataset_generalization.tex
+  figure: paper/cns/figures/fig_cross_dataset_matrix.pdf

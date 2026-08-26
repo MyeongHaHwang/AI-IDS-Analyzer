@@ -1,0 +1,160 @@
+{
+ "mode": "rate",
+ "arrival_process": "deterministic",
+ "offered_rate_target_wps": 1000,
+ "accel": 1.0,
+ "queue_capacity": 1024,
+ "batch_size": 1,
+ "workers": 1,
+ "duration_sec": 10.0,
+ "warmup_sec": 2.0,
+ "run_wall_sec": 12.0000915909186,
+ "arrived": 12000,
+ "offered_rate_achieved_wps": 999.9923674817057,
+ "served": 12000,
+ "achieved_rate_wps": 999.9923674817057,
+ "service_ratio": 1.0,
+ "alerts": 2042,
+ "predictions": 12000,
+ "queue": {
+  "capacity": 1024,
+  "queue_drops": 0,
+  "enqueued": 12000,
+  "max_backlog": 2,
+  "mean_backlog": 0.0005,
+  "residual_backlog": 0
+ },
+ "queue_drop_ratio": 0.0,
+ "measured_events": 10000,
+ "latency_ms": {
+  "e2e_p50": 0.2149054198525846,
+  "e2e_p95": 0.22771915537305176,
+  "e2e_p99": 0.28596673393622046,
+  "e2e_p999": 0.7265882557258168,
+  "e2e_mean": 0.20781380413100123,
+  "queue_wait_p50": 0.03826199099421501,
+  "queue_wait_p99": 0.05283088190481069,
+  "infer_p50": 0.17547898460179567,
+  "infer_p99": 0.24896911112591624,
+  "feature_p50": 0.0,
+  "feature_p99": 0.0
+ },
+ "deadline_miss_ratio": {
+  "1ms": 0.0007,
+  "5ms": 0.0,
+  "10ms": 0.0,
+  "50ms": 0.0,
+  "100ms": 0.0
+ },
+ "cpu_percent_mean": 24.25,
+ "cpu_percent_max": 26.0,
+ "seed": 43,
+ "dataset": "mirai",
+ "model": "logistic_regression",
+ "parser_mode": "window-replay (features pre-extracted by the same pipeline)",
+ "trace": "data/mirai/test.pcap",
+ "repeat": 1,
+ "setup_sec": 0.00162506103515625,
+ "peak_rss_bytes": 202960896,
+ "thread_state": {
+  "model_blas_threads": 1,
+  "pinned_cores": [
+   2,
+   3
+  ]
+ },
+ "model_bundle": "runs/comnet_models/mirai-logistic_regression-s42.joblib",
+ "environment": {
+  "timestamp": "2026-08-13T22:42:29+0900",
+  "hostname": "measurement-host",
+  "os": "Linux 6.17.0-29-generic",
+  "kernel_version": "#29~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Mon May 11 10:30:58 UTC 2",
+  "cpu_model": "Intel(R) Core(TM) i9-10850K CPU @ 3.60GHz",
+  "cpu_physical_cores": 10,
+  "cpu_logical_cores": 20,
+  "ram_total_bytes": 33507057664,
+  "python": "3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]",
+  "python_executable": "<VENV>/bin/python3",
+  "packages": {
+   "numpy": "2.4.3",
+   "pandas": "3.0.2",
+   "sklearn": "1.8.0",
+   "xgboost": "3.2.0",
+   "lightgbm": "4.6.0",
+   "catboost": "1.2.10",
+   "dpkt": "1.9.8",
+   "scapy": "2.7.0",
+   "psutil": "7.2.2",
+   "joblib": "1.5.3",
+   "torch": "2.6.0+cu124"
+  },
+  "blas_openmp": [
+   {
+    "user_api": "blas",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "prefix": "libscipy_openblas",
+    "filepath": "<VENV>/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-ff84a88b.so",
+    "version": "0.3.31.dev",
+    "threading_layer": "pthreads",
+    "architecture": "Haswell"
+   },
+   {
+    "user_api": "blas",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "prefix": "libscipy_openblas",
+    "filepath": "<VENV>/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+    "version": "0.3.30",
+    "threading_layer": "pthreads",
+    "architecture": "Haswell"
+   },
+   {
+    "user_api": "openmp",
+    "internal_api": "openmp",
+    "num_threads": 1,
+    "prefix": "libgomp",
+    "filepath": "<VENV>/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+    "version": null
+   },
+   {
+    "user_api": "openmp",
+    "internal_api": "openmp",
+    "num_threads": 1,
+    "prefix": "libgomp",
+    "filepath": "/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0",
+    "version": null
+   },
+   {
+    "user_api": "openmp",
+    "internal_api": "openmp",
+    "num_threads": 1,
+    "prefix": "libgomp",
+    "filepath": "<VENV>/lib/python3.12/site-packages/torch/lib/libgomp-a34b3233.so.1",
+    "version": null
+   }
+  ],
+  "thread_env": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1"
+  },
+  "cpu_affinity": [
+   2,
+   3
+  ],
+  "frequency_governor": "powersave",
+  "turbo_no_turbo": "0",
+  "gpus_present_but_unused": [
+   "NVIDIA GeForce RTX 3080, 10240 MiB, 580.159.03"
+  ],
+  "git_revision": null,
+  "command": "<REPO>/scripts/run_comnet_e2e_streaming.py --spec {\"dataset\": \"mirai\", \"model\": \"logistic_regression\", \"mode\": \"rate\", \"rate\": 1000, \"accel\": 1.0, \"queue_capacity\": 1024, \"batch_size\": 1, \"duration_sec\": 10.0, \"warmup_sec\": 2.0, \"repeat\": 1, \"seed\": 43} --out <REPO>/results/comnet/e2e/mirai-logistic_regression-rate-r1000-a1-q1024-b1-rep1.json",
+  "loadavg_1_5_15": [
+   2.6220703125,
+   3.62255859375,
+   4.34716796875
+  ]
+ }
+}

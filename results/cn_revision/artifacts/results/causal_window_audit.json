@@ -1,0 +1,46 @@
+{
+ "legacy": {
+  "train_windows": 40893,
+  "test_windows": 9331,
+  "train_phantom": 36186,
+  "test_phantom": 7663,
+  "test_class_dist": {
+   "benign": 8583,
+   "bruteforce (infection)": 199,
+   "port scanning (reconnaissance)": 324,
+   "udp flooding (action)": 225
+  },
+  "train_test_exact_dup_pct": 92.03,
+  "train_time_range": [
+   1558342580.350916,
+   1558342610.250916
+  ],
+  "test_time_range": [
+   1558342590.926315,
+   1558342600.826315
+  ]
+ },
+ "causal_v2": {
+  "train_windows": 11468,
+  "test_windows": 4870,
+  "train_phantom": 0,
+  "test_phantom": 0,
+  "test_class_dist": {
+   "benign": 1200,
+   "bruteforce (infection)": 280,
+   "port scanning (reconnaissance)": 3166,
+   "udp flooding (action)": 224
+  },
+  "train_test_exact_dup_pct": 84.56,
+  "train_time_range": [
+   1558342580.350916,
+   1558342610.2508874
+  ],
+  "test_time_range": [
+   1558342590.926315,
+   1558342600.8263056
+  ]
+ },
+ "legacy_test_windows_removed_vs_causal_pct": 47.81,
+ "temporal_overlap_note": "causal uses replay-clock pcap timestamps; legacy uses original epoch window_start \u2014 ranges reported per convention, overlap assessed within each convention"
+}

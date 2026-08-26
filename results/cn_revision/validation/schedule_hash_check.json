@@ -1,0 +1,50 @@
+{
+ "groups": {
+  "('mirai', 'window_open_loop_replay', nan, nan, 20000)": [
+   "fd68cffb479a0c21"
+  ],
+  "('unsw-mg24', 'window_open_loop_replay', nan, nan, 20000)": [
+   "4b65522fa045cc63"
+  ],
+  "('mirai', 'window_open_loop_replay', 2000.0, nan, 20000)": [
+   "41f4639c44feec14"
+  ],
+  "('mirai', 'window_open_loop_replay', 500.0, nan, 10000)": [
+   "26ddb79ddc61951d"
+  ],
+  "('mirai', 'window_open_loop_replay', 5000.0, nan, 50000)": [
+   "9b219adae3fa3903"
+  ],
+  "('mirai', 'window_open_loop_replay', 1000.0, nan, 10000)": [
+   "03e3f3c67a18f127"
+  ],
+  "('mirai', 'window_open_loop_replay', 10000.0, nan, 100000)": [
+   "5becdc54664b4f24"
+  ],
+  "('mirai', 'pcap_full_pipeline', nan, 1.0, 4870)": [
+   "a50695a6b2a1d278"
+  ],
+  "('unsw-mg24', 'pcap_full_pipeline', nan, 1.0, 566)": [
+   "938a9176144f1538"
+  ],
+  "('unsw-mg24', 'pcap_full_pipeline', nan, 1.0, 9182)": [
+   "9e6888b6d07dbd33"
+  ],
+  "('unsw-mg24', 'window_open_loop_replay', 1000.0, nan, 10000)": [
+   "fb151507f6b33168"
+  ],
+  "('unsw-mg24', 'window_open_loop_replay', 10000.0, nan, 100000)": [
+   "1b68e78667de2135"
+  ],
+  "('unsw-mg24', 'window_open_loop_replay', 2000.0, nan, 20000)": [
+   "c7262c9f270d27c0"
+  ],
+  "('unsw-mg24', 'window_open_loop_replay', 500.0, nan, 10000)": [
+   "165df11f825808ae"
+  ],
+  "('unsw-mg24', 'window_open_loop_replay', 5000.0, nan, 50000)": [
+   "affa2f31d7124fb6"
+  ]
+ },
+ "violations": {}
+}

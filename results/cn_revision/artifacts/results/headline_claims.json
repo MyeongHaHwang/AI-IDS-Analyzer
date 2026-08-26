@@ -1,0 +1,345 @@
+{
+ "ablation/logistic_regression": {
+  "LL_bin_f1": 97.23,
+  "LC_bin_f1": 95.16,
+  "CC_bin_f1": 98.41,
+  "LC_minus_LL_f1_abs": -2.07,
+  "LL_fpr": 0.15,
+  "LC_fpr": 28.83,
+  "CC_fpr": 1.08,
+  "LC_fpr_inflation_pp": 28.68
+ },
+ "ablation/decision_tree": {
+  "LL_bin_f1": 91.69,
+  "LC_bin_f1": 94.89,
+  "CC_bin_f1": 98.53,
+  "LC_minus_LL_f1_abs": 3.2,
+  "LL_fpr": 0.09,
+  "LC_fpr": 23.25,
+  "CC_fpr": 0.0,
+  "LC_fpr_inflation_pp": 23.16
+ },
+ "ablation/random_forest": {
+  "LL_bin_f1": 97.32,
+  "LC_bin_f1": 97.41,
+  "CC_bin_f1": 98.66,
+  "LC_minus_LL_f1_abs": 0.09,
+  "LL_fpr": 0.0,
+  "LC_fpr": 5.92,
+  "CC_fpr": 0.0,
+  "LC_fpr_inflation_pp": 5.92
+ },
+ "ablation/xgboost": {
+  "LL_bin_f1": 98.78,
+  "LC_bin_f1": 98.38,
+  "CC_bin_f1": 98.79,
+  "LC_minus_LL_f1_abs": -0.41,
+  "LL_fpr": 0.0,
+  "LC_fpr": 1.75,
+  "CC_fpr": 0.0,
+  "LC_fpr_inflation_pp": 1.75
+ },
+ "ablation/lightgbm": {
+  "LL_bin_f1": 99.73,
+  "LC_bin_f1": 98.53,
+  "CC_bin_f1": 98.7,
+  "LC_minus_LL_f1_abs": -1.2,
+  "LL_fpr": 0.0,
+  "LC_fpr": 1.75,
+  "CC_fpr": 0.0,
+  "LC_fpr_inflation_pp": 1.75
+ },
+ "ablation/catboost": {
+  "LL_bin_f1": 98.93,
+  "LC_bin_f1": 97.8,
+  "CC_bin_f1": 98.69,
+  "LC_minus_LL_f1_abs": -1.13,
+  "LL_fpr": 0.08,
+  "LC_fpr": 5.92,
+  "CC_fpr": 0.0,
+  "LC_fpr_inflation_pp": 5.84
+ },
+ "ablation/summary": {
+  "LC_fpr_max": 28.83,
+  "LC_fpr_min": 1.75,
+  "CC_fpr_max": 1.08,
+  "CC_bin_f1_min": 98.41,
+  "CC_bin_f1_max": 98.79
+ },
+ "audit": {
+  "legacy_train_phantom_pct": 88.5,
+  "legacy_test_phantom_pct": 82.1,
+  "causal_train_windows": 11468,
+  "causal_test_windows": 4870,
+  "legacy_test_removed_pct": 47.81,
+  "causal_dup_pct": 84.56
+ },
+ "capacity/mirai/catboost": {
+  "max_sustained_rate_wps": 2000,
+  "rates_measured": [
+   -1,
+   500,
+   1000,
+   2000,
+   5000,
+   10000
+  ],
+  "completion_by_rate": {
+   "-1": 0.995,
+   "500": 0.9999,
+   "1000": 0.9999,
+   "2000": 1.0,
+   "5000": 0.9333,
+   "10000": 0.4626
+  },
+  "max_rate_1ms_budget": 2000,
+  "max_rate_10ms_budget": 2000,
+  "max_rate_100ms_budget": 2000
+ },
+ "capacity/mirai/decision_tree": {
+  "max_sustained_rate_wps": 10000,
+  "rates_measured": [
+   -1,
+   500,
+   1000,
+   2000,
+   5000,
+   10000
+  ],
+  "completion_by_rate": {
+   "-1": 0.9989,
+   "500": 0.9999,
+   "1000": 0.9999,
+   "2000": 1.0,
+   "5000": 0.9995,
+   "10000": 0.9994
+  },
+  "max_rate_1ms_budget": 2000,
+  "max_rate_10ms_budget": 10000,
+  "max_rate_100ms_budget": 10000
+ },
+ "capacity/mirai/lightgbm": {
+  "max_sustained_rate_wps": 1000,
+  "rates_measured": [
+   -1,
+   500,
+   1000,
+   2000,
+   5000,
+   10000
+  ],
+  "completion_by_rate": {
+   "-1": 0.8009,
+   "500": 0.9999,
+   "1000": 0.9999,
+   "2000": 0.8632,
+   "5000": 0.3471,
+   "10000": 0.1732
+  },
+  "max_rate_1ms_budget": 500,
+  "max_rate_10ms_budget": 1000,
+  "max_rate_100ms_budget": 1000
+ },
+ "capacity/mirai/logistic_regression": {
+  "max_sustained_rate_wps": 5000,
+  "rates_measured": [
+   -1,
+   500,
+   1000,
+   2000,
+   5000,
+   10000
+  ],
+  "completion_by_rate": {
+   "-1": 0.9986,
+   "500": 0.9999,
+   "1000": 0.9999,
+   "2000": 1.0,
+   "5000": 0.9995,
+   "10000": 0.6112
+  },
+  "max_rate_1ms_budget": 2000,
+  "max_rate_10ms_budget": 5000,
+  "max_rate_100ms_budget": 5000
+ },
+ "capacity/mirai/random_forest": {
+  "max_sustained_rate_wps": 0,
+  "rates_measured": [
+   -1,
+   500,
+   1000,
+   2000,
+   5000,
+   10000
+  ],
+  "completion_by_rate": {
+   "-1": 0.0488,
+   "500": 0.2059,
+   "1000": 0.1036,
+   "2000": 0.0511,
+   "5000": 0.0207,
+   "10000": 0.0104
+  },
+  "max_rate_1ms_budget": 0,
+  "max_rate_10ms_budget": 0,
+  "max_rate_100ms_budget": 0
+ },
+ "capacity/mirai/xgboost": {
+  "max_sustained_rate_wps": 2000,
+  "rates_measured": [
+   -1,
+   500,
+   1000,
+   2000,
+   5000,
+   10000
+  ],
+  "completion_by_rate": {
+   "-1": 0.8514,
+   "500": 0.9999,
+   "1000": 0.9999,
+   "2000": 0.9941,
+   "5000": 0.3961,
+   "10000": 0.198
+  },
+  "max_rate_1ms_budget": 1000,
+  "max_rate_10ms_budget": 1000,
+  "max_rate_100ms_budget": 1000
+ },
+ "capacity/unsw-mg24/catboost": {
+  "max_sustained_rate_wps": 2000,
+  "rates_measured": [
+   -1,
+   500,
+   1000,
+   2000,
+   5000,
+   10000
+  ],
+  "completion_by_rate": {
+   "-1": 0.9919,
+   "500": 0.9999,
+   "1000": 0.9999,
+   "2000": 1.0,
+   "5000": 0.9536,
+   "10000": 0.4738
+  },
+  "max_rate_1ms_budget": 2000,
+  "max_rate_10ms_budget": 2000,
+  "max_rate_100ms_budget": 2000
+ },
+ "capacity/unsw-mg24/decision_tree": {
+  "max_sustained_rate_wps": 10000,
+  "rates_measured": [
+   -1,
+   500,
+   1000,
+   2000,
+   5000,
+   10000
+  ],
+  "completion_by_rate": {
+   "-1": 0.9989,
+   "500": 0.9999,
+   "1000": 0.9999,
+   "2000": 1.0,
+   "5000": 0.9996,
+   "10000": 0.9994
+  },
+  "max_rate_1ms_budget": 2000,
+  "max_rate_10ms_budget": 5000,
+  "max_rate_100ms_budget": 10000
+ },
+ "capacity/unsw-mg24/lightgbm": {
+  "max_sustained_rate_wps": 1000,
+  "rates_measured": [
+   -1,
+   500,
+   1000,
+   2000,
+   5000,
+   10000
+  ],
+  "completion_by_rate": {
+   "-1": 0.7252,
+   "500": 0.9999,
+   "1000": 0.9999,
+   "2000": 0.8052,
+   "5000": 0.3219,
+   "10000": 0.1604
+  },
+  "max_rate_1ms_budget": 500,
+  "max_rate_10ms_budget": 1000,
+  "max_rate_100ms_budget": 1000
+ },
+ "capacity/unsw-mg24/logistic_regression": {
+  "max_sustained_rate_wps": 5000,
+  "rates_measured": [
+   -1,
+   500,
+   1000,
+   2000,
+   5000,
+   10000
+  ],
+  "completion_by_rate": {
+   "-1": 0.9988,
+   "500": 0.9999,
+   "1000": 0.9999,
+   "2000": 1.0,
+   "5000": 0.9995,
+   "10000": 0.6141
+  },
+  "max_rate_1ms_budget": 2000,
+  "max_rate_10ms_budget": 5000,
+  "max_rate_100ms_budget": 5000
+ },
+ "capacity/unsw-mg24/random_forest": {
+  "max_sustained_rate_wps": 0,
+  "rates_measured": [
+   -1,
+   500,
+   1000,
+   2000,
+   5000,
+   10000
+  ],
+  "completion_by_rate": {
+   "-1": 0.048,
+   "500": 0.2053,
+   "1000": 0.1034,
+   "2000": 0.0521,
+   "5000": 0.0205,
+   "10000": 0.0104
+  },
+  "max_rate_1ms_budget": 0,
+  "max_rate_10ms_budget": 0,
+  "max_rate_100ms_budget": 0
+ },
+ "capacity/unsw-mg24/xgboost": {
+  "max_sustained_rate_wps": 1000,
+  "rates_measured": [
+   -1,
+   500,
+   1000,
+   2000,
+   5000,
+   10000
+  ],
+  "completion_by_rate": {
+   "-1": 0.6373,
+   "500": 0.9999,
+   "1000": 0.9999,
+   "2000": 0.695,
+   "5000": 0.2757,
+   "10000": 0.1382
+  },
+  "max_rate_1ms_budget": 0,
+  "max_rate_10ms_budget": 1000,
+  "max_rate_100ms_budget": 1000
+ },
+ "rf_statement": {
+  "mirai": "fails to sustain controlled offered rates of 500 windows/s or higher",
+  "unsw-mg24": "fails to sustain controlled offered rates of 500 windows/s or higher"
+ }
+}

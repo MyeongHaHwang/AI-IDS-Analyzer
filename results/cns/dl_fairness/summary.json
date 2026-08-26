@@ -1,0 +1,32 @@
+[
+  {
+    "dataset": "nsl-kdd",
+    "n_configs": 12,
+    "best_hp_hidden": "(128, 128)",
+    "best_hp_lr": 0.001,
+    "best_test_macro_f1": 0.1815796688135222,
+    "best_test_binary_f1": 0.6935806510274596,
+    "best_test_worst_class_recall": 0.0,
+    "best_test_auroc": 0.19151460492393058
+  },
+  {
+    "dataset": "ton-iot",
+    "n_configs": 12,
+    "best_hp_hidden": "(128, 128)",
+    "best_hp_lr": 0.001,
+    "best_test_macro_f1": 0.3486445257799097,
+    "best_test_binary_f1": 0.9830951901791105,
+    "best_test_worst_class_recall": 0.0,
+    "best_test_auroc": 0.9915238216446449
+  },
+  {
+    "dataset": "unsw-mg24",
+    "n_configs": 12,
+    "best_hp_hidden": "(128, 64)",
+    "best_hp_lr": 0.003,
+    "best_test_macro_f1": 0.5394883933370327,
+    "best_test_binary_f1": 0.9864770109185615,
+    "best_test_worst_class_recall": 0.0,
+    "best_test_auroc": 0.9856534949253289
+  }
+]

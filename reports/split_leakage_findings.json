@@ -1,0 +1,1420 @@
+{
+ "generated": "2026-08-13",
+ "phase": "B (dataset split & leakage audit)",
+ "method": {
+  "excluded_from_hash": [
+   "attack_name",
+   "attack_flag",
+   "attack_step",
+   "window_start",
+   "window_end",
+   "src_ip_addr",
+   "src_port",
+   "dst_ip_addr",
+   "dst_port",
+   "protocol",
+   "unknown (nsl-kdd difficulty)"
+  ],
+  "exact_dup": "row hash over remaining feature columns (numeric coerced jointly across partitions)",
+  "near_dup": "same hash after rounding numeric columns to 4 significant digits",
+  "cross_partition_pct": "share of TEST rows whose feature vector also occurs in TRAIN"
+ },
+ "datasets": {
+  "mirai": {
+   "provenance": {
+    "official_split": false,
+    "split_mechanism": "Bundled training.pcap / test.pcap converted to flow windows. test window_start range is fully NESTED inside the training range (train 1558342580.35-1558342610.25, test 1558342590.93-1558342600.83, overlap 9.9 s = 100% of test span). Same capture, overlapping time segments.",
+    "seed": null,
+    "chronological": false,
+    "consumed": "data/mirai/{training,test}-flow.csv"
+   },
+   "grouping": "pcap capture identity exists (training.pcap/test.pcap) but the two captures overlap in time; NOT independent segments.",
+   "n_train": 40893,
+   "n_test": 9335,
+   "classes_train": 4,
+   "classes_test": 4,
+   "zero_shot_classes": [],
+   "train_only_classes": [],
+   "min_support_train_le50": {},
+   "min_support_test_le50": {},
+   "train_counts_top15": {
+    "benign": 38586,
+    "port scanning (reconnaissance)": 1617,
+    "udp flooding (action)": 581,
+    "bruteforce (infection)": 109
+   },
+   "test_counts_top15": {
+    "benign": 8583,
+    "port scanning (reconnaissance)": 324,
+    "udp flooding (action)": 225,
+    "bruteforce (infection)": 199
+   },
+   "exact": {
+    "n_train": 40893,
+    "n_test": 9335,
+    "dup_within_train": 39206,
+    "dup_within_train_pct": 95.87,
+    "dup_within_test": 8743,
+    "dup_within_test_pct": 93.66,
+    "cross_test_rows_in_train": 8572,
+    "cross_test_pct": 91.83
+   },
+   "near": {
+    "n_train": 40893,
+    "n_test": 9335,
+    "dup_within_train": 39269,
+    "dup_within_train_pct": 96.03,
+    "dup_within_test": 8743,
+    "dup_within_test_pct": 93.66,
+    "cross_test_rows_in_train": 8572,
+    "cross_test_pct": 91.83
+   },
+   "exact_cross_by_class": {
+    "benign": {
+     "n": 8583,
+     "leaked": 8290
+    },
+    "port scanning (reconnaissance)": {
+     "n": 324,
+     "leaked": 280
+    },
+    "bruteforce (infection)": {
+     "n": 199,
+     "leaked": 2
+    }
+   },
+   "window_start_train": [
+    1558342580.350916,
+    1558342610.250916
+   ],
+   "window_start_test": [
+    1558342590.926315,
+    1558342600.826315
+   ],
+   "window_overlap_seconds": 9.899999856948853,
+   "unparseable_numeric_tokens": {
+    "flow_packets_per_second": 1,
+    "forward_packet_length_std": 1,
+    "flow_rst": 1,
+    "total_length_of_forward_packets": 1
+   }
+  },
+  "nsl-kdd": {
+   "provenance": {
+    "official_split": true,
+    "split_mechanism": "Official KDDTrain+ (125,973) / KDDTest+ (22,544) partition, bundled verbatim (row counts match exactly). 17 novel attack classes appear only in KDDTest+ by design.",
+    "seed": null,
+    "chronological": null,
+    "consumed": "data/nsl-kdd/{training,test}-flow.csv"
+   },
+   "grouping": "No session/time metadata in NSL-KDD connection records; official partition taken as-is.",
+   "n_train": 125973,
+   "n_test": 22544,
+   "classes_train": 23,
+   "classes_test": 38,
+   "zero_shot_classes": [
+    "apache2",
+    "httptunnel",
+    "mailbomb",
+    "mscan",
+    "named",
+    "processtable",
+    "ps",
+    "saint",
+    "sendmail",
+    "snmpgetattack",
+    "snmpguess",
+    "sqlattack",
+    "udpstorm",
+    "worm",
+    "xlock",
+    "xsnoop",
+    "xterm"
+   ],
+   "train_only_classes": [
+    "spy",
+    "warezclient"
+   ],
+   "min_support_train_le50": {
+    "buffer_overflow": 30,
+    "warezmaster": 20,
+    "land": 18,
+    "imap": 11,
+    "rootkit": 10,
+    "loadmodule": 9,
+    "ftp_write": 8,
+    "multihop": 7,
+    "phf": 4,
+    "perl": 3,
+    "spy": 2
+   },
+   "min_support_test_le50": {
+    "pod": 41,
+    "buffer_overflow": 20,
+    "multihop": 18,
+    "named": 17,
+    "ps": 15,
+    "sendmail": 14,
+    "xterm": 13,
+    "rootkit": 13,
+    "teardrop": 12,
+    "xlock": 9,
+    "land": 7,
+    "xsnoop": 4,
+    "ftp_write": 3,
+    "loadmodule": 2,
+    "worm": 2,
+    "perl": 2,
+    "sqlattack": 2,
+    "udpstorm": 2,
+    "phf": 2,
+    "imap": 1
+   },
+   "train_counts_top15": {
+    "benign": 67343,
+    "neptune": 41214,
+    "satan": 3633,
+    "ipsweep": 3599,
+    "portsweep": 2931,
+    "smurf": 2646,
+    "nmap": 1493,
+    "back": 956,
+    "teardrop": 892,
+    "warezclient": 890,
+    "pod": 201,
+    "guess_passwd": 53,
+    "buffer_overflow": 30,
+    "warezmaster": 20,
+    "land": 18
+   },
+   "test_counts_top15": {
+    "benign": 9711,
+    "neptune": 4657,
+    "guess_passwd": 1231,
+    "mscan": 996,
+    "warezmaster": 944,
+    "apache2": 737,
+    "satan": 735,
+    "processtable": 685,
+    "smurf": 665,
+    "back": 359,
+    "snmpguess": 331,
+    "saint": 319,
+    "mailbomb": 293,
+    "snmpgetattack": 178,
+    "portsweep": 157
+   },
+   "exact": {
+    "n_train": 125973,
+    "n_test": 22544,
+    "dup_within_train": 16,
+    "dup_within_train_pct": 0.01,
+    "dup_within_test": 57,
+    "dup_within_test_pct": 0.25,
+    "cross_test_rows_in_train": 664,
+    "cross_test_pct": 2.95
+   },
+   "near": {
+    "n_train": 125973,
+    "n_test": 22544,
+    "dup_within_train": 18,
+    "dup_within_train_pct": 0.01,
+    "dup_within_test": 57,
+    "dup_within_test_pct": 0.25,
+    "cross_test_rows_in_train": 664,
+    "cross_test_pct": 2.95
+   },
+   "exact_cross_by_class": {
+    "smurf": {
+     "n": 665,
+     "leaked": 203
+    },
+    "neptune": {
+     "n": 4657,
+     "leaked": 155
+    },
+    "benign": {
+     "n": 9711,
+     "leaked": 105
+    },
+    "ipsweep": {
+     "n": 141,
+     "leaked": 97
+    },
+    "snmpgetattack": {
+     "n": 178,
+     "leaked": 28
+    },
+    "pod": {
+     "n": 41,
+     "leaked": 21
+    },
+    "portsweep": {
+     "n": 157,
+     "leaked": 18
+    },
+    "back": {
+     "n": 359,
+     "leaked": 15
+    },
+    "satan": {
+     "n": 735,
+     "leaked": 8
+    },
+    "saint": {
+     "n": 319,
+     "leaked": 7
+    },
+    "land": {
+     "n": 7,
+     "leaked": 3
+    },
+    "teardrop": {
+     "n": 12,
+     "leaked": 3
+    }
+   }
+  },
+  "unsw-nb15": {
+   "provenance": {
+    "official_split": true,
+    "split_mechanism": "Official UNSW_NB15_training-set (175,341) / testing-set (82,332) partition (row counts match exactly). Official CSVs strip timestamps/IPs; the official partition itself is not session-grouped and is known to contain cross-partition duplicates.",
+    "seed": null,
+    "chronological": false,
+    "consumed": "data/unsw-nb15/{training,test}-flow.csv"
+   },
+   "grouping": "No grouping metadata in official train/test CSVs (timestamps, IPs stripped). Cannot be respected; official partition mixes the two capture days.",
+   "n_train": 175341,
+   "n_test": 82332,
+   "classes_train": 10,
+   "classes_test": 10,
+   "zero_shot_classes": [],
+   "train_only_classes": [],
+   "min_support_train_le50": {},
+   "min_support_test_le50": {
+    "worms": 44
+   },
+   "train_counts_top15": {
+    "normal": 56000,
+    "generic": 40000,
+    "exploits": 33393,
+    "fuzzers": 18184,
+    "dos": 12264,
+    "reconnaissance": 10491,
+    "analysis": 2000,
+    "backdoor": 1746,
+    "shellcode": 1133,
+    "worms": 130
+   },
+   "test_counts_top15": {
+    "normal": 37000,
+    "generic": 18871,
+    "exploits": 11132,
+    "fuzzers": 6062,
+    "dos": 4089,
+    "reconnaissance": 3496,
+    "analysis": 677,
+    "backdoor": 583,
+    "shellcode": 378,
+    "worms": 44
+   },
+   "exact": {
+    "n_train": 175341,
+    "n_test": 82332,
+    "dup_within_train": 83881,
+    "dup_within_train_pct": 47.84,
+    "dup_within_test": 34302,
+    "dup_within_test_pct": 41.66,
+    "cross_test_rows_in_train": 21769,
+    "cross_test_pct": 26.44
+   },
+   "near": {
+    "n_train": 175341,
+    "n_test": 82332,
+    "dup_within_train": 84370,
+    "dup_within_train_pct": 48.12,
+    "dup_within_test": 34551,
+    "dup_within_test_pct": 41.97,
+    "cross_test_rows_in_train": 21879,
+    "cross_test_pct": 26.57
+   },
+   "exact_cross_by_class": {
+    "generic": {
+     "n": 18871,
+     "leaked": 9185
+    },
+    "normal": {
+     "n": 37000,
+     "leaked": 4407
+    },
+    "dos": {
+     "n": 4089,
+     "leaked": 2441
+    },
+    "exploits": {
+     "n": 11132,
+     "leaked": 2399
+    },
+    "reconnaissance": {
+     "n": 3496,
+     "leaked": 1563
+    },
+    "fuzzers": {
+     "n": 6062,
+     "leaked": 1125
+    },
+    "analysis": {
+     "n": 677,
+     "leaked": 340
+    },
+    "backdoor": {
+     "n": 583,
+     "leaked": 220
+    },
+    "shellcode": {
+     "n": 378,
+     "leaked": 86
+    },
+    "worms": {
+     "n": 44,
+     "leaked": 3
+    }
+   }
+  },
+  "unsw-mg24": {
+   "provenance": {
+    "official_split": false,
+    "split_mechanism": "data/unsw-mg24/prepare.py: pools flows from per-attack pcap_Flow CSVs, caps 5000/bucket, random.shuffle, positional 70/30 split (seed 42). Flows from the SAME pcap land in both partitions; source-file identity discarded.",
+    "seed": 42,
+    "chronological": false,
+    "consumed": "data/unsw-mg24/{training,test}-flow.csv"
+   },
+   "grouping": "Source pcap filename known at prep time but discarded; flows of the same capture/session split across partitions.",
+   "n_train": 19273,
+   "n_test": 8260,
+   "classes_train": 13,
+   "classes_test": 13,
+   "zero_shot_classes": [],
+   "train_only_classes": [],
+   "min_support_train_le50": {},
+   "min_support_test_le50": {
+    "samba_pivot": 43
+   },
+   "train_counts_top15": {
+    "benign": 3539,
+    "ddos": 3518,
+    "nmap_scan": 3493,
+    "dos": 3465,
+    "sql_injection": 1529,
+    "password_brute": 1419,
+    "backdoor": 1278,
+    "nikto_scan": 233,
+    "ransomware": 203,
+    "shellshock": 175,
+    "ftp_brute": 173,
+    "mitm": 173,
+    "samba_pivot": 75
+   },
+   "test_counts_top15": {
+    "dos": 1535,
+    "nmap_scan": 1507,
+    "ddos": 1482,
+    "benign": 1461,
+    "sql_injection": 683,
+    "password_brute": 618,
+    "backdoor": 506,
+    "nikto_scan": 104,
+    "ransomware": 91,
+    "ftp_brute": 84,
+    "mitm": 80,
+    "shellshock": 66,
+    "samba_pivot": 43
+   },
+   "exact": {
+    "n_train": 19273,
+    "n_test": 8260,
+    "dup_within_train": 4340,
+    "dup_within_train_pct": 22.52,
+    "dup_within_test": 1731,
+    "dup_within_test_pct": 20.96,
+    "cross_test_rows_in_train": 1930,
+    "cross_test_pct": 23.37
+   },
+   "near": {
+    "n_train": 19273,
+    "n_test": 8260,
+    "dup_within_train": 4664,
+    "dup_within_train_pct": 24.2,
+    "dup_within_test": 1789,
+    "dup_within_test_pct": 21.66,
+    "cross_test_rows_in_train": 2167,
+    "cross_test_pct": 26.23
+   },
+   "exact_cross_by_class": {
+    "ddos": {
+     "n": 1482,
+     "leaked": 1482
+    },
+    "password_brute": {
+     "n": 618,
+     "leaked": 181
+    },
+    "nmap_scan": {
+     "n": 1507,
+     "leaked": 151
+    },
+    "sql_injection": {
+     "n": 683,
+     "leaked": 48
+    },
+    "nikto_scan": {
+     "n": 104,
+     "leaked": 30
+    },
+    "backdoor": {
+     "n": 506,
+     "leaked": 17
+    },
+    "benign": {
+     "n": 1461,
+     "leaked": 13
+    },
+    "ftp_brute": {
+     "n": 84,
+     "leaked": 5
+    },
+    "ransomware": {
+     "n": 91,
+     "leaked": 1
+    },
+    "samba_pivot": {
+     "n": 43,
+     "leaked": 1
+    },
+    "shellshock": {
+     "n": 66,
+     "leaked": 1
+    }
+   },
+   "window_start_train": [
+    0.0,
+    0.0
+   ],
+   "window_start_test": [
+    0.0,
+    0.0
+   ],
+   "window_overlap_seconds": null
+  },
+  "ton-iot": {
+   "provenance": {
+    "official_split": false,
+    "split_mechanism": "data/ton-iot/download.py: NF-ToN-IoT parquet (Kaggle dhoogla/nftoniot) -> per-row random.random()<0.7 split, NO seed set (non-reproducible). Then scripts/prepare_dataset.py reservoir-subsamples 3000/class (seed 42) into runs/ CSVs which the models consumed.",
+    "seed": "unseeded (split); 42 (subsample)",
+    "chronological": false,
+    "consumed": "runs/ton-iot-{train,test}.csv"
+   },
+   "grouping": "No grouping metadata at all in NF-ToN-IoT parquet (no IPs, no timestamps); per-row split mixes everything.",
+   "n_train": 25012,
+   "n_test": 24418,
+   "classes_train": 10,
+   "classes_test": 10,
+   "zero_shot_classes": [],
+   "train_only_classes": [],
+   "min_support_train_le50": {},
+   "min_support_test_le50": {
+    "ransomware": 46
+   },
+   "train_counts_top15": {
+    "injection": 3000,
+    "ddos": 3000,
+    "backdoor": 3000,
+    "scanning": 3000,
+    "benign": 3000,
+    "xss": 3000,
+    "password": 3000,
+    "dos": 3000,
+    "mitm": 916,
+    "ransomware": 96
+   },
+   "test_counts_top15": {
+    "benign": 3000,
+    "backdoor": 3000,
+    "xss": 3000,
+    "password": 3000,
+    "scanning": 3000,
+    "dos": 3000,
+    "injection": 3000,
+    "ddos": 3000,
+    "mitm": 372,
+    "ransomware": 46
+   },
+   "exact": {
+    "n_train": 25012,
+    "n_test": 24418,
+    "dup_within_train": 11425,
+    "dup_within_train_pct": 45.68,
+    "dup_within_test": 11162,
+    "dup_within_test_pct": 45.71,
+    "cross_test_rows_in_train": 12524,
+    "cross_test_pct": 51.29
+   },
+   "near": {
+    "n_train": 25012,
+    "n_test": 24418,
+    "dup_within_train": 11853,
+    "dup_within_train_pct": 47.39,
+    "dup_within_test": 11586,
+    "dup_within_test_pct": 47.45,
+    "cross_test_rows_in_train": 12857,
+    "cross_test_pct": 52.65
+   },
+   "exact_cross_by_class": {
+    "backdoor": {
+     "n": 3000,
+     "leaked": 2905
+    },
+    "dos": {
+     "n": 3000,
+     "leaked": 2905
+    },
+    "benign": {
+     "n": 3000,
+     "leaked": 1772
+    },
+    "ddos": {
+     "n": 3000,
+     "leaked": 1540
+    },
+    "scanning": {
+     "n": 3000,
+     "leaked": 1353
+    },
+    "password": {
+     "n": 3000,
+     "leaked": 955
+    },
+    "injection": {
+     "n": 3000,
+     "leaked": 512
+    },
+    "xss": {
+     "n": 3000,
+     "leaked": 417
+    },
+    "mitm": {
+     "n": 372,
+     "leaked": 126
+    },
+    "ransomware": {
+     "n": 46,
+     "leaked": 39
+    }
+   },
+   "window_start_train": [
+    0.0,
+    0.0
+   ],
+   "window_start_test": [
+    0.0,
+    0.0
+   ],
+   "window_overlap_seconds": null,
+   "bucket_distortion": {
+    "full_train_rows": 810366,
+    "subsample_train_rows": 25012,
+    "benign_share_full_pct": 17.13,
+    "benign_share_subsample_pct": 11.99,
+    "total_variation_distance": 0.3852,
+    "top_classes_full_vs_sub": [
+     {
+      "class": "injection",
+      "full_n": 322509,
+      "full_pct": 39.8,
+      "sub_n": 3000,
+      "sub_pct": 11.99
+     },
+     {
+      "class": "benign",
+      "full_n": 138776,
+      "full_pct": 17.13,
+      "sub_n": 3000,
+      "sub_pct": 11.99
+     },
+     {
+      "class": "ddos",
+      "full_n": 138396,
+      "full_pct": 17.08,
+      "sub_n": 3000,
+      "sub_pct": 11.99
+     },
+     {
+      "class": "password",
+      "full_n": 101225,
+      "full_pct": 12.49,
+      "sub_n": 3000,
+      "sub_pct": 11.99
+     },
+     {
+      "class": "xss",
+      "full_n": 69935,
+      "full_pct": 8.63,
+      "sub_n": 3000,
+      "sub_pct": 11.99
+     },
+     {
+      "class": "scanning",
+      "full_n": 14431,
+      "full_pct": 1.78,
+      "sub_n": 3000,
+      "sub_pct": 11.99
+     },
+     {
+      "class": "backdoor",
+      "full_n": 12153,
+      "full_pct": 1.5,
+      "sub_n": 3000,
+      "sub_pct": 11.99
+     },
+     {
+      "class": "dos",
+      "full_n": 11929,
+      "full_pct": 1.47,
+      "sub_n": 3000,
+      "sub_pct": 11.99
+     }
+    ]
+   }
+  },
+  "cicids2017": {
+   "provenance": {
+    "official_split": false,
+    "split_mechanism": "data/cicids2017/download.py: concatenates all 8 day files (Kaggle MachineLearningCVE, no timestamps/IPs), per-row random.random()<0.7 split, NO seed. Training branch canonicalises attack names; test branch does NOT (mojibake 'web attack � *' survive in test only). prepare_dataset.py subsamples 3000/class (seed 42).",
+    "seed": "unseeded (split); 42 (subsample)",
+    "chronological": false,
+    "consumed": "runs/cicids2017-{train,test}.csv"
+   },
+   "grouping": "Day identity exists as separate source files, but download.py merges all days before the per-row split; runs/ CSVs zero window_start/window_end and drop day identity entirely.",
+   "n_train": 29963,
+   "n_test": 23741,
+   "classes_train": 15,
+   "classes_test": 15,
+   "zero_shot_classes": [
+    "web attack � brute force",
+    "web attack � sql injection",
+    "web attack � xss"
+   ],
+   "train_only_classes": [
+    "brute force",
+    "sql injection",
+    "xss"
+   ],
+   "min_support_train_le50": {
+    "infiltration": 28,
+    "sql injection": 17,
+    "heartbleed": 8
+   },
+   "min_support_test_le50": {
+    "infiltration": 8,
+    "web attack � sql injection": 4,
+    "heartbleed": 3
+   },
+   "train_counts_top15": {
+    "portscan": 3000,
+    "ftp-patator": 3000,
+    "dos goldeneye": 3000,
+    "dos hulk": 3000,
+    "dos slowhttptest": 3000,
+    "benign": 3000,
+    "ssh-patator": 3000,
+    "ddos": 3000,
+    "dos slowloris": 3000,
+    "bot": 1392,
+    "brute force": 1042,
+    "xss": 476,
+    "infiltration": 28,
+    "sql injection": 17,
+    "heartbleed": 8
+   },
+   "test_counts_top15": {
+    "ddos": 3000,
+    "portscan": 3000,
+    "dos hulk": 3000,
+    "benign": 3000,
+    "dos goldeneye": 2993,
+    "ftp-patator": 2424,
+    "ssh-patator": 1740,
+    "dos slowloris": 1723,
+    "dos slowhttptest": 1641,
+    "bot": 564,
+    "web attack � brute force": 465,
+    "web attack � xss": 176,
+    "infiltration": 8,
+    "web attack � sql injection": 4,
+    "heartbleed": 3
+   },
+   "exact": {
+    "n_train": 29963,
+    "n_test": 23741,
+    "dup_within_train": 6811,
+    "dup_within_train_pct": 22.73,
+    "dup_within_test": 5441,
+    "dup_within_test_pct": 22.92,
+    "cross_test_rows_in_train": 6238,
+    "cross_test_pct": 26.28
+   },
+   "near": {
+    "n_train": 29963,
+    "n_test": 23741,
+    "dup_within_train": 9194,
+    "dup_within_train_pct": 30.68,
+    "dup_within_test": 6659,
+    "dup_within_test_pct": 28.05,
+    "cross_test_rows_in_train": 7837,
+    "cross_test_pct": 33.01
+   },
+   "exact_cross_by_class": {
+    "portscan": {
+     "n": 3000,
+     "leaked": 2938
+    },
+    "ssh-patator": {
+     "n": 1740,
+     "leaked": 847
+    },
+    "dos hulk": {
+     "n": 3000,
+     "leaked": 672
+    },
+    "ftp-patator": {
+     "n": 2424,
+     "leaked": 604
+    },
+    "dos slowloris": {
+     "n": 1723,
+     "leaked": 335
+    },
+    "benign": {
+     "n": 3000,
+     "leaked": 314
+    },
+    "bot": {
+     "n": 564,
+     "leaked": 214
+    },
+    "dos slowhttptest": {
+     "n": 1641,
+     "leaked": 135
+    },
+    "dos goldeneye": {
+     "n": 2993,
+     "leaked": 125
+    },
+    "web attack � brute force": {
+     "n": 465,
+     "leaked": 49
+    },
+    "web attack � xss": {
+     "n": 176,
+     "leaked": 4
+    },
+    "web attack � sql injection": {
+     "n": 4,
+     "leaked": 1
+    }
+   },
+   "window_start_train": [
+    0.0,
+    0.0
+   ],
+   "window_start_test": [
+    0.0,
+    0.0
+   ],
+   "window_overlap_seconds": null,
+   "bucket_distortion": {
+    "full_train_rows": 1981039,
+    "subsample_train_rows": 29963,
+    "benign_share_full_pct": 80.33,
+    "benign_share_subsample_pct": 10.01,
+    "total_variation_distance": 0.7032,
+    "top_classes_full_vs_sub": [
+     {
+      "class": "benign",
+      "full_n": 1591329,
+      "full_pct": 80.33,
+      "sub_n": 3000,
+      "sub_pct": 10.01
+     },
+     {
+      "class": "dos hulk",
+      "full_n": 161110,
+      "full_pct": 8.13,
+      "sub_n": 3000,
+      "sub_pct": 10.01
+     },
+     {
+      "class": "portscan",
+      "full_n": 111338,
+      "full_pct": 5.62,
+      "sub_n": 3000,
+      "sub_pct": 10.01
+     },
+     {
+      "class": "ddos",
+      "full_n": 89400,
+      "full_pct": 4.51,
+      "sub_n": 3000,
+      "sub_pct": 10.01
+     },
+     {
+      "class": "dos goldeneye",
+      "full_n": 7300,
+      "full_pct": 0.37,
+      "sub_n": 3000,
+      "sub_pct": 10.01
+     },
+     {
+      "class": "ftp-patator",
+      "full_n": 5511,
+      "full_pct": 0.28,
+      "sub_n": 3000,
+      "sub_pct": 10.01
+     },
+     {
+      "class": "ssh-patator",
+      "full_n": 4157,
+      "full_pct": 0.21,
+      "sub_n": 3000,
+      "sub_pct": 10.01
+     },
+     {
+      "class": "dos slowloris",
+      "full_n": 4073,
+      "full_pct": 0.21,
+      "sub_n": 3000,
+      "sub_pct": 10.01
+     }
+    ]
+   }
+  },
+  "cicids2018": {
+   "provenance": {
+    "official_split": false,
+    "split_mechanism": "data/cicids2018/download.py: concatenates all 10 day files, per-row random.random()<0.7 split, NO seed. Timestamp column exists in data/ CSVs (epoch) but prepare_dataset.py drops it. Subsample 3000/class (seed 42).",
+    "seed": "unseeded (split); 42 (subsample)",
+    "chronological": false,
+    "consumed": "runs/cicids2018-{train,test}.csv"
+   },
+   "grouping": "Timestamp (epoch) column preserved in data/ CSVs but per-row split mixes days; prepare_dataset.py drops the timestamp so runs/ CSVs have no time metadata.",
+   "n_train": 34845,
+   "n_test": 33817,
+   "classes_train": 17,
+   "classes_test": 16,
+   "zero_shot_classes": [],
+   "train_only_classes": [
+    "1"
+   ],
+   "min_support_train_le50": {
+    "1": 2,
+    "0": 1
+   },
+   "min_support_test_le50": {
+    "sql injection": 23,
+    "0": 1
+   },
+   "train_counts_top15": {
+    "ddos loic-http": 3000,
+    "dos slowhttptest": 3000,
+    "bot": 3000,
+    "dos hulk": 3000,
+    "benign": 3000,
+    "ssh-patator": 3000,
+    "ddos hoic": 3000,
+    "dos slowloris": 3000,
+    "ftp-patator": 3000,
+    "dos goldeneye": 3000,
+    "infilteration": 3000,
+    "ddos loic-udp": 1206,
+    "brute force": 412,
+    "xss": 160,
+    "sql injection": 64
+   },
+   "test_counts_top15": {
+    "benign": 3000,
+    "bot": 3000,
+    "dos slowhttptest": 3000,
+    "ddos hoic": 3000,
+    "infilteration": 3000,
+    "ftp-patator": 3000,
+    "dos slowloris": 3000,
+    "dos goldeneye": 3000,
+    "dos hulk": 3000,
+    "ssh-patator": 3000,
+    "ddos loic-http": 3000,
+    "ddos loic-udp": 524,
+    "brute force": 199,
+    "xss": 70,
+    "sql injection": 23
+   },
+   "exact": {
+    "n_train": 34845,
+    "n_test": 33817,
+    "dup_within_train": 10195,
+    "dup_within_train_pct": 29.26,
+    "dup_within_test": 10250,
+    "dup_within_test_pct": 30.31,
+    "cross_test_rows_in_train": 11216,
+    "cross_test_pct": 33.17
+   },
+   "near": {
+    "n_train": 34845,
+    "n_test": 33817,
+    "dup_within_train": 11885,
+    "dup_within_train_pct": 34.11,
+    "dup_within_test": 11837,
+    "dup_within_test_pct": 35.0,
+    "cross_test_rows_in_train": 13360,
+    "cross_test_pct": 39.51
+   },
+   "exact_cross_by_class": {
+    "ftp-patator": {
+     "n": 3000,
+     "leaked": 2998
+    },
+    "dos slowhttptest": {
+     "n": 3000,
+     "leaked": 2992
+    },
+    "ssh-patator": {
+     "n": 3000,
+     "leaked": 1563
+    },
+    "bot": {
+     "n": 3000,
+     "leaked": 1473
+    },
+    "infilteration": {
+     "n": 3000,
+     "leaked": 726
+    },
+    "ddos hoic": {
+     "n": 3000,
+     "leaked": 470
+    },
+    "benign": {
+     "n": 3000,
+     "leaked": 353
+    },
+    "dos hulk": {
+     "n": 3000,
+     "leaked": 292
+    },
+    "dos slowloris": {
+     "n": 3000,
+     "leaked": 259
+    },
+    "brute force": {
+     "n": 199,
+     "leaked": 50
+    },
+    "xss": {
+     "n": 70,
+     "leaked": 17
+    },
+    "ddos loic-http": {
+     "n": 3000,
+     "leaked": 14
+    }
+   },
+   "window_start_train": [
+    0.0,
+    0.0
+   ],
+   "window_start_test": [
+    0.0,
+    0.0
+   ],
+   "window_overlap_seconds": null,
+   "bucket_distortion": {
+    "full_train_rows": 11293087,
+    "subsample_train_rows": 34842,
+    "benign_share_full_pct": 82.98,
+    "benign_share_subsample_pct": 8.61,
+    "total_variation_distance": 0.7437,
+    "top_classes_full_vs_sub": [
+     {
+      "class": "benign",
+      "full_n": 9371246,
+      "full_pct": 82.98,
+      "sub_n": 3000,
+      "sub_pct": 8.61
+     },
+     {
+      "class": "ddos hoic",
+      "full_n": 480024,
+      "full_pct": 4.25,
+      "sub_n": 3000,
+      "sub_pct": 8.61
+     },
+     {
+      "class": "ddos loic-http",
+      "full_n": 403394,
+      "full_pct": 3.57,
+      "sub_n": 3000,
+      "sub_pct": 8.61
+     },
+     {
+      "class": "dos hulk",
+      "full_n": 322919,
+      "full_pct": 2.86,
+      "sub_n": 3000,
+      "sub_pct": 8.61
+     },
+     {
+      "class": "bot",
+      "full_n": 200511,
+      "full_pct": 1.78,
+      "sub_n": 3000,
+      "sub_pct": 8.61
+     },
+     {
+      "class": "ftp-patator",
+      "full_n": 135163,
+      "full_pct": 1.2,
+      "sub_n": 3000,
+      "sub_pct": 8.61
+     },
+     {
+      "class": "ssh-patator",
+      "full_n": 130908,
+      "full_pct": 1.16,
+      "sub_n": 3000,
+      "sub_pct": 8.61
+     },
+     {
+      "class": "infilteration",
+      "full_n": 112441,
+      "full_pct": 1.0,
+      "sub_n": 3000,
+      "sub_pct": 8.61
+     }
+    ]
+   }
+  },
+  "ciciot2023": {
+   "provenance": {
+    "official_split": false,
+    "split_mechanism": "data/ciciot2023/download.py + _combine_local.py: 169 part shards (no timestamps/IPs in the 47-col schema), per-row random.random()<0.7 split, NO seed. Subsample 3000/class (seed 42).",
+    "seed": "unseeded (split); 42 (subsample)",
+    "chronological": false,
+    "consumed": "runs/ciciot2023-{train,test}.csv"
+   },
+   "grouping": "No session/time/IP columns in the released feature CSVs; per-row split; grouping cannot be reconstructed.",
+   "n_train": 97417,
+   "n_test": 89073,
+   "classes_train": 37,
+   "classes_test": 35,
+   "zero_shot_classes": [
+    "1"
+   ],
+   "train_only_classes": [
+    "0",
+    "244.6",
+    "ddos-qynonymousip_flood"
+   ],
+   "min_support_train_le50": {
+    "0": 1,
+    "244.6": 1,
+    "ddos-qynonymousip_flood": 1
+   },
+   "min_support_test_le50": {
+    "1": 1
+   },
+   "train_counts_top15": {
+    "dos-http_flood": 3000,
+    "ddos-pshack_flood": 3000,
+    "mirai-greeth_flood": 3000,
+    "mirai-greip_flood": 3000,
+    "dos-udp_flood": 3000,
+    "ddos-synonymousip_flood": 3000,
+    "ddos-rstfinflood": 3000,
+    "ddos-ack_fragmentation": 3000,
+    "ddos-udp_fragmentation": 3000,
+    "ddos-http_flood": 3000,
+    "ddos-icmp_flood": 3000,
+    "ddos-udp_flood": 3000,
+    "mitm-arpspoofing": 3000,
+    "ddos-slowloris": 3000,
+    "dictionarybruteforce": 3000
+   },
+   "test_counts_top15": {
+    "mitm-arpspoofing": 3000,
+    "ddos-http_flood": 3000,
+    "ddos-icmp_flood": 3000,
+    "dictionarybruteforce": 3000,
+    "ddos-udp_fragmentation": 3000,
+    "mirai-greeth_flood": 3000,
+    "benign": 3000,
+    "dns_spoofing": 3000,
+    "dos-http_flood": 3000,
+    "ddos-slowloris": 3000,
+    "vulnerabilityscan": 3000,
+    "dos-tcp_flood": 3000,
+    "ddos-rstfinflood": 3000,
+    "mirai-greip_flood": 3000,
+    "recon-osscan": 3000
+   },
+   "exact": {
+    "n_train": 97417,
+    "n_test": 89073,
+    "dup_within_train": 2,
+    "dup_within_train_pct": 0.0,
+    "dup_within_test": 0,
+    "dup_within_test_pct": 0.0,
+    "cross_test_rows_in_train": 2,
+    "cross_test_pct": 0.0
+   },
+   "near": {
+    "n_train": 97417,
+    "n_test": 89073,
+    "dup_within_train": 1562,
+    "dup_within_train_pct": 1.6,
+    "dup_within_test": 1486,
+    "dup_within_test_pct": 1.67,
+    "cross_test_rows_in_train": 2377,
+    "cross_test_pct": 2.67
+   },
+   "exact_cross_by_class": {
+    "recon-portscan": {
+     "n": 3000,
+     "leaked": 2
+    }
+   },
+   "window_start_train": [
+    0.0,
+    0.0
+   ],
+   "window_start_test": [
+    0.0,
+    0.0
+   ],
+   "window_overlap_seconds": null,
+   "bucket_distortion": {
+    "full_train_rows": 32688174,
+    "subsample_train_rows": 97415,
+    "benign_share_full_pct": 2.35,
+    "benign_share_subsample_pct": 3.08,
+    "total_variation_distance": 0.5687,
+    "top_classes_full_vs_sub": [
+     {
+      "class": "ddos-icmp_flood",
+      "full_n": 5042066,
+      "full_pct": 15.42,
+      "sub_n": 3000,
+      "sub_pct": 3.08
+     },
+     {
+      "class": "ddos-udp_flood",
+      "full_n": 3788661,
+      "full_pct": 11.59,
+      "sub_n": 3000,
+      "sub_pct": 3.08
+     },
+     {
+      "class": "ddos-tcp_flood",
+      "full_n": 3147924,
+      "full_pct": 9.63,
+      "sub_n": 3000,
+      "sub_pct": 3.08
+     },
+     {
+      "class": "ddos-pshack_flood",
+      "full_n": 2866761,
+      "full_pct": 8.77,
+      "sub_n": 3000,
+      "sub_pct": 3.08
+     },
+     {
+      "class": "ddos-syn_flood",
+      "full_n": 2843100,
+      "full_pct": 8.7,
+      "sub_n": 3000,
+      "sub_pct": 3.08
+     },
+     {
+      "class": "ddos-rstfinflood",
+      "full_n": 2833689,
+      "full_pct": 8.67,
+      "sub_n": 3000,
+      "sub_pct": 3.08
+     },
+     {
+      "class": "ddos-synonymousip_flood",
+      "full_n": 2520494,
+      "full_pct": 7.71,
+      "sub_n": 3000,
+      "sub_pct": 3.08
+     },
+     {
+      "class": "dos-udp_flood",
+      "full_n": 2321280,
+      "full_pct": 7.1,
+      "sub_n": 3000,
+      "sub_pct": 3.08
+     }
+    ]
+   }
+  }
+ },
+ "cicids2017_label_defect": {
+  "train_vocab": [
+   "benign",
+   "bot",
+   "brute force",
+   "ddos",
+   "dos goldeneye",
+   "dos hulk",
+   "dos slowhttptest",
+   "dos slowloris",
+   "ftp-patator",
+   "heartbleed",
+   "infiltration",
+   "portscan",
+   "sql injection",
+   "ssh-patator",
+   "xss"
+  ],
+  "test_vocab": [
+   "benign",
+   "bot",
+   "ddos",
+   "dos goldeneye",
+   "dos hulk",
+   "dos slowhttptest",
+   "dos slowloris",
+   "ftp-patator",
+   "heartbleed",
+   "infiltration",
+   "portscan",
+   "ssh-patator",
+   "web attack � brute force",
+   "web attack � sql injection",
+   "web attack � xss"
+  ],
+  "mojibake_test_only": {
+   "web attack � brute force": 465,
+   "web attack � sql injection": 4,
+   "web attack � xss": 176
+  },
+  "canonical_train_only": {
+   "brute force": 1042,
+   "sql injection": 17,
+   "xss": 476
+  },
+  "cause": "download.py label_attack_step() rewrites attack_name to the canonical short key only in the TRAINING branch (tmp[-2]=k); the test branch appends attack_step without renaming, so 'web attack � brute force/xss/sql injection' survive only in test.",
+  "consequence": "645 test rows across 3 web-attack classes have ground-truth names the models can never emit (models learn 'brute force','xss','sql injection'); per-class recall on these classes is structurally 0 in multi-class scoring."
+ },
+ "data_quality_anomalies": {
+  "cicids2018_garbage_labels": {
+   "train": {
+    "1": 2,
+    "0": 1
+   },
+   "test": {
+    "0": 1
+   }
+  },
+  "ciciot2023_garbage_labels": {
+   "train": {
+    "0": 1,
+    "244.6": 1,
+    "ddos-qynonymousip_flood": 1
+   },
+   "test": {
+    "1": 1
+   }
+  },
+  "mirai_malformed_numeric_tokens": {
+   "flow_packets_per_second": 1,
+   "forward_packet_length_std": 1,
+   "flow_rst": 1,
+   "total_length_of_forward_packets": 1
+  },
+  "cicids2017_2018_dst_port_dropped": "prepare_dataset.py meta lookup only checks 'Dst Port'/'dst_port'/'l4_dst_port' keys; the CIC source columns 'destination port'/'dst port' are not matched, so dst_port is 0 for every row of runs/cicids2017 and runs/cicids2018 (ports also excluded from model features)."
+ },
+ "summary_table": [
+  {
+   "dataset": "mirai",
+   "official_split": false,
+   "grouping_respected": false,
+   "zero_shot_classes": 0,
+   "cross_exact_dup_pct": 91.83,
+   "cross_near_dup_pct": 91.83,
+   "bucket_tv_distance": null
+  },
+  {
+   "dataset": "nsl-kdd",
+   "official_split": true,
+   "grouping_respected": null,
+   "zero_shot_classes": 17,
+   "cross_exact_dup_pct": 2.95,
+   "cross_near_dup_pct": 2.95,
+   "bucket_tv_distance": null
+  },
+  {
+   "dataset": "unsw-nb15",
+   "official_split": true,
+   "grouping_respected": false,
+   "zero_shot_classes": 0,
+   "cross_exact_dup_pct": 26.44,
+   "cross_near_dup_pct": 26.57,
+   "bucket_tv_distance": null
+  },
+  {
+   "dataset": "unsw-mg24",
+   "official_split": false,
+   "grouping_respected": false,
+   "zero_shot_classes": 0,
+   "cross_exact_dup_pct": 23.37,
+   "cross_near_dup_pct": 26.23,
+   "bucket_tv_distance": null
+  },
+  {
+   "dataset": "ton-iot",
+   "official_split": false,
+   "grouping_respected": false,
+   "zero_shot_classes": 0,
+   "cross_exact_dup_pct": 51.29,
+   "cross_near_dup_pct": 52.65,
+   "bucket_tv_distance": 0.3852
+  },
+  {
+   "dataset": "cicids2017",
+   "official_split": false,
+   "grouping_respected": false,
+   "zero_shot_classes": 3,
+   "cross_exact_dup_pct": 26.28,
+   "cross_near_dup_pct": 33.01,
+   "bucket_tv_distance": 0.7032
+  },
+  {
+   "dataset": "cicids2018",
+   "official_split": false,
+   "grouping_respected": false,
+   "zero_shot_classes": 0,
+   "cross_exact_dup_pct": 33.17,
+   "cross_near_dup_pct": 39.51,
+   "bucket_tv_distance": 0.7437
+  },
+  {
+   "dataset": "ciciot2023",
+   "official_split": false,
+   "grouping_respected": false,
+   "zero_shot_classes": 1,
+   "cross_exact_dup_pct": 0.0,
+   "cross_near_dup_pct": 2.67,
+   "bucket_tv_distance": 0.5687
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+# CnS Rare-attack mitigation.
+# Driver: scripts/run_cns_rare_attack_mitigation.py
+experiment: rare_attack_mitigation
+description: |
+  Compare baseline vs class-balanced training. Balanced variant uses
+  sklearn class_weight='balanced' for LR/DT/RF/ET, sample_weight derived
+  from compute_class_weight for XGB/LGBM, auto_class_weights='Balanced'
+  for CatBoost. SMOTE/ADASYN are intentionally NOT used because the
+  canonical schema mixes ordinal categoricals with continuous flow stats.
+seeds: [42]
+datasets: [nsl-kdd, unsw-nb15, ton-iot, unsw-mg24]
+models: [random_forest, xgboost, lightgbm, catboost, decision_tree, logistic_regression]
+variants: [baseline, balanced]
+sampling:
+  max_train: 12000
+  max_test: 8000
+output:
+  dir: results/cns/rare_attack
+  table: paper/cns/tables/table_rare_attack_mitigation.tex
+  figure: paper/cns/figures/fig_worst_class_recall_before_after.pdf

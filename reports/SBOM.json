@@ -1,0 +1,2060 @@
+{
+ "bomFormat": "CycloneDX",
+ "specVersion": "1.5",
+ "version": 1,
+ "metadata": {
+  "component": {
+   "type": "application",
+   "name": "AI-IDS-Analyzer",
+   "version": "1.0.0"
+  },
+  "properties": [
+   {
+    "name": "generation_method",
+    "value": "deterministic from requirements.lock.txt + importlib.metadata (see scripts/build_sbom.py docstring for limitations)"
+   }
+  ]
+ },
+ "components": [
+  {
+   "type": "library",
+   "name": "absl-py",
+   "version": "2.4.0",
+   "purl": "pkg:pypi/absl-py@2.4.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "accelerate",
+   "version": "1.13.0",
+   "purl": "pkg:pypi/accelerate@1.13.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "aiohappyeyeballs",
+   "version": "2.6.1",
+   "purl": "pkg:pypi/aiohappyeyeballs@2.6.1",
+   "licenses": [
+    {
+     "license": {
+      "name": "PSF-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "aiohttp",
+   "version": "3.13.5",
+   "purl": "pkg:pypi/aiohttp@3.13.5",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0 AND MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "aiosignal",
+   "version": "1.4.0",
+   "purl": "pkg:pypi/aiosignal@1.4.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache 2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "annotated-doc",
+   "version": "0.0.4",
+   "purl": "pkg:pypi/annotated-doc@0.0.4",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "annotated-types",
+   "version": "0.7.0",
+   "purl": "pkg:pypi/annotated-types@0.7.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT License"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "anyio",
+   "version": "4.13.0",
+   "purl": "pkg:pypi/anyio@4.13.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "asttokens",
+   "version": "3.0.1",
+   "purl": "pkg:pypi/asttokens@3.0.1",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache 2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "astunparse",
+   "version": "1.6.3",
+   "purl": "pkg:pypi/astunparse@1.6.3",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "attrs",
+   "version": "26.1.0",
+   "purl": "pkg:pypi/attrs@26.1.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "bitsandbytes",
+   "version": "0.49.2",
+   "purl": "pkg:pypi/bitsandbytes@0.49.2",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "catboost",
+   "version": "1.2.10",
+   "purl": "pkg:pypi/catboost@1.2.10",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache License, Version 2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "certifi",
+   "version": "2026.4.22",
+   "purl": "pkg:pypi/certifi@2026.4.22",
+   "licenses": [
+    {
+     "license": {
+      "name": "MPL-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cffi",
+   "version": "2.0.0",
+   "purl": "pkg:pypi/cffi@2.0.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "charset-normalizer",
+   "version": "3.4.7",
+   "purl": "pkg:pypi/charset-normalizer@3.4.7",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "click",
+   "version": "8.3.3",
+   "purl": "pkg:pypi/click@8.3.3",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "contourpy",
+   "version": "1.3.3",
+   "purl": "pkg:pypi/contourpy@1.3.3",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD 3-Clause License"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cramjam",
+   "version": "2.11.0",
+   "purl": "pkg:pypi/cramjam@2.11.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "cycler",
+   "version": "0.12.1",
+   "purl": "pkg:pypi/cycler@0.12.1",
+   "licenses": [
+    {
+     "license": {
+      "name": "Copyright (c) 2015, matplotlib project"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "datasets",
+   "version": "3.6.0",
+   "purl": "pkg:pypi/datasets@3.6.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache 2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "decorator",
+   "version": "5.2.1",
+   "purl": "pkg:pypi/decorator@5.2.1",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-2-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "dill",
+   "version": "0.3.8",
+   "purl": "pkg:pypi/dill@0.3.8",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "dpkt",
+   "version": "1.9.8",
+   "purl": "pkg:pypi/dpkt@1.9.8",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "dss-python",
+   "version": "0.15.7",
+   "purl": "pkg:pypi/dss-python@0.15.7",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD 3-Clause License"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "dss_python_backend",
+   "version": "0.14.5",
+   "purl": "pkg:pypi/dss_python_backend@0.14.5",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "et_xmlfile",
+   "version": "2.0.0",
+   "purl": "pkg:pypi/et_xmlfile@2.0.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "executing",
+   "version": "2.2.1",
+   "purl": "pkg:pypi/executing@2.2.1",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "fastparquet",
+   "version": "2026.5.0",
+   "purl": "pkg:pypi/fastparquet@2026.5.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache License 2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "filelock",
+   "version": "3.25.2",
+   "purl": "pkg:pypi/filelock@3.25.2",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "flatbuffers",
+   "version": "25.12.19",
+   "purl": "pkg:pypi/flatbuffers@25.12.19",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache 2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "fonttools",
+   "version": "4.62.1",
+   "purl": "pkg:pypi/fonttools@4.62.1",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "frozenlist",
+   "version": "1.8.0",
+   "purl": "pkg:pypi/frozenlist@1.8.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "fsspec",
+   "version": "2025.3.0",
+   "purl": "pkg:pypi/fsspec@2025.3.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD 3-Clause License"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "gast",
+   "version": "0.7.0",
+   "purl": "pkg:pypi/gast@0.7.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD 3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "google-pasta",
+   "version": "0.2.0",
+   "purl": "pkg:pypi/google-pasta@0.2.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache 2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "graphviz",
+   "version": "0.21",
+   "purl": "pkg:pypi/graphviz@0.21",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "grpcio",
+   "version": "1.80.0",
+   "purl": "pkg:pypi/grpcio@1.80.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "h11",
+   "version": "0.16.0",
+   "purl": "pkg:pypi/h11@0.16.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "h5py",
+   "version": "3.14.0",
+   "purl": "pkg:pypi/h5py@3.14.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "hf-xet",
+   "version": "1.4.3",
+   "purl": "pkg:pypi/hf-xet@1.4.3",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "httpcore",
+   "version": "1.0.9",
+   "purl": "pkg:pypi/httpcore@1.0.9",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "httpx",
+   "version": "0.28.1",
+   "purl": "pkg:pypi/httpx@0.28.1",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "huggingface_hub",
+   "version": "0.36.2",
+   "purl": "pkg:pypi/huggingface_hub@0.36.2",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "idna",
+   "version": "3.13",
+   "purl": "pkg:pypi/idna@3.13",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "iniconfig",
+   "version": "2.3.0",
+   "purl": "pkg:pypi/iniconfig@2.3.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ipython",
+   "version": "9.13.0",
+   "purl": "pkg:pypi/ipython@9.13.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ipython_pygments_lexers",
+   "version": "1.1.1",
+   "purl": "pkg:pypi/ipython_pygments_lexers@1.1.1",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD License"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "jedi",
+   "version": "0.19.2",
+   "purl": "pkg:pypi/jedi@0.19.2",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "Jinja2",
+   "version": "3.1.6",
+   "purl": "pkg:pypi/jinja2@3.1.6",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD License"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "joblib",
+   "version": "1.5.3",
+   "purl": "pkg:pypi/joblib@1.5.3",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "jsonschema",
+   "version": "4.26.0",
+   "purl": "pkg:pypi/jsonschema@4.26.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "jsonschema-specifications",
+   "version": "2025.9.1",
+   "purl": "pkg:pypi/jsonschema-specifications@2025.9.1",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "kagglehub",
+   "version": "1.0.1",
+   "purl": "pkg:pypi/kagglehub@1.0.1",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache License"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "kagglesdk",
+   "version": "0.1.22",
+   "purl": "pkg:pypi/kagglesdk@0.1.22",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache License"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "keras",
+   "version": "3.14.0",
+   "purl": "pkg:pypi/keras@3.14.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache License 2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "kiwisolver",
+   "version": "1.5.0",
+   "purl": "pkg:pypi/kiwisolver@1.5.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "========================="
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "libclang",
+   "version": "18.1.1",
+   "purl": "pkg:pypi/libclang@18.1.1",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache License 2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "lightgbm",
+   "version": "4.6.0",
+   "purl": "pkg:pypi/lightgbm@4.6.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "The MIT License (MIT)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "lxml",
+   "version": "6.1.1",
+   "purl": "pkg:pypi/lxml@6.1.1",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "markdown-it-py",
+   "version": "4.0.0",
+   "purl": "pkg:pypi/markdown-it-py@4.0.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT License"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "MarkupSafe",
+   "version": "3.0.3",
+   "purl": "pkg:pypi/markupsafe@3.0.3",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "matplotlib",
+   "version": "3.10.9",
+   "purl": "pkg:pypi/matplotlib@3.10.9",
+   "licenses": [
+    {
+     "license": {
+      "name": "License agreement for matplotlib versions 1.3.0 and later"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "matplotlib-inline",
+   "version": "0.2.1",
+   "purl": "pkg:pypi/matplotlib-inline@0.2.1"
+  },
+  {
+   "type": "library",
+   "name": "mdurl",
+   "version": "0.1.2",
+   "purl": "pkg:pypi/mdurl@0.1.2",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT License"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ml_dtypes",
+   "version": "0.5.4",
+   "purl": "pkg:pypi/ml_dtypes@0.5.4",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "mpmath",
+   "version": "1.3.0",
+   "purl": "pkg:pypi/mpmath@1.3.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "multidict",
+   "version": "6.7.1",
+   "purl": "pkg:pypi/multidict@6.7.1",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache License 2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "multiprocess",
+   "version": "0.70.16",
+   "purl": "pkg:pypi/multiprocess@0.70.16",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "namex",
+   "version": "0.1.0",
+   "purl": "pkg:pypi/namex@0.1.0"
+  },
+  {
+   "type": "library",
+   "name": "narwhals",
+   "version": "2.20.0",
+   "purl": "pkg:pypi/narwhals@2.20.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT License"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "networkx",
+   "version": "3.6.1",
+   "purl": "pkg:pypi/networkx@3.6.1",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "numpy",
+   "version": "2.4.3",
+   "purl": "pkg:pypi/numpy@2.4.3",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "nvidia-cublas-cu12",
+   "version": "12.4.5.8",
+   "purl": "pkg:pypi/nvidia-cublas-cu12@12.4.5.8",
+   "licenses": [
+    {
+     "license": {
+      "name": "NVIDIA Proprietary Software"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "nvidia-cuda-cupti-cu12",
+   "version": "12.4.127",
+   "purl": "pkg:pypi/nvidia-cuda-cupti-cu12@12.4.127",
+   "licenses": [
+    {
+     "license": {
+      "name": "NVIDIA Proprietary Software"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "nvidia-cuda-nvrtc-cu12",
+   "version": "12.4.127",
+   "purl": "pkg:pypi/nvidia-cuda-nvrtc-cu12@12.4.127",
+   "licenses": [
+    {
+     "license": {
+      "name": "NVIDIA Proprietary Software"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "nvidia-cuda-runtime-cu12",
+   "version": "12.4.127",
+   "purl": "pkg:pypi/nvidia-cuda-runtime-cu12@12.4.127",
+   "licenses": [
+    {
+     "license": {
+      "name": "NVIDIA Proprietary Software"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "nvidia-cudnn-cu12",
+   "version": "9.1.0.70",
+   "purl": "pkg:pypi/nvidia-cudnn-cu12@9.1.0.70",
+   "licenses": [
+    {
+     "license": {
+      "name": "NVIDIA Proprietary Software"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "nvidia-cufft-cu12",
+   "version": "11.2.1.3",
+   "purl": "pkg:pypi/nvidia-cufft-cu12@11.2.1.3",
+   "licenses": [
+    {
+     "license": {
+      "name": "NVIDIA Proprietary Software"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "nvidia-curand-cu12",
+   "version": "10.3.5.147",
+   "purl": "pkg:pypi/nvidia-curand-cu12@10.3.5.147",
+   "licenses": [
+    {
+     "license": {
+      "name": "NVIDIA Proprietary Software"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "nvidia-cusolver-cu12",
+   "version": "11.6.1.9",
+   "purl": "pkg:pypi/nvidia-cusolver-cu12@11.6.1.9",
+   "licenses": [
+    {
+     "license": {
+      "name": "NVIDIA Proprietary Software"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "nvidia-cusparse-cu12",
+   "version": "12.3.1.170",
+   "purl": "pkg:pypi/nvidia-cusparse-cu12@12.3.1.170",
+   "licenses": [
+    {
+     "license": {
+      "name": "NVIDIA Proprietary Software"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "nvidia-cusparselt-cu12",
+   "version": "0.6.2",
+   "purl": "pkg:pypi/nvidia-cusparselt-cu12@0.6.2",
+   "licenses": [
+    {
+     "license": {
+      "name": "NVIDIA Proprietary Software"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "nvidia-nccl-cu12",
+   "version": "2.21.5",
+   "purl": "pkg:pypi/nvidia-nccl-cu12@2.21.5",
+   "licenses": [
+    {
+     "license": {
+      "name": "NVIDIA Proprietary Software"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "nvidia-nvjitlink-cu12",
+   "version": "12.4.127",
+   "purl": "pkg:pypi/nvidia-nvjitlink-cu12@12.4.127",
+   "licenses": [
+    {
+     "license": {
+      "name": "NVIDIA Proprietary Software"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "nvidia-nvtx-cu12",
+   "version": "12.4.127",
+   "purl": "pkg:pypi/nvidia-nvtx-cu12@12.4.127",
+   "licenses": [
+    {
+     "license": {
+      "name": "NVIDIA Proprietary Software"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "opendssdirect.py",
+   "version": "0.9.4",
+   "purl": "pkg:pypi/opendssdirect.py@0.9.4",
+   "licenses": [
+    {
+     "license": {
+      "name": "Copyright 2017 Alliance for Sustainable Energy, LLC"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "openpyxl",
+   "version": "3.1.5",
+   "purl": "pkg:pypi/openpyxl@3.1.5",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "opt_einsum",
+   "version": "3.4.0",
+   "purl": "pkg:pypi/opt_einsum@3.4.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "optree",
+   "version": "0.19.0",
+   "purl": "pkg:pypi/optree@0.19.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ordered-set",
+   "version": "4.1.0",
+   "purl": "pkg:pypi/ordered-set@4.1.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT License"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "packaging",
+   "version": "26.2",
+   "purl": "pkg:pypi/packaging@26.2",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0 OR BSD-2-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pandas",
+   "version": "3.0.2",
+   "purl": "pkg:pypi/pandas@3.0.2",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD 3-Clause License"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "parso",
+   "version": "0.8.6",
+   "purl": "pkg:pypi/parso@0.8.6",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "peft",
+   "version": "0.14.0",
+   "purl": "pkg:pypi/peft@0.14.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pexpect",
+   "version": "4.9.0",
+   "purl": "pkg:pypi/pexpect@4.9.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "ISC license"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pillow",
+   "version": "12.1.1",
+   "purl": "pkg:pypi/pillow@12.1.1",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT-CMU"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "plotly",
+   "version": "6.7.0",
+   "purl": "pkg:pypi/plotly@6.7.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pluggy",
+   "version": "1.6.0",
+   "purl": "pkg:pypi/pluggy@1.6.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "prompt_toolkit",
+   "version": "3.0.52",
+   "purl": "pkg:pypi/prompt_toolkit@3.0.52",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD License"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "propcache",
+   "version": "0.4.1",
+   "purl": "pkg:pypi/propcache@0.4.1",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "protobuf",
+   "version": "7.34.1",
+   "purl": "pkg:pypi/protobuf@7.34.1",
+   "licenses": [
+    {
+     "license": {
+      "name": "3-Clause BSD License"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "psutil",
+   "version": "7.2.2",
+   "purl": "pkg:pypi/psutil@7.2.2",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "ptyprocess",
+   "version": "0.7.0",
+   "purl": "pkg:pypi/ptyprocess@0.7.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "ISC License (ISCL)"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pure_eval",
+   "version": "0.2.3",
+   "purl": "pkg:pypi/pure_eval@0.2.3",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pvlib",
+   "version": "0.15.2",
+   "purl": "pkg:pypi/pvlib@0.15.2",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pyarrow",
+   "version": "24.0.0",
+   "purl": "pkg:pypi/pyarrow@24.0.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pycparser",
+   "version": "3.0",
+   "purl": "pkg:pypi/pycparser@3.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pydantic",
+   "version": "2.13.3",
+   "purl": "pkg:pypi/pydantic@2.13.3",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pydantic_core",
+   "version": "2.46.3",
+   "purl": "pkg:pypi/pydantic_core@2.46.3",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "Pygments",
+   "version": "2.20.0",
+   "purl": "pkg:pypi/pygments@2.20.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-2-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "PyLaTeX",
+   "version": "1.4.2",
+   "purl": "pkg:pypi/pylatex@1.4.2",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pyparsing",
+   "version": "3.3.2",
+   "purl": "pkg:pypi/pyparsing@3.3.2",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pypdf",
+   "version": "6.14.2",
+   "purl": "pkg:pypi/pypdf@6.14.2",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pytest",
+   "version": "9.0.3",
+   "purl": "pkg:pypi/pytest@9.0.3",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "python-dateutil",
+   "version": "2.9.0.post0",
+   "purl": "pkg:pypi/python-dateutil@2.9.0.post0",
+   "licenses": [
+    {
+     "license": {
+      "name": "Dual License"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "python-docx",
+   "version": "1.2.0",
+   "purl": "pkg:pypi/python-docx@1.2.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "pytz",
+   "version": "2026.2",
+   "purl": "pkg:pypi/pytz@2026.2",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "PyYAML",
+   "version": "6.0.3",
+   "purl": "pkg:pypi/pyyaml@6.0.3",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rdkit",
+   "version": "2026.3.1",
+   "purl": "pkg:pypi/rdkit@2026.3.1",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "referencing",
+   "version": "0.37.0",
+   "purl": "pkg:pypi/referencing@0.37.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "regex",
+   "version": "2026.4.4",
+   "purl": "pkg:pypi/regex@2026.4.4",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0 AND CNRI-Python"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "requests",
+   "version": "2.33.1",
+   "purl": "pkg:pypi/requests@2.33.1",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rich",
+   "version": "15.0.0",
+   "purl": "pkg:pypi/rich@15.0.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "rpds-py",
+   "version": "2026.6.3",
+   "purl": "pkg:pypi/rpds-py@2026.6.3",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "safetensors",
+   "version": "0.7.0",
+   "purl": "pkg:pypi/safetensors@0.7.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache Software License"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "scapy",
+   "version": "2.7.0",
+   "purl": "pkg:pypi/scapy@2.7.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "GPL-2.0-only"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "scikit-learn",
+   "version": "1.8.0",
+   "purl": "pkg:pypi/scikit-learn@1.8.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "scipy",
+   "version": "1.17.1",
+   "purl": "pkg:pypi/scipy@1.17.1",
+   "licenses": [
+    {
+     "license": {
+      "name": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers."
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "seaborn",
+   "version": "0.13.2",
+   "purl": "pkg:pypi/seaborn@0.13.2",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD License"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "setuptools",
+   "version": "82.0.1",
+   "purl": "pkg:pypi/setuptools@82.0.1",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "shellingham",
+   "version": "1.5.4",
+   "purl": "pkg:pypi/shellingham@1.5.4",
+   "licenses": [
+    {
+     "license": {
+      "name": "ISC License"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "six",
+   "version": "1.17.0",
+   "purl": "pkg:pypi/six@1.17.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "stack-data",
+   "version": "0.6.3",
+   "purl": "pkg:pypi/stack-data@0.6.3",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "sympy",
+   "version": "1.13.1",
+   "purl": "pkg:pypi/sympy@1.13.1",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tabulate",
+   "version": "0.10.0",
+   "purl": "pkg:pypi/tabulate@0.10.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tensorflow",
+   "version": "2.21.0",
+   "purl": "pkg:pypi/tensorflow@2.21.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache 2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "termcolor",
+   "version": "3.3.0",
+   "purl": "pkg:pypi/termcolor@3.3.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tf_keras",
+   "version": "2.21.0",
+   "purl": "pkg:pypi/tf_keras@2.21.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache 2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "threadpoolctl",
+   "version": "3.6.0",
+   "purl": "pkg:pypi/threadpoolctl@3.6.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tokenizers",
+   "version": "0.22.2",
+   "purl": "pkg:pypi/tokenizers@0.22.2",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache Software License"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "torch",
+   "version": "2.6.0+cu124",
+   "purl": "pkg:pypi/torch@2.6.0+cu124",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-3-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "torch-geometric",
+   "version": "2.7.0",
+   "purl": "pkg:pypi/torch-geometric@2.7.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "torchvision",
+   "version": "0.21.0+cu124",
+   "purl": "pkg:pypi/torchvision@0.21.0+cu124",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "tqdm",
+   "version": "4.67.3",
+   "purl": "pkg:pypi/tqdm@4.67.3",
+   "licenses": [
+    {
+     "license": {
+      "name": "MPL-2.0 AND MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "traitlets",
+   "version": "5.14.3",
+   "purl": "pkg:pypi/traitlets@5.14.3",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD 3-Clause License"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "transformers",
+   "version": "4.57.6",
+   "purl": "pkg:pypi/transformers@4.57.6",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache 2.0 License"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "triton",
+   "version": "3.2.0",
+   "purl": "pkg:pypi/triton@3.2.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT License"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "typer",
+   "version": "0.25.0",
+   "purl": "pkg:pypi/typer@0.25.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "typing-inspection",
+   "version": "0.4.2",
+   "purl": "pkg:pypi/typing-inspection@0.4.2",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "typing_extensions",
+   "version": "4.15.0",
+   "purl": "pkg:pypi/typing_extensions@4.15.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "PSF-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "urllib3",
+   "version": "2.6.3",
+   "purl": "pkg:pypi/urllib3@2.6.3",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "wcwidth",
+   "version": "0.6.0",
+   "purl": "pkg:pypi/wcwidth@0.6.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "wheel",
+   "version": "0.47.0",
+   "purl": "pkg:pypi/wheel@0.47.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "MIT"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "wrapt",
+   "version": "2.1.2",
+   "purl": "pkg:pypi/wrapt@2.1.2",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD-2-Clause"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "xgboost",
+   "version": "3.2.0",
+   "purl": "pkg:pypi/xgboost@3.2.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "xxhash",
+   "version": "3.7.0",
+   "purl": "pkg:pypi/xxhash@3.7.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "BSD"
+     }
+    }
+   ]
+  },
+  {
+   "type": "library",
+   "name": "yarl",
+   "version": "1.23.0",
+   "purl": "pkg:pypi/yarl@1.23.0",
+   "licenses": [
+    {
+     "license": {
+      "name": "Apache-2.0"
+     }
+    }
+   ]
+  }
+ ]
+}

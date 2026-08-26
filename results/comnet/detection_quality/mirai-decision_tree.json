@@ -1,0 +1,87 @@
+{
+ "dataset": "mirai",
+ "model_id": "decision_tree",
+ "framework_algo": "decision_tree",
+ "status": "canonical",
+ "raw_artefact": "mirai-paper-decision_tree.csv",
+ "n_test_windows": 9335,
+ "multiclass": {
+  "view": "multiclass",
+  "label_policy": "support-masked (test-support>0, 'unknown' excluded)",
+  "n_labels": 4,
+  "macro_f1_pct": 91.879152553027,
+  "macro_precision_pct": 98.21486817117648,
+  "macro_recall_pct": 88.28100825283724,
+  "weighted_f1_pct": 98.63308292729327,
+  "per_class_recall_pct": {
+   "benign": 99.90683591475486,
+   "bruteforce (infection)": 98.99497487437185,
+   "port scanning (reconnaissance)": 100.0,
+   "udp flooding (action)": 54.22222222222223
+  },
+  "per_class_support": {
+   "benign": 8587,
+   "bruteforce (infection)": 199,
+   "port scanning (reconnaissance)": 324,
+   "udp flooding (action)": 225
+  },
+  "worst_class": "udp flooding (action)",
+  "worst_class_recall_pct": 54.22222222222223,
+  "worst_class_support": 225,
+  "confusion_labels": [
+   "benign",
+   "bruteforce (infection)",
+   "port scanning (reconnaissance)",
+   "udp flooding (action)"
+  ],
+  "confusion_matrix": [
+   [
+    8579,
+    1,
+    0,
+    7
+   ],
+   [
+    2,
+    197,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    324,
+    0
+   ],
+   [
+    103,
+    0,
+    0,
+    122
+   ]
+  ]
+ },
+ "binary": {
+  "view": "binary",
+  "positive_class": "attack (label != 'benign')",
+  "tp": 643,
+  "tn": 8579,
+  "fp": 8,
+  "fn": 105,
+  "n_benign": 8587,
+  "n_attack": 748,
+  "degenerate_single_class": false,
+  "f1_pct": 91.92280200142959,
+  "precision_pct": 98.77112135176651,
+  "recall_tpr_pct": 85.96256684491979,
+  "fpr_pct": 0.093164085245138,
+  "fnr_pct": 14.037433155080214,
+  "auroc": 0.9293470137983733,
+  "auprc": 0.860309903584993,
+  "tpr_at_fpr_0.001_pct": 85.96256684491979,
+  "tpr_at_fpr_0.01_pct": 85.96256684491979,
+  "tpr_at_fpr_0.1_pct": 85.96256684491979,
+  "brier": 0.012104981253347616,
+  "ece_15bin": 0.01210498125334762
+ }
+}

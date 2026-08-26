@@ -1,0 +1,20 @@
+# Project metadata. AI-IDS-Analyzer is research software that runs from
+# a repository checkout (python multi-tester.py -c <config>.yaml, plus
+# the scripts/ entry points); it is not distributed as an installable
+# package, so no build backend is declared. Install dependencies with
+# requirements.txt (direct pins) or requirements.lock.txt (the exact
+# environment of record).
+
+[project]
+name = "ai-ids-analyzer"
+version = "1.0.0"
+description = "Deployment-oriented streaming evaluation framework for network intrusion detection (Computer Networks submission artifact)"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

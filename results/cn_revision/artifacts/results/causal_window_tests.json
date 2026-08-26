@@ -1,0 +1,57 @@
+[
+ {
+  "test": "T1 packet-before-boundary included",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "T2 boundary-packet half-open rule",
+  "pass": true,
+  "detail": "window[0,1) holds 1 pkts (expect 1)"
+ },
+ {
+  "test": "T3 no idle-gap empty windows",
+  "pass": true,
+  "detail": "12 emitted, 0 empty in gap"
+ },
+ {
+  "test": "T4 idle flow pruned",
+  "pass": true,
+  "detail": "1 flows live (idle one pruned)"
+ },
+ {
+  "test": "T5 concurrent flows",
+  "pass": true,
+  "detail": "2 windows at S=0"
+ },
+ {
+  "test": "T6 no retroactive insertion",
+  "pass": true,
+  "detail": "window[0,1) pkts=1 (late 0.5 excluded)"
+ },
+ {
+  "test": "T7 incomplete tail only on flush",
+  "pass": true,
+  "detail": "no-flush=0, flush=4"
+ },
+ {
+  "test": "T8 empty capture",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "T9 deterministic replay",
+  "pass": true,
+  "detail": ""
+ },
+ {
+  "test": "T10 no pre-first-packet window",
+  "pass": true,
+  "detail": "min start 100.0"
+ },
+ {
+  "test": "T11 no future-information leakage",
+  "pass": true,
+  "detail": ""
+ }
+]

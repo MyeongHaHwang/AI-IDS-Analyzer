@@ -1,0 +1,47 @@
+% AUTO-GENERATED — do not edit
+{\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{lllcrrrrr}
+\caption{Full parser benchmark: all modes, cold and warm cache, with across-repeat 95\% CI of throughput.}\label{tab:s_parser_full}\\
+\toprule
+Trace & Container & Mode & Cache & Rep & Packets & $\mu$s/pkt & pkt/s & 95\% CI \\
+\midrule
+\endfirsthead
+\toprule
+Trace & Container & Mode & Cache & Rep & Packets & $\mu$s/pkt & pkt/s & 95\% CI \\
+\midrule
+\endhead
+mirai-training & pcapng & \texttt{dpkt\_envelope\_scan} & cold & 3 & 20,127 & 2.97 & 336,900 & 334234--339610 \\
+mirai-training & pcapng & \texttt{dpkt\_envelope\_scan} & warm & 10 & 20,127 & 2.87 & 348,024 & 345924--350150 \\
+mirai-training & pcapng & \texttt{dpkt\_full\_parse\_l4} & cold & 3 & 20,127 & 11.09 & 90,209 & 88929--91527 \\
+mirai-training & pcapng & \texttt{dpkt\_full\_parse\_l4} & warm & 10 & 20,127 & 10.75 & 93,010 & 92373--93655 \\
+mirai-training & scapy-auto & \texttt{scapy\_full\_parse\_l4} & cold & 3 & 20,127 & 157.80 & 6,337 & 6318--6357 \\
+mirai-training & scapy-auto & \texttt{scapy\_full\_parse\_l4} & warm & 10 & 20,127 & 157.46 & 6,351 & 6331--6371 \\
+mirai-training & pcapng & \texttt{pipeline\_parser\_dpkt\_full\_l4} & cold & 3 & 20,127 & 12.17 & 82,157 & 81528--82797 \\
+mirai-training & pcapng & \texttt{pipeline\_parser\_dpkt\_full\_l4} & warm & 10 & 20,127 & 11.90 & 84,059 & 83545--84580 \\
+mirai-test & pcapng & \texttt{dpkt\_envelope\_scan} & cold & 3 & 17,380 & 2.59 & 386,406 & 385262--387558 \\
+mirai-test & pcapng & \texttt{dpkt\_envelope\_scan} & warm & 10 & 17,380 & 2.56 & 391,192 & 389528--392870 \\
+mirai-test & pcapng & \texttt{dpkt\_full\_parse\_l4} & cold & 3 & 17,380 & 9.90 & 101,036 & 100627--101449 \\
+mirai-test & pcapng & \texttt{dpkt\_full\_parse\_l4} & warm & 10 & 17,380 & 9.73 & 102,780 & 102140--103429 \\
+mirai-test & scapy-auto & \texttt{scapy\_full\_parse\_l4} & cold & 3 & 17,380 & 147.66 & 6,772 & 6758--6787 \\
+mirai-test & scapy-auto & \texttt{scapy\_full\_parse\_l4} & warm & 10 & 17,380 & 147.33 & 6,788 & 6768--6807 \\
+mirai-test & pcapng & \texttt{pipeline\_parser\_dpkt\_full\_l4} & cold & 3 & 17,380 & 10.58 & 94,508 & 92717--96369 \\
+mirai-test & pcapng & \texttt{pipeline\_parser\_dpkt\_full\_l4} & warm & 10 & 17,380 & 10.56 & 94,663 & 94292--95037 \\
+mg24-scan1-nmap & pcap & \texttt{dpkt\_envelope\_scan} & cold & 3 & 100,000 & 1.23 & 812,148 & 782147--844543 \\
+mg24-scan1-nmap & pcap & \texttt{dpkt\_envelope\_scan} & warm & 10 & 100,000 & 1.22 & 816,469 & 811557--821440 \\
+mg24-scan1-nmap & pcap & \texttt{dpkt\_full\_parse\_l4} & cold & 3 & 100,000 & 8.10 & 123,410 & 121964--124891 \\
+mg24-scan1-nmap & pcap & \texttt{dpkt\_full\_parse\_l4} & warm & 10 & 100,000 & 8.01 & 124,788 & 123902--125687 \\
+mg24-scan1-nmap & scapy-auto & \texttt{scapy\_full\_parse\_l4} & cold & 3 & 100,000 & 147.23 & 6,792 & 6780--6804 \\
+mg24-scan1-nmap & scapy-auto & \texttt{scapy\_full\_parse\_l4} & warm & 10 & 100,000 & 147.29 & 6,789 & 6768--6810 \\
+mg24-scan1-nmap & pcap & \texttt{pipeline\_parser\_dpkt\_full\_l4} & cold & 3 & 100,000 & 8.40 & 119,030 & 118333--119736 \\
+mg24-scan1-nmap & pcap & \texttt{pipeline\_parser\_dpkt\_full\_l4} & warm & 10 & 100,000 & 8.51 & 117,508 & 117083--117936 \\
+mg24-admin-benign & pcap & \texttt{dpkt\_envelope\_scan} & cold & 3 & 100,000 & 1.28 & 781,383 & 771874--791128 \\
+mg24-admin-benign & pcap & \texttt{dpkt\_envelope\_scan} & warm & 10 & 100,000 & 1.26 & 792,197 & 789035--795385 \\
+mg24-admin-benign & pcap & \texttt{dpkt\_full\_parse\_l4} & cold & 3 & 100,000 & 8.91 & 112,284 & 111502--113076 \\
+mg24-admin-benign & pcap & \texttt{dpkt\_full\_parse\_l4} & warm & 10 & 100,000 & 8.88 & 112,610 & 111865--113365 \\
+mg24-admin-benign & scapy-auto & \texttt{scapy\_full\_parse\_l4} & cold & 3 & 100,000 & 145.14 & 6,890 & 6883--6897 \\
+mg24-admin-benign & scapy-auto & \texttt{scapy\_full\_parse\_l4} & warm & 10 & 100,000 & 147.09 & 6,798 & 6743--6855 \\
+mg24-admin-benign & pcap & \texttt{pipeline\_parser\_dpkt\_full\_l4} & cold & 3 & 100,000 & 9.93 & 100,684 & 96336--105443 \\
+mg24-admin-benign & pcap & \texttt{pipeline\_parser\_dpkt\_full\_l4} & warm & 10 & 100,000 & 9.82 & 101,875 & 101157--102604 \\
+\bottomrule
+\end{longtable}
+}

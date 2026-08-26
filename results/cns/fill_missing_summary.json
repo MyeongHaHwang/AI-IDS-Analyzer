@@ -1,0 +1,132 @@
+[
+  {
+    "dataset": "cicids2018",
+    "algorithm": "cnn",
+    "learning_time": 0.8579319189302623,
+    "detection_time": 0.12498592538759112,
+    "f1_score": 38.92,
+    "n_train": 20000,
+    "n_test": 15000,
+    "wall_sec": 3.7863845000974834
+  },
+  {
+    "dataset": "cicids2018",
+    "algorithm": "rnn",
+    "learning_time": 1.7670966680161655,
+    "detection_time": 0.2917020828463137,
+    "f1_score": 57.66,
+    "n_train": 20000,
+    "n_test": 15000,
+    "wall_sec": 2.425676983781159
+  },
+  {
+    "dataset": "cicids2018",
+    "algorithm": "lstm",
+    "learning_time": 4.074917703866959,
+    "detection_time": 0.6708207642659545,
+    "f1_score": 54.11,
+    "n_train": 20000,
+    "n_test": 15000,
+    "wall_sec": 5.1214990499429405
+  },
+  {
+    "dataset": "cicids2018",
+    "algorithm": "svm",
+    "learning_time": 48.649353068787605,
+    "detection_time": 0.0018510529771447182,
+    "f1_score": 63.17,
+    "n_train": 20000,
+    "n_test": 15000,
+    "wall_sec": 49.03434631228447
+  },
+  {
+    "dataset": "unsw-nb15",
+    "algorithm": "cnn",
+    "learning_time": 0.8452734081074595,
+    "detection_time": 0.12920839479193091,
+    "f1_score": 17.09,
+    "n_train": 20000,
+    "n_test": 15000,
+    "wall_sec": 1.8760047177784145
+  },
+  {
+    "dataset": "unsw-nb15",
+    "algorithm": "rnn",
+    "learning_time": 1.6527028027921915,
+    "detection_time": 0.26740695582702756,
+    "f1_score": 31.62,
+    "n_train": 20000,
+    "n_test": 15000,
+    "wall_sec": 2.801240602042526
+  },
+  {
+    "dataset": "unsw-nb15",
+    "algorithm": "lstm",
+    "learning_time": 3.649398434907198,
+    "detection_time": 0.5099053252488375,
+    "f1_score": 24.82,
+    "n_train": 20000,
+    "n_test": 15000,
+    "wall_sec": 5.03047880390659
+  },
+  {
+    "dataset": "unsw-nb15",
+    "algorithm": "svm",
+    "learning_time": 9.790355295874178,
+    "detection_time": 0.0016960627399384975,
+    "f1_score": 26.33,
+    "n_train": 20000,
+    "n_test": 15000,
+    "wall_sec": 10.64127629622817
+  },
+  {
+    "dataset": "unsw-nb15",
+    "algorithm": "extratrees",
+    "learning_time": 1.0916232229210436,
+    "detection_time": 0.1435896479524672,
+    "f1_score": 43.76,
+    "n_train": 20000,
+    "n_test": 15000,
+    "wall_sec": 2.0909102424047887
+  },
+  {
+    "dataset": "ciciot2023",
+    "algorithm": "cnn",
+    "learning_time": 0.8875735686160624,
+    "detection_time": 0.12572238501161337,
+    "f1_score": 16.13,
+    "n_train": 20000,
+    "n_test": 15000,
+    "wall_sec": 1.7322870958596468
+  },
+  {
+    "dataset": "ciciot2023",
+    "algorithm": "rnn",
+    "learning_time": 1.4998227450996637,
+    "detection_time": 0.29408459831029177,
+    "f1_score": 36.02,
+    "n_train": 20000,
+    "n_test": 15000,
+    "wall_sec": 2.5098578059114516
+  },
+  {
+    "dataset": "ciciot2023",
+    "algorithm": "lstm",
+    "learning_time": 3.27673007408157,
+    "detection_time": 0.4482280551455915,
+    "f1_score": 28.86,
+    "n_train": 20000,
+    "n_test": 15000,
+    "wall_sec": 4.450477259699255
+  },
+  {
+    "dataset": "ciciot2023",
+    "algorithm": "svm",
+    "learning_time": 7.861552576068789,
+    "detection_time": 0.00534789590165019,
+    "f1_score": 34.81,
+    "n_train": 20000,
+    "n_test": 15000,
+    "wall_sec": 8.591894368175417
+  }
+]

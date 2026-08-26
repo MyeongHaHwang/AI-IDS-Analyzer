@@ -1,0 +1,181 @@
+common:
+  name: ids-tester
+  timeout: 600
+  dataset_type: csv
+  training_packet_dataset: data/mirai/training-packet.csv
+  training_flow_dataset: data/mirai/training-flow.csv
+  training_network_log: data/mirai/training.pcap
+  training_label: data/mirai/training.label
+  test_packet_dataset: data/mirai/test-packet.csv
+  test_flow_dataset: data/mirai/test-flow.csv
+  test_network_log: data/mirai/test.pcap
+  test_label: data/mirai/test.label
+  prefix: mirai-anomtransf
+  output: output-mirai-anomtransf.csv
+  task: multi
+  target: attack_name
+  unknown: true
+feature_extractor:
+  name: feature_extractor
+  features:
+    packet:
+      sequence_number: true
+      total_ip_packet_length: true
+      transport_protocol: true
+      window_size: true
+      is_fin: true
+      is_ece: true
+      is_ack: true
+      acknowledge_number: true
+      destination_mac_address: true
+      ttl: true
+      network_protocol: true
+      is_psh: true
+      source_mac_address: true
+      is_urg: true
+      is_rst: true
+      is_cwr: true
+      ip_identifier: true
+      is_syn: true
+    flow:
+      flow_syn: true
+      forward_packet_length_std: true
+      fpkts_per_second: true
+      flow_urg: true
+      flow_iat_max: true
+      forward_iat_total: true
+      backward_packet_length_std: true
+      backward_iat_mean: true
+      flow_fin: true
+      backward_iat_std: true
+      backward_packet_length_min: true
+      forward_packet_length_min: true
+      flow_iat_std: true
+      flow_ack: true
+      forward_iat_max: true
+      total_length_of_forward_packets: true
+      total_fhlen: true
+      total_forward_packets: true
+      forward_packet_length_mean: true
+      is_udp: true
+      total_length_of_backward_packets: true
+      is_tcp: true
+      forward_iat_std: true
+      flow_iat_total: true
+      backward_iat_min: true
+      forward_iat_mean: true
+      bpkts_per_second: true
+      flow_cwr: true
+      flow_packets_per_second: true
+      flow_iat_mean: true
+      total_backward_packets: true
+      flow_protocol: true
+      flow_psh: true
+      flow_iat_min: true
+      backward_iat_total: true
+      backward_packet_length_mean: true
+      flow_rst: true
+      backward_iat_max: true
+      total_bhlen: true
+      flow_ece: true
+      is_icmp: true
+      forward_packet_length_max: true
+      backward_packet_length_max: true
+      forward_iat_min: true
+  network_window_manager:
+    name: network_window_manager
+    window_length: 1000
+    sliding_window: true
+    sliding_window_interval: 100
+  preprocessing:
+    missing_value_strategy: median
+    scaler: standard
+    categorical_encoding: ordinal
+    clip_quantile: 0.99
+model_manager:
+  name: model_manager
+  hyperparameters:
+    random_forest:
+      n_estimators: 100
+      random_state: 42
+      n_jobs: -1
+    xgboost:
+      n_estimators: 300
+      learning_rate: 0.05
+      max_depth: 6
+    feedforward:
+      hidden:
+      - 128
+      - 128
+      epochs: 50
+      batch: 256
+      optimizer: adam
+    cnn:
+      filters: 32
+      kernel_size: 3
+      epochs: 50
+      batch: 256
+    lstm:
+      units: 64
+      epochs: 50
+      batch: 256
+    rnn:
+      units: 64
+      epochs: 50
+      batch: 256
+    decision_tree:
+      max_depth: null
+      random_state: 42
+    extratrees:
+      n_estimators: 200
+      random_state: 42
+    lightgbm:
+      n_estimators: 300
+      learning_rate: 0.05
+    catboost:
+      iterations: 300
+      learning_rate: 0.05
+      verbose: 0
+    logistic_regression:
+      max_iter: 1000
+      C: 1.0
+    naive_bayes: {}
+    svm:
+      C: 1.0
+      kernel: rbf
+  algorithms:
+    xgboost: false
+    logistic_regression: false
+    feedforward: false
+    decision_tree: false
+    lstm: false
+    naive_bayes: false
+    rnn: false
+    random_forest: false
+    cnn: false
+    catboost: false
+    svm: false
+    extratrees: false
+    lightgbm: false
+    anomaly_transformer: true
+result_reporter:
+  name: result_reporter
+  metrics:
+    learning_time: true
+    f1_score: true
+    test_packets: true
+    true_negative: true
+    accuracy: true
+    num_of_step_windows: true
+    precision: true
+    false_negative: true
+    recall: true
+    num_of_test_samples: true
+    num_of_benign_windows: true
+    feature_importance: true
+    detection_time: true
+    false_positive: true
+    true_positive: true
+    false_positive_rate: true
+    false_negative_rate: true
+    per_class_report: true

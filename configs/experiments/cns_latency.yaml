@@ -1,0 +1,21 @@
+# CnS End-to-end deployment latency (priority B).
+# Status: configuration-only stub.
+experiment: end_to_end_latency
+description: |
+  Extend the existing CSV-replay real-time inference path with a
+  PCAP -> flow extraction stage, so the reported throughput / latency
+  reflects the full deployment-grade pipeline rather than a feature-
+  matrix replay. Requires CICFlowMeter / Zeek / Suricata (or a Python
+  port) available on the host.
+seeds: [42]
+datasets: [mirai, cicids2017]
+flow_extractors: [cicflowmeter, zeek, fallback_python]
+metrics: [packets_per_sec, flows_per_sec, feature_extract_lat,
+          preprocessing_lat, model_inference_lat,
+          end_to_end_p50_ms, end_to_end_p95_ms, end_to_end_p99_ms,
+          memory_delta_mb]
+status: pending
+output:
+  dir: results/cns/end_to_end_latency
+  table: paper/cns/tables/table_end_to_end_latency.tex
+  figure: paper/cns/figures/fig_pipeline_latency_breakdown.pdf

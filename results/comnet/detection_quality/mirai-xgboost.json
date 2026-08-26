@@ -1,0 +1,87 @@
+{
+ "dataset": "mirai",
+ "model_id": "xgboost",
+ "framework_algo": "xgboost",
+ "status": "canonical",
+ "raw_artefact": "mirai-paper-xgboost.csv",
+ "n_test_windows": 9335,
+ "multiclass": {
+  "view": "multiclass",
+  "label_policy": "support-masked (test-support>0, 'unknown' excluded)",
+  "n_labels": 4,
+  "macro_f1_pct": 98.7701956067474,
+  "macro_precision_pct": 99.5708204006669,
+  "macro_recall_pct": 97.9965723680129,
+  "weighted_f1_pct": 99.77353124579443,
+  "per_class_recall_pct": {
+   "benign": 100.0,
+   "bruteforce (infection)": 98.49246231155779,
+   "port scanning (reconnaissance)": 96.60493827160494,
+   "udp flooding (action)": 96.88888888888889
+  },
+  "per_class_support": {
+   "benign": 8587,
+   "bruteforce (infection)": 199,
+   "port scanning (reconnaissance)": 324,
+   "udp flooding (action)": 225
+  },
+  "worst_class": "port scanning (reconnaissance)",
+  "worst_class_recall_pct": 96.60493827160494,
+  "worst_class_support": 324,
+  "confusion_labels": [
+   "benign",
+   "bruteforce (infection)",
+   "port scanning (reconnaissance)",
+   "udp flooding (action)"
+  ],
+  "confusion_matrix": [
+   [
+    8587,
+    0,
+    0,
+    0
+   ],
+   [
+    3,
+    196,
+    0,
+    0
+   ],
+   [
+    8,
+    3,
+    313,
+    0
+   ],
+   [
+    7,
+    0,
+    0,
+    218
+   ]
+  ]
+ },
+ "binary": {
+  "view": "binary",
+  "positive_class": "attack (label != 'benign')",
+  "tp": 730,
+  "tn": 8587,
+  "fp": 0,
+  "fn": 18,
+  "n_benign": 8587,
+  "n_attack": 748,
+  "degenerate_single_class": false,
+  "f1_pct": 98.78213802435724,
+  "precision_pct": 100.0,
+  "recall_tpr_pct": 97.59358288770053,
+  "fpr_pct": 0.0,
+  "fnr_pct": 2.406417112299465,
+  "auroc": 0.9999498682562684,
+  "auprc": 0.9995108016021036,
+  "tpr_at_fpr_0.001_pct": 98.93048128342245,
+  "tpr_at_fpr_0.01_pct": 99.8663101604278,
+  "tpr_at_fpr_0.1_pct": 100.0,
+  "brier": 0.0012987291047821593,
+  "ece_15bin": 0.0026237828504376056
+ }
+}

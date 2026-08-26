@@ -1,0 +1,18 @@
+# CnS Dataset scale sensitivity (priority B).
+# Status: configuration-only stub; the experiment regenerates the CIC
+# corpora at multiple bucket caps and re-runs the full multi-tester
+# pipeline, which the revision window did not allow.
+experiment: scale_sensitivity
+description: |
+  Vary the per-attack-name bucket cap during preparation and verify that
+  algorithm ranking is stable (Spearman rank correlation) and that
+  macro-F1 trends are within bootstrap CIs.
+seeds: [42]
+datasets: [cicids2017, cicids2018, ciciot2023]
+bucket_caps: [3000, 10000, 30000, 50000, "full"]
+models: [random_forest, xgboost, lightgbm, catboost, logistic_regression, feedforward]
+status: pending
+output:
+  dir: results/cns/scale_sensitivity
+  table: paper/cns/tables/table_sampling_sensitivity.tex
+  figure: paper/cns/figures/fig_sampling_sensitivity.pdf

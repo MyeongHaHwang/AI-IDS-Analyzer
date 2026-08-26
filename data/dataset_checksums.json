@@ -1,0 +1,20 @@
+{
+ "data/mirai/training-flow.csv": "126c02d731c735346dbccbc223b62dbe9dfd1b91fd55d7194c0a5856f6af1530",
+ "data/mirai/test-flow.csv": "cc712a96ef080f1c19b29f539168385f7698fe78b06f5147839b3f52ff9b6a41",
+ "data/nsl-kdd/training-flow.csv": "b6c435652687e9f62390353c7f954f966318379a672e45e39866eea8d49e1153",
+ "data/nsl-kdd/test-flow.csv": "ba2f924a4d6505f59ffb38fb5a4800af160c7d269c9e9986770fdf6dfb282172",
+ "data/unsw-nb15/training-flow.csv": "a098681615bd0aedffe7d17f29fb41e7f0009be2d4e27101693478a90ac0e40b",
+ "data/unsw-nb15/test-flow.csv": "62121016c56ba4ea30e2ac17364beb2c8e882674d03fef13b59cfc4131e69fdc",
+ "data/unsw-mg24/training-flow.csv": "9124b47002b36e67453f0fdf9cc37da33c28eb3276a23126539cf84666c373c7",
+ "data/unsw-mg24/test-flow.csv": "f6606fca400c87b5aaabf303e12d239e291f49c0aede5ac697cf601770a679f8",
+ "data/ton-iot/training-flow.csv": "798538fd61c73bba74dd2e80c8f73b74b890697adaf161e7d37820535b63cb41",
+ "data/ton-iot/test-flow.csv": "a449736a6796e61e80b23a5f9fbbf43c662b66d167e0f85b5c5c66cf0f2d3ab1",
+ "runs/cicids2017-test.csv": "97a5e6187fd3c4895787b39150cae398925ee900bc8bf066e8b9b206d4b75b50",
+ "runs/cicids2017-train.csv": "53fedac9d960192870ac06b7a650309f49abd78a20fd7cf3b509a327e0232474",
+ "runs/cicids2018-test.csv": "b6440ca31674205ea1f13884b4786ff654ee4e6f9f259d7d31f8bf6e6118274d",
+ "runs/cicids2018-train.csv": "2c9f686000f137b418ee20afbd846983dc0944b6500a004ec20365882b1a8db6",
+ "runs/ciciot2023-test.csv": "be1db75c6321dc1b7a0cb47a7f77ba1f4ef323582b9081b9564f7a6b12d761b6",
+ "runs/ciciot2023-train.csv": "1528ff47a8f1b9bd8735bdda7f0fa9c8b02645486fa879a7c08d84b85e1d617b",
+ "runs/ton-iot-test.csv": "00f1128ced65ac5d6ad215721747da9bf9347f160a5137a55b0a2c83f847f55d",
+ "runs/ton-iot-train.csv": "fc4e53eb079d71df588eaeb31c96297f69a2af85e360cf45660c9120dc6a445a"
+}

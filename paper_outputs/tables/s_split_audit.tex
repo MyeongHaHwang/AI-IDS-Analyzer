@@ -1,0 +1,23 @@
+% AUTO-GENERATED — do not edit
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{llcrrr}
+\caption{Split-provenance and leakage audit summary, computed by the released audit script from the prepared splits (full per-dataset report, including grouping-metadata availability and per-class leakage, in the release artefacts). 0-shot cls = classes present only in the test partition. Dup\% / NearDup\% = exact / near (rounded-feature) duplicate rate of test rows against the training partition. Prior TV = total-variation distance between the subsampled and full training class priors; NA where no per-class capping was applied (no subsample exists, so the quantity is undefined). The UNSW-MG24 row uses this table's full-precision definition on the prepared split; the separate capture-provenance audit reports a higher 79.9\% rate under its coarser 2-decimal matching definition on stride-sampled per-capture rows --- the two figures measure different quantities and populations and are not in conflict.}\label{tab:s_split_audit}\\
+\toprule
+Dataset & Official split & 0-shot cls & Dup\% & NearDup\% & Prior TV \\
+\midrule
+\endfirsthead
+\toprule
+Dataset & Official split & 0-shot cls & Dup\% & NearDup\% & Prior TV \\
+\midrule
+\endhead
+Mirai & no & 0 & 91.8 & 91.8 & NA \\
+NSL-KDD & yes & 17 & 3.0 & 3.0 & NA \\
+UNSW-NB15 & yes & 0 & 26.4 & 26.6 & NA \\
+UNSW-MG24 & no & 0 & 23.4 & 26.2 & NA \\
+ToN-IoT & no & 0 & 51.3 & 52.6 & 0.385 \\
+CIC-IDS-2017 & no & 3 & 26.3 & 33.0 & 0.703 \\
+CSE-CIC-IDS2018 & no & 0 & 33.2 & 39.5 & 0.744 \\
+CICIoT2023 & no & 1 & 0.0 & 2.7 & 0.569 \\
+\bottomrule
+\end{longtable}
+}

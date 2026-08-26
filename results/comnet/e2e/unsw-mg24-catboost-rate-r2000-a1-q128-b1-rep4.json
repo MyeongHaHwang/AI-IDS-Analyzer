@@ -1,0 +1,160 @@
+{
+ "mode": "rate",
+ "arrival_process": "deterministic",
+ "offered_rate_target_wps": 2000,
+ "accel": 1.0,
+ "queue_capacity": 128,
+ "batch_size": 1,
+ "workers": 1,
+ "duration_sec": 10.0,
+ "warmup_sec": 2.0,
+ "run_wall_sec": 12.050179300946184,
+ "arrived": 24001,
+ "offered_rate_achieved_wps": 1991.7545955615312,
+ "served": 24001,
+ "achieved_rate_wps": 1991.7545955615312,
+ "service_ratio": 1.0,
+ "alerts": 334,
+ "predictions": 24001,
+ "queue": {
+  "capacity": 128,
+  "queue_drops": 0,
+  "enqueued": 24001,
+  "max_backlog": 12,
+  "mean_backlog": 0.007291362859880838,
+  "residual_backlog": 0
+ },
+ "queue_drop_ratio": 0.0,
+ "measured_events": 20000,
+ "latency_ms": {
+  "e2e_p50": 0.20320876501500607,
+  "e2e_p95": 0.2218543901108205,
+  "e2e_p99": 0.2885882754344492,
+  "e2e_p999": 0.6417505587457409,
+  "e2e_mean": 0.2091805552947335,
+  "queue_wait_p50": 0.008767005056142807,
+  "queue_wait_p99": 0.014353126753121606,
+  "infer_p50": 0.1929880236275494,
+  "infer_p99": 0.2736153954174369,
+  "feature_p50": 0.0,
+  "feature_p99": 0.0
+ },
+ "deadline_miss_ratio": {
+  "1ms": 0.00095,
+  "5ms": 0.00025,
+  "10ms": 0.0,
+  "50ms": 0.0,
+  "100ms": 0.0
+ },
+ "cpu_percent_mean": 152.19166666666663,
+ "cpu_percent_max": 154.0,
+ "seed": 46,
+ "dataset": "unsw-mg24",
+ "model": "catboost",
+ "parser_mode": "window-replay (features pre-extracted by the same pipeline)",
+ "trace": null,
+ "repeat": 4,
+ "setup_sec": 0.5351896286010742,
+ "peak_rss_bytes": 1060474880,
+ "thread_state": {
+  "model_blas_threads": 1,
+  "pinned_cores": [
+   2,
+   3
+  ]
+ },
+ "model_bundle": "runs/comnet_models/unsw-mg24-catboost-s42.joblib",
+ "environment": {
+  "timestamp": "2026-08-14T03:21:26+0900",
+  "hostname": "measurement-host",
+  "os": "Linux 6.17.0-29-generic",
+  "kernel_version": "#29~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Mon May 11 10:30:58 UTC 2",
+  "cpu_model": "Intel(R) Core(TM) i9-10850K CPU @ 3.60GHz",
+  "cpu_physical_cores": 10,
+  "cpu_logical_cores": 20,
+  "ram_total_bytes": 33507057664,
+  "python": "3.12.3 (main, Mar 23 2026, 19:04:32) [GCC 13.3.0]",
+  "python_executable": "<VENV>/bin/python3",
+  "packages": {
+   "numpy": "2.4.3",
+   "pandas": "3.0.2",
+   "sklearn": "1.8.0",
+   "xgboost": "3.2.0",
+   "lightgbm": "4.6.0",
+   "catboost": "1.2.10",
+   "dpkt": "1.9.8",
+   "scapy": "2.7.0",
+   "psutil": "7.2.2",
+   "joblib": "1.5.3",
+   "torch": "2.6.0+cu124"
+  },
+  "blas_openmp": [
+   {
+    "user_api": "blas",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "prefix": "libscipy_openblas",
+    "filepath": "<VENV>/lib/python3.12/site-packages/numpy.libs/libscipy_openblas64_-ff84a88b.so",
+    "version": "0.3.31.dev",
+    "threading_layer": "pthreads",
+    "architecture": "Haswell"
+   },
+   {
+    "user_api": "blas",
+    "internal_api": "openblas",
+    "num_threads": 1,
+    "prefix": "libscipy_openblas",
+    "filepath": "<VENV>/lib/python3.12/site-packages/scipy.libs/libscipy_openblas-6cdc3b4a.so",
+    "version": "0.3.30",
+    "threading_layer": "pthreads",
+    "architecture": "Haswell"
+   },
+   {
+    "user_api": "openmp",
+    "internal_api": "openmp",
+    "num_threads": 1,
+    "prefix": "libgomp",
+    "filepath": "<VENV>/lib/python3.12/site-packages/scikit_learn.libs/libgomp-e985bcbb.so.1.0.0",
+    "version": null
+   },
+   {
+    "user_api": "openmp",
+    "internal_api": "openmp",
+    "num_threads": 1,
+    "prefix": "libgomp",
+    "filepath": "/usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0",
+    "version": null
+   },
+   {
+    "user_api": "openmp",
+    "internal_api": "openmp",
+    "num_threads": 1,
+    "prefix": "libgomp",
+    "filepath": "<VENV>/lib/python3.12/site-packages/torch/lib/libgomp-a34b3233.so.1",
+    "version": null
+   }
+  ],
+  "thread_env": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "NUMEXPR_NUM_THREADS": "1"
+  },
+  "cpu_affinity": [
+   2,
+   3
+  ],
+  "frequency_governor": "powersave",
+  "turbo_no_turbo": "0",
+  "gpus_present_but_unused": [
+   "NVIDIA GeForce RTX 3080, 10240 MiB, 580.159.03"
+  ],
+  "git_revision": null,
+  "command": "<REPO>/scripts/run_comnet_e2e_streaming.py --spec {\"dataset\": \"unsw-mg24\", \"model\": \"catboost\", \"mode\": \"rate\", \"rate\": 2000, \"accel\": 1.0, \"queue_capacity\": 128, \"batch_size\": 1, \"duration_sec\": 10.0, \"warmup_sec\": 2.0, \"repeat\": 4, \"seed\": 46} --out <REPO>/results/comnet/e2e/unsw-mg24-catboost-rate-r2000-a1-q128-b1-rep4.json",
+  "loadavg_1_5_15": [
+   2.556640625,
+   2.404296875,
+   2.32666015625
+  ]
+ }
+}

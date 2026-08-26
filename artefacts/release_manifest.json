@@ -1,0 +1,99 @@
+{
+ "name": "AI-IDS-Analyzer public release",
+ "generated_by": "scripts/make_release_manifest.py",
+ "date": "2026-08-26",
+ "artefact_files": 3171,
+ "inventory": {
+  "results": {
+   "files": 3071,
+   "bytes": 72095855
+  },
+  "reports": {
+   "files": 20,
+   "bytes": 179344
+  },
+  "configs": {
+   "files": 7,
+   "bytes": 6296
+  },
+  "runs": {
+   "files": 31,
+   "bytes": 95123
+  },
+  "artefacts": {
+   "files": 36,
+   "bytes": 264017
+  },
+  "data": {
+   "files": 2,
+   "bytes": 2424
+  },
+  "environment": {
+   "files": 3,
+   "bytes": 8846
+  },
+  "requirements.lock.txt": {
+   "files": 1,
+   "bytes": 2885
+  }
+ },
+ "checksum_manifest": "artefacts/checksums.sha256",
+ "published_results_registry": "results/published_results_registry.json",
+ "result_to_artefact_map": "artefacts/RESULT_TO_ARTEFACT_MAP.md",
+ "expected_outputs": {
+  "tables": [
+   "s_batch_full.tex",
+   "s_bootstrap_ci.tex",
+   "s_causal_cl.tex",
+   "s_detection_quality_full.tex",
+   "s_environment.tex",
+   "s_microbatch_analytical.tex",
+   "s_multiseed.tex",
+   "s_nemenyi_full.tex",
+   "s_openloop_full.tex",
+   "s_parser_full.tex",
+   "s_split_audit.tex",
+   "s_streaming_full.tex",
+   "t_batch_timeout.tex",
+   "t_burst.tex",
+   "t_capacity.tex",
+   "t_causal_ablation.tex",
+   "t_causal_audit.tex",
+   "t_datasets.tex",
+   "t_detection_quality.tex",
+   "t_e2e_trace.tex",
+   "t_mg24_provenance.tex",
+   "t_microbatch.tex",
+   "t_openloop_workload.tex",
+   "t_parser_bench.tex",
+   "t_pipe.tex",
+   "t_queue_accounting.tex",
+   "t_queue_capacity.tex",
+   "t_ranking.tex",
+   "t_rate_sweep.tex",
+   "t_relwork.tex",
+   "values.json"
+  ],
+  "figures": [
+   "fig_cd_ranks.pdf",
+   "fig_pareto_measured.pdf",
+   "fig_pareto_v2.pdf",
+   "fig_producer_lateness.pdf",
+   "fig_rate_service_ratio.pdf"
+  ]
+ },
+ "not_distributed": [
+  {
+   "item": "raw third-party dataset payloads (~48 GB under data/)",
+   "reason": "third-party licenses do not uniformly permit redistribution; acquisition scripts, preparation scripts, and prepared-split SHA-256 checksums are provided instead (docs/DATASETS.md, data/dataset_checksums.json)"
+  },
+  {
+   "item": "per-window prediction CSVs (~600 MB, one per dataset-model cell) and fitted model bundles (runs/comnet_models/*.joblib, up to 113 MB)",
+   "reason": "exceed GitHub file-size limits; the derived detection-quality artefacts they feed (results/comnet/detection_quality/) are shipped and checksummed; bundles regenerate deterministically (seed 42) via src/streaming/train.py once datasets are obtained; external archive hosting is pending (see KNOWN_LIMITATIONS.md)"
+  },
+  {
+   "item": "invalidated artefacts (streaming_stress.csv, multi_budget_streaming.csv, *-paper-realtime.json)",
+   "reason": "invalidated during the final submission audit (reports/COMNET_P0_RESULT_AUDIT.md) and therefore excluded; scripts/verify_artefacts.py fails if any reappears"
+  }
+ ]
+}

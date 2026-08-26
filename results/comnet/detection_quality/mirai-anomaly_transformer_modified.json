@@ -1,0 +1,87 @@
+{
+ "dataset": "mirai",
+ "model_id": "anomaly_transformer_modified",
+ "framework_algo": "anomaly_transformer",
+ "status": "standalone",
+ "raw_artefact": "mirai-anomtransf-anomaly_transformer.csv",
+ "n_test_windows": 9335,
+ "multiclass": {
+  "view": "multiclass",
+  "label_policy": "support-masked (test-support>0, 'unknown' excluded)",
+  "n_labels": 4,
+  "macro_f1_pct": 76.05040753728304,
+  "macro_precision_pct": 81.55846554090958,
+  "macro_recall_pct": 76.33327608834067,
+  "weighted_f1_pct": 96.24297423840659,
+  "per_class_recall_pct": {
+   "benign": 99.0916501688599,
+   "bruteforce (infection)": 93.96984924623115,
+   "port scanning (reconnaissance)": 99.38271604938271,
+   "udp flooding (action)": 12.88888888888889
+  },
+  "per_class_support": {
+   "benign": 8587,
+   "bruteforce (infection)": 199,
+   "port scanning (reconnaissance)": 324,
+   "udp flooding (action)": 225
+  },
+  "worst_class": "udp flooding (action)",
+  "worst_class_recall_pct": 12.88888888888889,
+  "worst_class_support": 225,
+  "confusion_labels": [
+   "benign",
+   "bruteforce (infection)",
+   "port scanning (reconnaissance)",
+   "udp flooding (action)"
+  ],
+  "confusion_matrix": [
+   [
+    8509,
+    49,
+    0,
+    29
+   ],
+   [
+    10,
+    187,
+    2,
+    0
+   ],
+   [
+    2,
+    0,
+    322,
+    0
+   ],
+   [
+    196,
+    0,
+    0,
+    29
+   ]
+  ]
+ },
+ "binary": {
+  "view": "binary",
+  "positive_class": "attack (label != 'benign')",
+  "tp": 540,
+  "tn": 8509,
+  "fp": 78,
+  "fn": 208,
+  "n_benign": 8587,
+  "n_attack": 748,
+  "degenerate_single_class": false,
+  "f1_pct": 79.06295754026354,
+  "precision_pct": 87.37864077669903,
+  "recall_tpr_pct": 72.19251336898395,
+  "fpr_pct": 0.9083498311400955,
+  "fnr_pct": 27.807486631016044,
+  "auroc": 0.8744637304618534,
+  "auprc": 0.7494886762164161,
+  "tpr_at_fpr_0.001_pct": 42.513368983957214,
+  "tpr_at_fpr_0.01_pct": 74.46524064171123,
+  "tpr_at_fpr_0.1_pct": 75.53475935828877,
+  "brier": 0.029485679328669325,
+  "ece_15bin": 0.028897134860994284
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "protocol": "C-C",
+ "model": "catboost",
+ "seed": 42,
+ "n_train": 11468,
+ "n_test": 4870,
+ "bin_f1_pct": 98.68875086266391,
+ "bin_f1_ci95": [
+  83.96987233653209,
+  99.90059840641592
+ ],
+ "bin_fpr_ci95": [
+  0.0,
+  0.0
+ ],
+ "n_time_blocks": 11,
+ "bin_precision_pct": 100.0,
+ "bin_recall_pct": 97.41144414168937,
+ "bin_fpr_pct": 0.0,
+ "bin_fnr_pct": 2.5885558583106265,
+ "auroc": 0.9994834241598547,
+ "auprc": 0.999817819296456,
+ "macro_f1_pct": 93.97684176987472,
+ "n_supported_classes": 4,
+ "confusion_labels": [
+  "benign",
+  "bruteforce (infection)",
+  "port scanning (reconnaissance)",
+  "udp flooding (action)"
+ ],
+ "confusion_matrix": [
+  [
+   1200,
+   0,
+   0,
+   0
+  ],
+  [
+   88,
+   191,
+   1,
+   0
+  ],
+  [
+   1,
+   0,
+   3165,
+   0
+  ],
+  [
+   6,
+   0,
+   0,
+   218
+  ]
+ ],
+ "block_def": "1-s time blocks on window_start",
+ "n_boot": 2000,
+ "wall_sec": 1.0839951038360596,
+ "source_checksum": "c4978f0c4a8eb60c"
+}

@@ -1,5 +1,7 @@
 # AI-IDS-Analyzer
 
+![AI-IDS-Analyzer](./AI-IDS-Analyzer_Logo.png)
+
 **Status: public release candidate — licensed under Apache-2.0**
 (see [License](#license)). Intended home:
 <https://github.com/MyeongHaHwang/AI-IDS-Analyzer>.
